@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial It In · Water Balloon Launcher Modification</title>
+<meta name="claude:search" content="A physics project site for a water balloon launcher modification: an angle guide and pullback stop. It has a labeled blueprint, test procedure with a live data table, kinematics, forces, energy and momentum analysis, an interactive lofi model, an error budget calculator and a playable slingshot accuracy game with planets and levels. Deep teal blueprint sections with hi-vis yellow accents.">
+<meta name="description" content="An angle guide and pullback stop for the water balloon launcher, with a blueprint, test procedure, physics analysis, interactive lofi model, error budget and a playable accuracy game.">
+<meta name="theme-color" content="#0d3b38">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d3b38'/%3E%3Cpath d='M6 25 Q14 2 26 22' fill='none' stroke='%23f2d43c' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='22' r='4' fill='%23e4473a'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Dial It In, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26 Q14 0 27 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 3.5"/><circle cx="26.5" cy="22.5" r="4" fill="oklch(0.62 0.21 27)"/></svg>
+      Dial It In
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#goal">Goal</a>
+      <a href="#inspiration">Inspiration</a>
+      <a href="#blueprint">Blueprint</a>
+      <a href="#procedure">Procedure</a>
+      <a href="#physics">Physics</a>
+      <a href="#model">Lofi model</a>
+      <a href="#game">Game</a>
+      <a href="#budget">Error budget</a>
+      <a href="#points">Points</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Same settings.<br><em>Same landing.</em></h1>
+      <p class="hero-lede">At settings we wrote down as identical, our launcher landed balloons anywhere from 32&nbsp;m to 48&nbsp;m. We designed an angle guide and a pullback stop to close that gap, then built a game that shows why it works.</p>
+      <div class="hero-meta">
+        <span><b>Shivain Chhatbar</b> &amp; <b>Sahas Konreddy</b></span>
+        <span>Water Balloon Modification</span>
+        <span>Due <b>December 17</b></span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#game">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+          Play the accuracy game
+        </a>
+        <a class="btn btn-ghost" href="#blueprint">See the blueprint</a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <canvas id="hero-canvas" aria-label="Animation: hand-held launches scatter widely while guided launches land in a tight group" role="img"></canvas>
+      <div class="hero-legend" aria-hidden="true">
+        <span><i style="background:oklch(0.86 0.03 185 / 0.6)"></i>Hand-held launches</span>
+        <span><i style="background:var(--hivis)"></i>Guided launches</span>
+      </div>
+    </div>
+  </div>
+  <nav class="rubric-strip" aria-label="Rubric map">
+    <div class="wrap">
+      <ol>
+        <li><a href="#goal"><b>10</b>Goal statement</a></li>
+        <li><a href="#inspiration"><b>5</b>Inspiration</a></li>
+        <li><a href="#blueprint"><b>10</b>Blueprint</a></li>
+        <li><a href="#procedure"><b>10</b>Procedure</a></li>
+        <li><a href="#physics"><b>5</b>K · F · E · p</a></li>
+        <li><a href="#model"><b>10</b>Lofi model</a></li>
+        <li class="stretch"><a href="#points"><b>+10</b>Stretch points</a></li>
+      </ol>
+    </div>
+  </nav>
+</div>
+
+<!-- ================= GOAL ================= -->
+<section id="goal" class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>The problem: our launcher wasn't repeatable</h2>
+      <span class="pts">Rubric · 10 pts</span>
+    </div>
+    <p class="section-intro reveal">In the lab, two people held the poles, a third pulled the pouch back and a fourth loaded the balloon. Nobody controlled the angle or the pullback with anything but their eyes, and our own data shows it.</p>
+
+    <div class="table-wrap reveal">
+      <table id="lab-table">
+        <caption>Our lab data, reworked (1 ft = 0.3048 m, g = 9.81 m/s²)</caption>
+        <thead>
+          <tr><th scope="col">Trial</th><th scope="col">Recorded angle</th><th scope="col">Pullback</th><th scope="col">Landing</th><th scope="col">Airtime</th><th scope="col">v<sub>x</sub> = d/t</th><th scope="col">v<sub>y</sub> = gt/2</th><th scope="col">Actual angle, tan⁻¹(v<sub>y</sub>/v<sub>x</sub>)</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="split" style="margin-top:var(--space-l);align-items:center">
+      <div class="reveal">
+        <h3>We wrote down 40.6°. The balloon disagreed.</h3>
+        <p>Three practice shots at the <em>same written settings</em> landed 16.1&nbsp;m apart, a standard deviation of 9.0&nbsp;m. Working backwards from airtime and distance, the balloon actually left the launcher at 18° to 35°, never the 40.6° we recorded. Real launch 2 also went 13&nbsp;m farther than real launch 1 after only a 2&nbsp;cm change in pullback, more than that 2&nbsp;cm can explain.</p>
+        <p>Nobody could see the real angle or hold the pullback steady, so we couldn't repeat a shot. That gap is the problem our modification fixes.</p>
+      </div>
+      <figure class="angle-strip reveal" style="margin:0">
+        <svg id="angle-fan" viewBox="0 0 420 300" role="img" aria-labelledby="fan-t"><title id="fan-t">Recorded launch angle of 40.6 degrees compared with the actual angles of 35.3, 22.2 and 18.4 degrees</title></svg>
+        <figcaption class="table-note">Dashed: the angle we recorded. Red: the angle each practice shot actually launched at.</figcaption>
+      </figure>
+    </div>
+
+    <div class="goal-statement reveal">
+      <span class="mark">Goal</span>
+      <div>
+        <p>Our launcher misses because the <b>launch angle</b> and the <b>pullback distance</b> change from shot to shot when people set them by hand. We will add a <b>gravity-referenced angle guide</b> and a <b>pinned pullback stop</b> on a rigid launch rail, so every launch at the same setting has the same direction and the same stored elastic energy.</p>
+        <p>The modification succeeds if, at one fixed setting:</p>
+        <div class="goal-criteria">
+          <span>Landing spread (standard deviation) drops below 3&nbsp;m, down from 9.0&nbsp;m</span>
+          <span>Actual launch angle stays within ±3° of the guide reading</span>
+          <span>At least 3 of 5 shots land within ±3&nbsp;m of the target</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSPIRATION ================= -->
+<section id="inspiration" class="tint">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Inspiration: two devices that already solved this</h2>
+      <span class="pts">Rubric · 5 pts</span>
+    </div>
+    <p class="section-intro reveal">Artillery crews and archers had our exact problem: hit a far target, again and again. Each one fixed one of our two variables.</p>
+    <div class="insp">
+      <article class="reveal">
+        <figure>
+          <svg viewBox="0 0 420 240" role="img" aria-labelledby="gq-t">
+            <title id="gq-t">Gunner's quadrant: its arm sits in a cannon barrel tilted 30 degrees, and a plumb line hanging straight down crosses the degree scale at 30</title>
+            <defs><marker id="gqa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="oklch(0.50 0.19 27)"/></marker></defs>
+            <line x1="16" y1="222" x2="404" y2="222" stroke="oklch(0.36 0.02 190)" stroke-width="2"/>
+            <line x1="70" y1="182" x2="256.2" y2="74.5" stroke="oklch(0.29 0.056 185)" stroke-width="34" stroke-linecap="round"/>
+            <line x1="70" y1="182" x2="256.2" y2="74.5" stroke="oklch(0.89 0.04 182)" stroke-width="29" stroke-linecap="round"/>
+            <circle cx="110" cy="188" r="30" fill="none" stroke="oklch(0.29 0.056 185)" stroke-width="4"/>
+            <circle cx="110" cy="188" r="4" fill="oklch(0.29 0.056 185)"/>
+            <line x1="243.2" y1="82.0" x2="329.8" y2="32.0" stroke="oklch(0.19 0.02 190)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M329.8 32.0 L377.8 115.1 L373.4 117.5 L368.9 119.7 L364.2 121.6 L359.5 123.3 L354.7 124.7 L349.8 125.9 L344.8 126.8 L339.8 127.5 L334.8 127.9 L329.8 128.0 L324.8 127.9 L319.8 127.5 L314.8 126.8 L309.8 125.9 L305.0 124.7 L300.1 123.3 L295.4 121.6 L290.8 119.7 L286.2 117.5 L281.8 115.1 L277.5 112.5 L273.4 109.7 L269.4 106.6 L265.6 103.3 L261.9 99.9 L258.5 96.2 L255.2 92.4 L252.1 88.4 L249.3 84.3 L246.7 80.0 Z" fill="oklch(0.87 0.17 95 / 0.4)" stroke="oklch(0.55 0.12 85)" stroke-width="2"/>
+            <g stroke="oklch(0.38 0.08 85)" stroke-width="1.3"><line x1="372.8" y1="106.5" x2="377.8" y2="115.1"/><line x1="359.2" y1="112.8" x2="362.6" y2="122.2"/><line x1="344.7" y1="116.7" x2="346.5" y2="126.5"/><line x1="329.8" y1="118.0" x2="329.8" y2="128.0"/><line x1="314.9" y1="116.7" x2="313.1" y2="126.5"/><line x1="300.4" y1="112.8" x2="297.0" y2="122.2"/><line x1="286.8" y1="106.5" x2="281.8" y2="115.1"/><line x1="274.5" y1="97.9" x2="268.1" y2="105.5"/><line x1="263.9" y1="87.3" x2="256.3" y2="93.7"/><line x1="255.3" y1="75.0" x2="246.7" y2="80.0"/></g>
+            <line x1="329.8" y1="32.0" x2="329.8" y2="134.0" stroke="oklch(0.19 0.02 190)" stroke-width="1.6"/>
+            <circle cx="329.8" cy="140.0" r="7" fill="oklch(0.19 0.02 190)"/>
+            <circle cx="329.8" cy="32.0" r="4" fill="oklch(0.19 0.02 190)"/>
+            <path d="M369.8 122.0 v44" stroke="oklch(0.50 0.19 27)" stroke-width="2.4" marker-end="url(#gqa)"/>
+            <text x="377.8" y="156.0" font-family="Archivo, Arial" font-size="13" font-weight="700" fill="oklch(0.50 0.19 27)">F<tspan baseline-shift="sub" font-size="10">g</tspan></text>
+            <text x="209.8" y="38.0" font-family="Archivo, Arial" font-size="12" fill="oklch(0.36 0.02 190)">arm in the bore</text>
+            <text x="315.8" y="148.0" text-anchor="end" font-family="Archivo, Arial" font-size="12" fill="oklch(0.36 0.02 190)">plumb bob reads 30°</text>
+            <line x1="70" y1="182" x2="220" y2="182" stroke="oklch(0.50 0.018 190)" stroke-dasharray="4 4"/>
+            <path d="M190 182 A120 120 0 0 0 173.9 122.0" fill="none" stroke="oklch(0.29 0.056 185)" stroke-width="1.6"/>
+            <text x="196" y="164" font-family="Archivo, Arial" font-size="13" font-weight="700" fill="oklch(0.29 0.056 185)">θ = 30°</text>
+          </svg>
+          <figcaption>Gunner's quadrant, 1500s. Placed on the barrel, the plumb line reads elevation.</figcaption>
+        </figure>
+        <div>
+          <h3>The gunner's quadrant</h3>
+          <p class="principle">Physics principle: gravity always points straight down.</p>
+          <p>A plumb bob feels only two forces, its weight F<sub>g</sub> and the string tension. When it hangs still those forces balance, so the string lines up exactly with gravity. That gives a vertical reference that doesn't depend on how anyone is standing or how the ground slopes.</p>
+        </div>
+        <div class="how-we-use">
+          <h4>How we use it</h4>
+          <p>We mount a quarter-circle protractor on the launch rail with a washer on a string (blueprint parts 5 and 6). When the rail tilts, the string stays vertical and points at the rail's angle. We set 38° by reading the scale, not by guessing.</p>
+        </div>
+      </article>
+
+      <article class="reveal">
+        <figure>
+          <svg viewBox="0 0 420 230" role="img" aria-labelledby="ds-t">
+            <title id="ds-t">Force versus draw distance graph for an elastic band. A draw stop fixes the end point so the shaded area, the stored energy, is the same every time.</title>
+            <line x1="50" y1="195" x2="400" y2="195" stroke="oklch(0.19 0.02 190)" stroke-width="2"/>
+            <line x1="50" y1="195" x2="50" y2="20" stroke="oklch(0.19 0.02 190)" stroke-width="2"/>
+            <path d="M50 195 L280 75 L280 195 Z" fill="oklch(0.58 0.21 27 / 0.22)"/>
+            <line x1="50" y1="195" x2="370" y2="28" stroke="oklch(0.29 0.056 185)" stroke-width="2.4"/>
+            <line x1="280" y1="40" x2="280" y2="205" stroke="oklch(0.55 0.12 85)" stroke-width="3"/>
+            <rect x="268" y="28" width="24" height="16" rx="2" fill="oklch(0.87 0.17 95)" stroke="oklch(0.55 0.12 85)" stroke-width="1.5"/>
+            <text x="298" y="40" font-family="Archivo, Arial" font-size="12.5" font-weight="700" fill="oklch(0.38 0.08 85)">draw stop</text>
+            <text x="140" y="172" font-family="Archivo, Arial" font-size="13" font-weight="700" fill="oklch(0.50 0.19 27)">E<tspan baseline-shift="sub" font-size="10">el</tspan> = ½kx²</text>
+            <text x="300" y="110" font-family="Archivo, Arial" font-size="12.5" fill="oklch(0.29 0.056 185)">F = kx</text>
+            <text x="120" y="222" font-family="Archivo, Arial" font-size="12" fill="oklch(0.36 0.02 190)">pullback x →</text>
+            <text x="14" y="110" font-family="Archivo, Arial" font-size="12" fill="oklch(0.36 0.02 190)" transform="rotate(-90 22 110)">band force F</text>
+            <text x="264" y="214" font-family="Archivo, Arial" font-size="12" font-weight="700" fill="oklch(0.19 0.02 190)">x<tspan baseline-shift="sub" font-size="9">stop</tspan></text>
+          </svg>
+          <figcaption>Draw-length stop on a compound bow. Same stop, same area under the curve.</figcaption>
+        </figure>
+        <div>
+          <h3>The bow's draw stop</h3>
+          <p class="principle">Physics principle: elastic potential energy, E<sub>el</sub> = ½kx².</p>
+          <p>A compound bow has a hard stop so the archer can't pull too far or too short. Energy goes with x², so a 5% short pull loses about 10% of the energy and the arrow falls short. The stop locks x, so every shot starts with the same energy.</p>
+        </div>
+        <div class="how-we-use">
+          <h4>How we use it</h4>
+          <p>Our rail has holes every 5&nbsp;cm from 150 to 200&nbsp;cm with a pin-in stop block (parts 8 and 9). The puller drags the pouch carriage back until it hits the pin, so x = 160&nbsp;cm stores ½(59)(1.60)² ≈ 75&nbsp;J on every shot.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLUEPRINT ================= -->
+<section id="blueprint" class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Blueprint: launch rail with angle guide and pullback stop</h2>
+      <span class="pts">Rubric · 10 pts</span>
+    </div>
+    <p class="section-intro reveal">Choose a numbered part to highlight it on the drawing. Each label lists its job and the physics topic it depends on (K kinematics, F forces, E energy, p momentum).</p>
+    <div class="bp-layout">
+      <div class="blueprint-sheet reveal" id="bp-sheet">
+<svg viewBox="0 0 1200 780" role="img" aria-labelledby="bp-title bp-desc" id="bp-svg">
+<title id="bp-title">Blueprint: angle guide and pullback stop modification</title>
+<desc id="bp-desc">Side view of the launcher with a 2 meter launch rail set at 38 degrees, a quadrant angle guide with plumb bob, a pullback scale with a pinned stop block, and a pouch carriage with release clip. Detail A enlarges the quadrant, detail B enlarges the stop block. A small front view shows the two holder poles and bands.</desc>
+<defs>
+<pattern id="bpgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="oklch(0.85 0.05 185 / 0.07)" stroke-width="1"/></pattern>
+<pattern id="bpgrid2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="oklch(0.85 0.05 185 / 0.12)" stroke-width="1"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="oklch(0.93 0.02 185)"/></marker>
+<marker id="arrY" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="oklch(0.87 0.17 95)"/></marker>
+<style>
+#bp-svg .ln{stroke:oklch(0.93 0.02 185);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#bp-svg .lnb{stroke:oklch(0.93 0.02 185);stroke-width:3;fill:none;stroke-linecap:round}
+#bp-svg .thin{stroke:oklch(0.93 0.02 185 / 0.7);stroke-width:1;fill:none}
+#bp-svg .dim{stroke:oklch(0.85 0.05 185 / 0.75);stroke-width:1;fill:none}
+#bp-svg .hid{stroke:oklch(0.85 0.05 185 / 0.6);stroke-width:1.2;fill:none;stroke-dasharray:6 5}
+#bp-svg .fillp{fill:oklch(0.93 0.02 185 / 0.08);stroke:oklch(0.93 0.02 185);stroke-width:2}
+#bp-svg .hv{stroke:oklch(0.87 0.17 95);stroke-width:2.2;fill:none;stroke-linecap:round}
+#bp-svg .hvf{fill:oklch(0.87 0.17 95 / 0.16);stroke:oklch(0.87 0.17 95);stroke-width:2}
+#bp-svg .bal{fill:oklch(0.62 0.21 27);stroke:oklch(0.93 0.02 185);stroke-width:1.5}
+#bp-svg .band{stroke:oklch(0.72 0.09 180);stroke-width:4;fill:none;stroke-linecap:round}
+#bp-svg text{fill:oklch(0.93 0.02 185);font-family:Archivo, Arial, sans-serif;font-size:12px}
+#bp-svg .t-s{font-size:10.5px;fill:oklch(0.85 0.04 185)}
+#bp-svg .t-h{font-size:15px;font-weight:800;letter-spacing:0.02em}
+#bp-svg .t-y{fill:oklch(0.87 0.17 95);font-weight:700}
+#bp-svg .bp-callout circle{fill:oklch(0.25 0.05 186);stroke:oklch(0.87 0.17 95);stroke-width:2}
+#bp-svg .bp-callout text{fill:oklch(0.87 0.17 95);font-weight:800;font-size:13px;text-anchor:middle;dominant-baseline:central}
+#bp-svg .lead{stroke:oklch(0.87 0.17 95 / 0.8);stroke-width:1.2;fill:none}
+</style></defs>
+<rect x="0" y="0" width="1200" height="780" fill="oklch(0.20 0.04 188)"/>
+<rect x="0" y="0" width="1200" height="780" fill="url(#bpgrid)"/><rect x="0" y="0" width="1200" height="780" fill="url(#bpgrid2)"/>
+<rect x="14" y="14" width="1172" height="752" class="thin"/><rect x="20" y="20" width="1160" height="740" class="ln" stroke-width="1.5"/>
+<g id="side-view">
+<text x="40" y="700" class="t-h">SIDE VIEW</text><text x="40" y="718" class="t-s">Launch direction to the right. Rail set to θ = 38°. Scale: 1 m = 200 px (approx.)</text>
+<line x1="40" y1="640.0" x2="770" y2="640.0" class="lnb"/>
+<line x1="48" y1="640.0" x2="38" y2="650.0" class="thin"/>
+<line x1="64" y1="640.0" x2="54" y2="650.0" class="thin"/>
+<line x1="80" y1="640.0" x2="70" y2="650.0" class="thin"/>
+<line x1="96" y1="640.0" x2="86" y2="650.0" class="thin"/>
+<line x1="112" y1="640.0" x2="102" y2="650.0" class="thin"/>
+<line x1="128" y1="640.0" x2="118" y2="650.0" class="thin"/>
+<line x1="144" y1="640.0" x2="134" y2="650.0" class="thin"/>
+<line x1="160" y1="640.0" x2="150" y2="650.0" class="thin"/>
+<line x1="176" y1="640.0" x2="166" y2="650.0" class="thin"/>
+<line x1="192" y1="640.0" x2="182" y2="650.0" class="thin"/>
+<line x1="208" y1="640.0" x2="198" y2="650.0" class="thin"/>
+<line x1="224" y1="640.0" x2="214" y2="650.0" class="thin"/>
+<line x1="240" y1="640.0" x2="230" y2="650.0" class="thin"/>
+<line x1="256" y1="640.0" x2="246" y2="650.0" class="thin"/>
+<line x1="272" y1="640.0" x2="262" y2="650.0" class="thin"/>
+<line x1="288" y1="640.0" x2="278" y2="650.0" class="thin"/>
+<line x1="304" y1="640.0" x2="294" y2="650.0" class="thin"/>
+<line x1="320" y1="640.0" x2="310" y2="650.0" class="thin"/>
+<line x1="336" y1="640.0" x2="326" y2="650.0" class="thin"/>
+<line x1="352" y1="640.0" x2="342" y2="650.0" class="thin"/>
+<line x1="368" y1="640.0" x2="358" y2="650.0" class="thin"/>
+<line x1="384" y1="640.0" x2="374" y2="650.0" class="thin"/>
+<line x1="400" y1="640.0" x2="390" y2="650.0" class="thin"/>
+<line x1="416" y1="640.0" x2="406" y2="650.0" class="thin"/>
+<line x1="432" y1="640.0" x2="422" y2="650.0" class="thin"/>
+<line x1="448" y1="640.0" x2="438" y2="650.0" class="thin"/>
+<line x1="464" y1="640.0" x2="454" y2="650.0" class="thin"/>
+<line x1="480" y1="640.0" x2="470" y2="650.0" class="thin"/>
+<line x1="496" y1="640.0" x2="486" y2="650.0" class="thin"/>
+<line x1="512" y1="640.0" x2="502" y2="650.0" class="thin"/>
+<line x1="528" y1="640.0" x2="518" y2="650.0" class="thin"/>
+<line x1="544" y1="640.0" x2="534" y2="650.0" class="thin"/>
+<line x1="560" y1="640.0" x2="550" y2="650.0" class="thin"/>
+<line x1="576" y1="640.0" x2="566" y2="650.0" class="thin"/>
+<line x1="592" y1="640.0" x2="582" y2="650.0" class="thin"/>
+<line x1="608" y1="640.0" x2="598" y2="650.0" class="thin"/>
+<line x1="624" y1="640.0" x2="614" y2="650.0" class="thin"/>
+<line x1="640" y1="640.0" x2="630" y2="650.0" class="thin"/>
+<line x1="656" y1="640.0" x2="646" y2="650.0" class="thin"/>
+<line x1="672" y1="640.0" x2="662" y2="650.0" class="thin"/>
+<line x1="688" y1="640.0" x2="678" y2="650.0" class="thin"/>
+<line x1="704" y1="640.0" x2="694" y2="650.0" class="thin"/>
+<line x1="720" y1="640.0" x2="710" y2="650.0" class="thin"/>
+<line x1="736" y1="640.0" x2="726" y2="650.0" class="thin"/>
+<line x1="752" y1="640.0" x2="742" y2="650.0" class="thin"/>
+<line x1="768" y1="640.0" x2="758" y2="650.0" class="thin"/>
+<g opacity="0.9"><path d="M650.0 320.0 L744.5612904328066 246.12062296092103" class="hv" stroke-dasharray="7 6" marker-end="url(#arrY)"/><text x="754.5612904328066" y="242.12062296092103" class="t-y">launch direction, v<tspan baseline-shift="sub" font-size="9">0</tspan> at θ</text></g>
+<g class="bp-part" data-part="1">
+<rect x="613.0" y="240.0" width="14" height="400.0" class="fillp"/>
+<path d="M613.0 640.0 l-6 26 M627.0 640.0 l6 26 M607.0 666.0 h26" class="ln"/>
+<line x1="620.0" y1="640.0" x2="620.0" y2="670.0" class="hid"/>
+</g>
+<g class="bp-part" data-part="3">
+<circle cx="620.0" cy="270.0" r="3" class="thin"/>
+<circle cx="620.0" cy="290.0" r="3" class="thin"/>
+<circle cx="620.0" cy="310.0" r="3" class="thin"/>
+<circle cx="620.0" cy="330.0" r="3" class="thin"/>
+<circle cx="620.0" cy="350.0" r="3" class="thin"/>
+<circle cx="620.0" cy="370.0" r="3" class="thin"/>
+<circle cx="620.0" cy="390.0" r="3" class="thin"/>
+<rect x="606.0" y="318.0" width="28" height="24" rx="3" class="hvf"/>
+<line x1="598.0" y1="330.0" x2="642.0" y2="330.0" class="hv"/>
+</g>
+<g class="bp-part" data-part="4">
+<path d="M615.7 324.5 L292.6 576.9 L301.2 587.9 L624.3 335.5 Z" class="fillp"/>
+<path d="M296.9 582.4 L296.9 640.0 M282.9 640.0 h28" class="ln"/>
+</g>
+<g class="bp-part" data-part="8">
+<line x1="615.7" y1="324.5" x2="610.1" y2="317.4" class="thin" stroke-width="1.4"/>
+<text x="602.1" y="307.1" class="t-s" text-anchor="middle" transform="rotate(-38.0 602.1 307.1)">0 cm</text>
+<line x1="607.8" y1="330.6" x2="605.7" y2="327.9" class="thin" stroke-width="1"/>
+<line x1="599.9" y1="336.8" x2="596.2" y2="332.1" class="thin" stroke-width="1"/>
+<line x1="592.1" y1="343.0" x2="589.9" y2="340.2" class="thin" stroke-width="1"/>
+<line x1="584.2" y1="349.1" x2="580.5" y2="344.4" class="thin" stroke-width="1"/>
+<line x1="576.3" y1="355.3" x2="574.1" y2="352.5" class="thin" stroke-width="1"/>
+<line x1="568.4" y1="361.4" x2="564.7" y2="356.7" class="thin" stroke-width="1"/>
+<line x1="560.5" y1="367.6" x2="558.4" y2="364.8" class="thin" stroke-width="1"/>
+<line x1="552.6" y1="373.7" x2="549.0" y2="369.0" class="thin" stroke-width="1"/>
+<line x1="544.8" y1="379.9" x2="542.6" y2="377.1" class="thin" stroke-width="1"/>
+<line x1="536.9" y1="386.1" x2="531.3" y2="379.0" class="thin" stroke-width="1.4"/>
+<text x="523.3" y="368.7" class="t-s" text-anchor="middle" transform="rotate(-38.0 523.3 368.7)">50 cm</text>
+<line x1="529.0" y1="392.2" x2="526.9" y2="389.4" class="thin" stroke-width="1"/>
+<line x1="521.1" y1="398.4" x2="517.4" y2="393.6" class="thin" stroke-width="1"/>
+<line x1="513.2" y1="404.5" x2="511.1" y2="401.8" class="thin" stroke-width="1"/>
+<line x1="505.4" y1="410.7" x2="501.7" y2="405.9" class="thin" stroke-width="1"/>
+<line x1="497.5" y1="416.8" x2="495.3" y2="414.1" class="thin" stroke-width="1"/>
+<line x1="489.6" y1="423.0" x2="485.9" y2="418.3" class="thin" stroke-width="1"/>
+<line x1="481.7" y1="429.1" x2="479.6" y2="426.4" class="thin" stroke-width="1"/>
+<line x1="473.8" y1="435.3" x2="470.2" y2="430.6" class="thin" stroke-width="1"/>
+<line x1="466.0" y1="441.5" x2="463.8" y2="438.7" class="thin" stroke-width="1"/>
+<line x1="458.1" y1="447.6" x2="452.5" y2="440.5" class="thin" stroke-width="1.4"/>
+<text x="444.5" y="430.3" class="t-s" text-anchor="middle" transform="rotate(-38.0 444.5 430.3)">100 cm</text>
+<line x1="450.2" y1="453.8" x2="448.1" y2="451.0" class="thin" stroke-width="1"/>
+<line x1="442.3" y1="459.9" x2="438.6" y2="455.2" class="thin" stroke-width="1"/>
+<line x1="434.4" y1="466.1" x2="432.3" y2="463.3" class="thin" stroke-width="1"/>
+<line x1="426.6" y1="472.2" x2="422.9" y2="467.5" class="thin" stroke-width="1"/>
+<line x1="418.7" y1="478.4" x2="416.5" y2="475.6" class="thin" stroke-width="1"/>
+<line x1="410.8" y1="484.6" x2="407.1" y2="479.8" class="thin" stroke-width="1"/>
+<line x1="402.9" y1="490.7" x2="400.8" y2="488.0" class="thin" stroke-width="1"/>
+<line x1="395.0" y1="496.9" x2="391.4" y2="492.1" class="thin" stroke-width="1"/>
+<line x1="387.2" y1="503.0" x2="385.0" y2="500.3" class="thin" stroke-width="1"/>
+<line x1="379.3" y1="509.2" x2="373.7" y2="502.1" class="thin" stroke-width="1.4"/>
+<text x="365.7" y="491.8" class="t-s" text-anchor="middle" transform="rotate(-38.0 365.7 491.8)">150 cm</text>
+<line x1="371.4" y1="515.3" x2="369.3" y2="512.6" class="thin" stroke-width="1"/>
+<line x1="363.5" y1="521.5" x2="359.8" y2="516.8" class="thin" stroke-width="1"/>
+<line x1="355.6" y1="527.7" x2="353.5" y2="524.9" class="thin" stroke-width="1"/>
+<line x1="347.8" y1="533.8" x2="344.1" y2="529.1" class="thin" stroke-width="1"/>
+<line x1="339.9" y1="540.0" x2="337.7" y2="537.2" class="thin" stroke-width="1"/>
+<line x1="332.0" y1="546.1" x2="328.3" y2="541.4" class="thin" stroke-width="1"/>
+<line x1="324.1" y1="552.3" x2="322.0" y2="549.5" class="thin" stroke-width="1"/>
+<line x1="316.2" y1="558.4" x2="312.6" y2="553.7" class="thin" stroke-width="1"/>
+<line x1="308.4" y1="564.6" x2="306.2" y2="561.8" class="thin" stroke-width="1"/>
+<line x1="300.5" y1="570.7" x2="294.9" y2="563.7" class="thin" stroke-width="1.4"/>
+<text x="286.9" y="553.4" class="t-s" text-anchor="middle" transform="rotate(-38.0 286.9 553.4)">200 cm</text>
+</g>
+<g class="bp-part" data-part="5">
+<path d="M572.7 366.9 L610.9 415.8 L608.3 417.7 L605.6 419.5 L602.8 421.2 L599.9 422.7 L596.9 424.0 L593.9 425.2 L590.8 426.2 L587.7 427.1 L584.5 427.8 L581.3 428.3 L578.1 428.7 L574.9 428.9 L571.6 428.9 L568.4 428.8 L565.2 428.5 L562.0 428.0 L558.8 427.4 L555.6 426.5 L552.5 425.6 L549.5 424.4 L546.5 423.1 L543.6 421.7 L540.8 420.1 L538.0 418.3 L535.4 416.5 L532.9 414.4 L530.4 412.3 L528.1 410.0 L525.9 407.6 L523.9 405.1 Z" class="hvf"/>
+<line x1="606.0" y1="409.5" x2="610.9" y2="415.8" class="hv" stroke-width="1"/>
+<line x1="598.1" y1="414.6" x2="601.8" y2="421.7" class="hv" stroke-width="1"/>
+<line x1="589.4" y1="418.3" x2="591.9" y2="425.9" class="hv" stroke-width="1"/>
+<line x1="580.2" y1="420.4" x2="581.3" y2="428.3" class="hv" stroke-width="1"/>
+<line x1="570.8" y1="420.9" x2="570.6" y2="428.9" class="hv" stroke-width="1"/>
+<line x1="561.5" y1="419.8" x2="559.8" y2="427.6" class="hv" stroke-width="1"/>
+<line x1="552.5" y1="417.0" x2="549.5" y2="424.4" class="hv" stroke-width="1"/>
+<line x1="544.1" y1="412.7" x2="539.9" y2="419.5" class="hv" stroke-width="1"/>
+<line x1="536.6" y1="407.1" x2="531.2" y2="413.0" class="hv" stroke-width="1"/>
+<line x1="530.2" y1="400.2" x2="523.9" y2="405.1" class="hv" stroke-width="1"/>
+</g>
+<g class="bp-part" data-part="6">
+<line x1="572.7" y1="366.9" x2="572.7" y2="444.9" class="ln" stroke-width="1.3"/>
+<circle cx="572.7" cy="450.9" r="6" class="fillp"/>
+</g>
+<g class="bp-part" data-part="7">
+<circle cx="572.7" cy="366.9" r="5" class="hvf"/><path d="M561.7 363.9 l6 3 l-6 3 z M583.7 363.9 l-6 3 l6 3 z" class="hvf"/>
+</g>
+<line x1="296.9" y1="582.4" x2="446.9" y2="582.4" class="dim" stroke-dasharray="4 4"/>
+<path d="M401.9 582.4 A105 105 0 0 0 379.7 517.8" class="hv" stroke-width="1.6"/>
+<text x="409.9" y="552.4" class="t-y">θ = 38°</text>
+<g class="bp-part" data-part="9">
+<path d="M369.0 517.2 L351.7 530.7 L335.7 510.2 L353.0 496.7 Z" class="hvf"/>
+<line x1="370.8" y1="537.4" x2="338.2" y2="495.6" class="hv" stroke-width="3"/>
+</g>
+<g class="bp-part" data-part="10">
+<path d="M389.5 501.2 L370.6 516.0 L362.0 504.9 L380.9 490.1 Z" class="fillp"/>
+<circle cx="360.4" cy="483.4" r="16" class="bal"/>
+<path d="M371.5 497.5 q -10 -4 -12 -14" class="hv" stroke-width="1.6"/>
+</g>
+<g class="bp-part" data-part="2">
+<path d="M620.0 242.0 Q 500.2 342.7 370.4 471.4" class="band"/>
+<path d="M620.0 242.0 Q 520.2 358.7 374.4 479.4" class="band" opacity="0.55"/>
+<circle cx="620.0" cy="242.0" r="5" class="fillp"/>
+</g>
+<line x1="625.5" y1="337.1" x2="653.2" y2="372.6" class="dim"/>
+<line x1="373.4" y1="534.1" x2="401.1" y2="569.6" class="dim"/>
+<line x1="649.6" y1="367.8" x2="397.4" y2="564.8" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="532.1" y="477.4" text-anchor="middle" transform="rotate(-38.0 532.1 477.4)">x = 160 cm pullback (stop pin)</text>
+<line x1="660.0" y1="330.0" x2="660.0" y2="582.4" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<line x1="636.0" y1="330.0" x2="666.0" y2="330.0" class="dim"/>
+<line x1="636.0" y1="582.4" x2="666.0" y2="582.4" class="dim"/>
+<text x="668.0" y="456.21060244175993" >rise h = L·sin θ</text><text x="668.0" y="471.21060244175993" class="t-s">L = 205 cm, h ≈ 126 cm at 38°</text>
+</g>
+<g id="front-view">
+<text x="60" y="60" class="t-h">FRONT VIEW</text><text x="60" y="78" class="t-s">Looking down the launch line</text>
+<line x1="60" y1="300" x2="390" y2="300" class="lnb"/>
+<g class="bp-part" data-part="1"><rect x="104" y="110" width="12" height="190" class="fillp"/><rect x="334" y="110" width="12" height="190" class="fillp"/></g>
+<g class="bp-part" data-part="2"><path d="M110 118 Q 170 175 211.0 212" class="band"/><path d="M340 118 Q 280 175 239.0 212" class="band"/></g>
+<g class="bp-part" data-part="10"><ellipse cx="225.0" cy="218" rx="24" ry="14" class="fillp"/><circle cx="225.0" cy="214" r="11" class="bal"/></g>
+<g class="bp-part" data-part="4"><rect x="216.0" y="236" width="18" height="14" class="fillp"/><line x1="225.0" y1="250" x2="225.0" y2="300" class="hid"/></g>
+<g class="bp-part" data-part="5"><path d="M116 250 a 40 40 0 0 1 40 -40 v40 z" class="hvf"/></g>
+<line x1="110" y1="318" x2="340" y2="318" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/><text x="225.0" y="334" text-anchor="middle" class="t-s">poles 120 cm apart</text>
+</g>
+<rect x="800" y="40" width="360" height="330" class="thin"/>
+<text x="814" y="64" class="t-h">DETAIL A</text><text x="814" y="80" class="t-s">Angle guide quadrant, 3x, drawn in the plate frame.</text><text x="814" y="94" class="t-s">Plumb line hangs along F<tspan baseline-shift="sub" font-size="8">g</tspan>, so it reads the rail angle: 38°</text>
+<g class="bp-part" data-part="5">
+<line x1="840" y1="126" x2="1146" y2="126" class="lnb"/>
+<text x="1142" y="118" text-anchor="end" class="t-s">rail edge (mounting face)</text>
+<path d="M860.0 126.0 L860.0 348.0 L867.7 347.9 L875.5 347.5 L883.2 346.8 L890.9 345.8 L898.5 344.6 L906.2 343.1 L913.7 341.4 L921.2 339.4 L928.6 337.1 L935.9 334.6 L943.2 331.8 L950.3 328.8 L957.3 325.5 L964.2 322.0 L971.0 318.3 L977.6 314.3 L984.1 310.0 L990.5 305.6 L996.7 300.9 L1002.7 296.1 L1008.5 291.0 L1014.2 285.7 L1019.7 280.2 L1025.0 274.5 L1030.1 268.7 L1034.9 262.7 L1039.6 256.5 L1044.0 250.1 L1048.3 243.6 L1052.3 237.0 L1056.0 230.2 L1059.5 223.3 L1062.8 216.3 L1065.8 209.2 L1068.6 201.9 L1071.1 194.6 L1073.4 187.2 L1075.4 179.7 L1077.1 172.2 L1078.6 164.5 L1079.8 156.9 L1080.8 149.2 L1081.5 141.5 L1081.9 133.7 L1082.0 126.0 Z" class="hvf"/>
+<line x1="860.0" y1="330.0" x2="860.0" y2="348.0" class="hv" stroke-width="1.4"/>
+<line x1="863.8" y1="342.0" x2="863.9" y2="348.0" class="hv" stroke-width="0.8"/>
+<line x1="867.5" y1="341.9" x2="867.7" y2="347.9" class="hv" stroke-width="0.8"/>
+<line x1="871.3" y1="341.7" x2="871.6" y2="347.7" class="hv" stroke-width="0.8"/>
+<line x1="875.1" y1="341.5" x2="875.5" y2="347.5" class="hv" stroke-width="0.8"/>
+<line x1="878.3" y1="335.2" x2="879.3" y2="347.2" class="hv" stroke-width="0.8"/>
+<line x1="882.6" y1="340.8" x2="883.2" y2="346.8" class="hv" stroke-width="0.8"/>
+<line x1="886.3" y1="340.4" x2="887.1" y2="346.3" class="hv" stroke-width="0.8"/>
+<line x1="890.1" y1="339.9" x2="890.9" y2="345.8" class="hv" stroke-width="0.8"/>
+<line x1="893.8" y1="339.3" x2="894.7" y2="345.3" class="hv" stroke-width="0.8"/>
+<line x1="895.4" y1="326.9" x2="898.5" y2="344.6" class="hv" stroke-width="1.4"/>
+<text x="893.0" y="313.1" text-anchor="middle" dominant-baseline="central" class="t-y" font-size="11">10</text>
+<line x1="901.2" y1="338.0" x2="902.4" y2="343.9" class="hv" stroke-width="0.8"/>
+<line x1="904.9" y1="337.3" x2="906.2" y2="343.1" class="hv" stroke-width="0.8"/>
+<line x1="908.6" y1="336.5" x2="909.9" y2="342.3" class="hv" stroke-width="0.8"/>
+<line x1="912.3" y1="335.6" x2="913.7" y2="341.4" class="hv" stroke-width="0.8"/>
+<line x1="914.4" y1="328.8" x2="917.5" y2="340.4" class="hv" stroke-width="0.8"/>
+<line x1="919.5" y1="333.6" x2="921.2" y2="339.4" class="hv" stroke-width="0.8"/>
+<line x1="923.2" y1="332.6" x2="924.9" y2="338.3" class="hv" stroke-width="0.8"/>
+<line x1="926.7" y1="331.4" x2="928.6" y2="337.1" class="hv" stroke-width="0.8"/>
+<line x1="930.3" y1="330.2" x2="932.3" y2="335.9" class="hv" stroke-width="0.8"/>
+<line x1="929.8" y1="317.7" x2="935.9" y2="334.6" class="hv" stroke-width="1.4"/>
+<text x="925.0" y="304.5" text-anchor="middle" dominant-baseline="central" class="t-y" font-size="11">20</text>
+<line x1="937.4" y1="327.7" x2="939.6" y2="333.3" class="hv" stroke-width="0.8"/>
+<line x1="940.9" y1="326.3" x2="943.2" y2="331.8" class="hv" stroke-width="0.8"/>
+<line x1="944.4" y1="324.8" x2="946.7" y2="330.4" class="hv" stroke-width="0.8"/>
+<line x1="947.9" y1="323.3" x2="950.3" y2="328.8" class="hv" stroke-width="0.8"/>
+<line x1="948.7" y1="316.3" x2="953.8" y2="327.2" class="hv" stroke-width="0.8"/>
+<line x1="954.7" y1="320.1" x2="957.3" y2="325.5" class="hv" stroke-width="0.8"/>
+<line x1="958.1" y1="318.5" x2="960.8" y2="323.8" class="hv" stroke-width="0.8"/>
+<line x1="961.4" y1="316.7" x2="964.2" y2="322.0" class="hv" stroke-width="0.8"/>
+<line x1="964.7" y1="314.9" x2="967.6" y2="320.2" class="hv" stroke-width="0.8"/>
+<line x1="962.0" y1="302.7" x2="971.0" y2="318.3" class="hv" stroke-width="1.4"/>
+<text x="955.0" y="290.5" text-anchor="middle" dominant-baseline="central" class="t-y" font-size="11">30</text>
+<line x1="971.2" y1="311.1" x2="974.3" y2="316.3" class="hv" stroke-width="0.8"/>
+<line x1="974.5" y1="309.2" x2="977.6" y2="314.3" class="hv" stroke-width="0.8"/>
+<line x1="977.6" y1="307.2" x2="980.9" y2="312.2" class="hv" stroke-width="0.8"/>
+<line x1="980.8" y1="305.1" x2="984.1" y2="310.0" class="hv" stroke-width="0.8"/>
+<line x1="980.5" y1="298.0" x2="987.3" y2="307.9" class="hv" stroke-width="0.8"/>
+<line x1="987.0" y1="300.7" x2="990.5" y2="305.6" class="hv" stroke-width="0.8"/>
+<line x1="990.0" y1="298.5" x2="993.6" y2="303.3" class="hv" stroke-width="0.8"/>
+<line x1="993.0" y1="296.2" x2="996.7" y2="300.9" class="hv" stroke-width="0.8"/>
+<line x1="995.9" y1="293.9" x2="999.7" y2="298.5" class="hv" stroke-width="0.8"/>
+<line x1="991.1" y1="282.3" x2="1002.7" y2="296.1" class="hv" stroke-width="1.4"/>
+<text x="982.1" y="271.5" text-anchor="middle" dominant-baseline="central" class="t-y" font-size="11">40</text>
+<line x1="1001.7" y1="289.0" x2="1005.6" y2="293.5" class="hv" stroke-width="0.8"/>
+<line x1="1004.5" y1="286.5" x2="1008.5" y2="291.0" class="hv" stroke-width="0.8"/>
+<line x1="1007.3" y1="284.0" x2="1011.4" y2="288.4" class="hv" stroke-width="0.8"/>
+<line x1="1010.0" y1="281.4" x2="1014.2" y2="285.7" class="hv" stroke-width="0.8"/>
+<line x1="1008.5" y1="274.5" x2="1017.0" y2="283.0" class="hv" stroke-width="0.8"/>
+<line x1="1015.4" y1="276.0" x2="1019.7" y2="280.2" class="hv" stroke-width="0.8"/>
+<line x1="1018.0" y1="273.3" x2="1022.4" y2="277.4" class="hv" stroke-width="0.8"/>
+<line x1="1020.5" y1="270.5" x2="1025.0" y2="274.5" class="hv" stroke-width="0.8"/>
+<line x1="1023.0" y1="267.7" x2="1027.5" y2="271.6" class="hv" stroke-width="0.8"/>
+<line x1="1016.3" y1="257.1" x2="1030.1" y2="268.7" class="hv" stroke-width="1.4"/>
+<text x="1005.5" y="248.1" text-anchor="middle" dominant-baseline="central" class="t-y" font-size="11">50</text>
+<line x1="1027.9" y1="261.9" x2="1032.5" y2="265.7" class="hv" stroke-width="0.8"/>
+<line x1="1030.2" y1="259.0" x2="1034.9" y2="262.7" class="hv" stroke-width="0.8"/>
+<line x1="1032.5" y1="256.0" x2="1037.3" y2="259.6" class="hv" stroke-width="0.8"/>
+<line x1="1034.7" y1="253.0" x2="1039.6" y2="256.5" class="hv" stroke-width="0.8"/>
+<line x1="1032.0" y1="246.5" x2="1041.9" y2="253.3" class="hv" stroke-width="0.8"/>
+<line x1="1039.1" y1="246.8" x2="1044.0" y2="250.1" class="hv" stroke-width="0.8"/>
+<line x1="1041.2" y1="243.6" x2="1046.2" y2="246.9" class="hv" stroke-width="0.8"/>
+<line x1="1043.2" y1="240.5" x2="1048.3" y2="243.6" class="hv" stroke-width="0.8"/>
+<line x1="1045.1" y1="237.2" x2="1050.3" y2="240.3" class="hv" stroke-width="0.8"/>
+<line x1="1036.7" y1="228.0" x2="1052.3" y2="237.0" class="hv" stroke-width="1.4"/>
+<text x="1024.5" y="221.0" text-anchor="middle" dominant-baseline="central" class="t-y" font-size="11">60</text>
+<line x1="1048.9" y1="230.7" x2="1054.2" y2="233.6" class="hv" stroke-width="0.8"/>
+<line x1="1050.7" y1="227.4" x2="1056.0" y2="230.2" class="hv" stroke-width="0.8"/>
+<line x1="1052.5" y1="224.1" x2="1057.8" y2="226.8" class="hv" stroke-width="0.8"/>
+<line x1="1054.1" y1="220.7" x2="1059.5" y2="223.3" class="hv" stroke-width="0.8"/>
+<line x1="1050.3" y1="214.7" x2="1061.2" y2="219.8" class="hv" stroke-width="0.8"/>
+<line x1="1057.3" y1="213.9" x2="1062.8" y2="216.3" class="hv" stroke-width="0.8"/>
+<line x1="1058.8" y1="210.4" x2="1064.4" y2="212.7" class="hv" stroke-width="0.8"/>
+<line x1="1060.3" y1="206.9" x2="1065.8" y2="209.2" class="hv" stroke-width="0.8"/>
+<line x1="1061.7" y1="203.4" x2="1067.3" y2="205.6" class="hv" stroke-width="0.8"/>
+<line x1="1051.7" y1="195.8" x2="1068.6" y2="201.9" class="hv" stroke-width="1.4"/>
+<text x="1038.5" y="191.0" text-anchor="middle" dominant-baseline="central" class="t-y" font-size="11">70</text>
+<line x1="1064.2" y1="196.3" x2="1069.9" y2="198.3" class="hv" stroke-width="0.8"/>
+<line x1="1065.4" y1="192.7" x2="1071.1" y2="194.6" class="hv" stroke-width="0.8"/>
+<line x1="1066.6" y1="189.2" x2="1072.3" y2="190.9" class="hv" stroke-width="0.8"/>
+<line x1="1067.6" y1="185.5" x2="1073.4" y2="187.2" class="hv" stroke-width="0.8"/>
+<line x1="1062.8" y1="180.4" x2="1074.4" y2="183.5" class="hv" stroke-width="0.8"/>
+<line x1="1069.6" y1="178.3" x2="1075.4" y2="179.7" class="hv" stroke-width="0.8"/>
+<line x1="1070.5" y1="174.6" x2="1076.3" y2="175.9" class="hv" stroke-width="0.8"/>
+<line x1="1071.3" y1="170.9" x2="1077.1" y2="172.2" class="hv" stroke-width="0.8"/>
+<line x1="1072.0" y1="167.2" x2="1077.9" y2="168.4" class="hv" stroke-width="0.8"/>
+<line x1="1060.9" y1="161.4" x2="1078.6" y2="164.5" class="hv" stroke-width="1.4"/>
+<text x="1047.1" y="159.0" text-anchor="middle" dominant-baseline="central" class="t-y" font-size="11">80</text>
+<line x1="1073.3" y1="159.8" x2="1079.3" y2="160.7" class="hv" stroke-width="0.8"/>
+<line x1="1073.9" y1="156.1" x2="1079.8" y2="156.9" class="hv" stroke-width="0.8"/>
+<line x1="1074.4" y1="152.3" x2="1080.3" y2="153.1" class="hv" stroke-width="0.8"/>
+<line x1="1074.8" y1="148.6" x2="1080.8" y2="149.2" class="hv" stroke-width="0.8"/>
+<line x1="1069.2" y1="144.3" x2="1081.2" y2="145.3" class="hv" stroke-width="0.8"/>
+<line x1="1075.5" y1="141.1" x2="1081.5" y2="141.5" class="hv" stroke-width="0.8"/>
+<line x1="1075.7" y1="137.3" x2="1081.7" y2="137.6" class="hv" stroke-width="0.8"/>
+<line x1="1075.9" y1="133.5" x2="1081.9" y2="133.7" class="hv" stroke-width="0.8"/>
+<line x1="1076.0" y1="129.8" x2="1082.0" y2="129.9" class="hv" stroke-width="0.8"/>
+<line x1="1064.0" y1="126.0" x2="1082.0" y2="126.0" class="hv" stroke-width="1.4"/>
+</g>
+<g class="bp-part" data-part="6">
+<line x1="860" y1="126" x2="1005.3" y2="312.0" class="ln" stroke-width="1.5"/>
+<circle cx="1011.5" cy="319.9" r="9" class="fillp"/><circle cx="1011.5" cy="319.9" r="3" class="thin"/>
+<text x="1027.5" y="323.9" class="t-s">steel washer, 20 g</text>
+</g>
+<g class="bp-part" data-part="7"><circle cx="860" cy="126" r="9" class="hvf"/><path d="M838 119 l13 7 l-13 7z M882 119 l-13 7 l13 7z" class="hvf"/></g>
+<rect x="800" y="390" width="360" height="240" class="thin"/>
+<text x="814" y="414" class="t-h">DETAIL B</text><text x="814" y="430" class="t-s">Pullback stop, 2x, rail drawn level</text>
+<g class="bp-part" data-part="4">
+<rect x="820" y="536" width="320" height="26" class="fillp"/>
+</g>
+<g class="bp-part" data-part="8">
+<circle cx="860.0" cy="549" r="4.5" class="thin"/>
+<line x1="860.0" y1="536" x2="860.0" y2="526" class="thin"/>
+<text x="860.0" y="522" text-anchor="middle" class="t-s">150</text>
+<circle cx="908.0" cy="549" r="4.5" class="thin"/>
+<line x1="908.0" y1="536" x2="908.0" y2="526" class="thin"/>
+<text x="908.0" y="522" text-anchor="middle" class="t-s">155</text>
+<circle cx="956.0" cy="549" r="4.5" class="thin"/>
+<line x1="956.0" y1="536" x2="956.0" y2="526" class="thin"/>
+<text x="956.0" y="522" text-anchor="middle" class="t-s">160</text>
+<circle cx="1004.0" cy="549" r="4.5" class="thin"/>
+<line x1="1004.0" y1="536" x2="1004.0" y2="526" class="thin"/>
+<text x="1004.0" y="522" text-anchor="middle" class="t-s">165</text>
+<circle cx="1052.0" cy="549" r="4.5" class="thin"/>
+<line x1="1052.0" y1="536" x2="1052.0" y2="526" class="thin"/>
+<text x="1052.0" y="522" text-anchor="middle" class="t-s">170</text>
+<circle cx="1100.0" cy="549" r="4.5" class="thin"/>
+<line x1="1100.0" y1="536" x2="1100.0" y2="526" class="thin"/>
+<text x="1100.0" y="522" text-anchor="middle" class="t-s">175</text>
+</g>
+<g class="bp-part" data-part="9">
+<rect x="940.0" y="492" width="32" height="30" rx="2" class="hvf"/>
+<line x1="956.0" y1="480" x2="956.0" y2="570" class="hv" stroke-width="4"/>
+<circle cx="956.0" cy="476" r="5" class="hvf"/>
+<text x="978.0" y="488" class="t-y" font-size="11">pin in 160 cm hole</text>
+</g>
+<g class="bp-part" data-part="10">
+<rect x="882.0" y="502" width="56" height="20" rx="2" class="fillp"/>
+<circle cx="910.0" cy="474" r="20" class="bal"/>
+<path d="M882.0 512 h-30 M852.0 506 v12" class="ln"/>
+<text x="848.0" y="580" class="t-s">release clip: squeeze to fire</text>
+</g>
+<path d="M990 596 h150" class="hv" marker-end="url(#arrY)"/><text x="990" y="614" class="t-s">pull direction (carriage stops at pin)</text>
+<rect x="800" y="650" width="360" height="96" class="ln" stroke-width="1.5"/>
+<line x1="800" y1="686" x2="1160" y2="686" class="thin"/><line x1="980" y1="686" x2="980" y2="746" class="thin"/><line x1="800" y1="716" x2="1160" y2="716" class="thin"/>
+<text x="812" y="674" class="t-h">DIAL IT IN · Angle guide + pullback stop</text>
+<text x="812" y="706" class="t-s">Drawn by: S. Chhatbar, S. Konreddy</text><text x="992" y="706" class="t-s">Units: cm unless noted</text>
+<text x="812" y="736" class="t-s">Scale: not to scale (NTS)</text><text x="992" y="736" class="t-s">Due 12/17 · Sheet 1 of 1</text>
+<g class="bp-callout" data-part="1" tabindex="-1"><line x1="628.0" y1="500.0" x2="710.0" y2="520.0" class="lead"/><circle cx="710.0" cy="520.0" r="13"/><text x="710.0" y="520.0">1</text></g>
+<g class="bp-callout" data-part="2" tabindex="-1"><line x1="508.2" y1="340.7" x2="510.2" y2="292.7" class="lead"/><circle cx="510.2" cy="292.7" r="13"/><text x="510.2" y="292.7">2</text></g>
+<g class="bp-callout" data-part="3" tabindex="-1"><line x1="636.0" y1="326.0" x2="700.0" y2="270.0" class="lead"/><circle cx="700.0" cy="270.0" r="13"/><text x="700.0" y="270.0">3</text></g>
+<g class="bp-callout" data-part="4" tabindex="-1"><line x1="407.4" y1="506.2" x2="464.1" y2="578.7" class="lead"/><circle cx="464.1" cy="578.7" r="13"/><text x="464.1" y="578.7">4</text></g>
+<g class="bp-callout" data-part="5" tabindex="-1"><line x1="612.7" y1="406.9" x2="692.7" y2="406.9" class="lead"/><circle cx="692.7" cy="406.9" r="13"/><text x="692.7" y="406.9">5</text></g>
+<g class="bp-callout" data-part="6" tabindex="-1"><line x1="578.7" y1="450.9" x2="642.7" y2="486.9" class="lead"/><circle cx="642.7" cy="486.9" r="13"/><text x="642.7" y="486.9">6</text></g>
+<g class="bp-callout" data-part="7" tabindex="-1"><line x1="570.7" y1="358.9" x2="562.7" y2="296.9" class="lead"/><circle cx="562.7" cy="296.9" r="13"/><text x="562.7" y="296.9">7</text></g>
+<g class="bp-callout" data-part="8" tabindex="-1"><line x1="524.7" y1="386.7" x2="466.4" y2="350.4" class="lead"/><circle cx="466.4" cy="350.4" r="13"/><text x="466.4" y="350.4">8</text></g>
+<g class="bp-callout" data-part="9" tabindex="-1"><line x1="342.5" y1="501.1" x2="355.4" y2="466.4" class="lead"/><circle cx="355.4" cy="466.4" r="13"/><text x="355.4" y="466.4">9</text></g>
+<g class="bp-callout" data-part="10" tabindex="-1"><line x1="348.4" y1="473.4" x2="290.4" y2="423.4" class="lead"/><circle cx="290.4" cy="423.4" r="13"/><text x="290.4" y="423.4">10</text></g>
+<g class="bp-callout" data-part="5" tabindex="-1"><line x1="1058.6" y1="201.9" x2="1120.0" y2="280.0" class="lead"/><circle cx="1120.0" cy="280.0" r="13"/><text x="1120.0" y="280.0">5</text></g>
+<g class="bp-callout" data-part="6" tabindex="-1"><line x1="1002.5" y1="323.9" x2="967.5" y2="335.9" class="lead"/><circle cx="967.5" cy="335.9" r="13"/><text x="967.5" y="335.9">6</text></g>
+<g class="bp-callout" data-part="7" tabindex="-1"><line x1="854.0" y1="134.0" x2="830.0" y2="176.0" class="lead"/><circle cx="830.0" cy="176.0" r="13"/><text x="830.0" y="176.0">7</text></g>
+<g class="bp-callout" data-part="9" tabindex="-1"><line x1="972.0" y1="496.0" x2="1052.0" y2="456.0" class="lead"/><circle cx="1052.0" cy="456.0" r="13"/><text x="1052.0" y="456.0">9</text></g>
+<g class="bp-callout" data-part="10" tabindex="-1"><line x1="890.0" y1="474.0" x2="836.0" y2="456.0" class="lead"/><circle cx="836.0" cy="456.0" r="13"/><text x="836.0" y="456.0">10</text></g>
+<g class="bp-callout" data-part="8" tabindex="-1"><line x1="1058.0" y1="518.0" x2="1120.0" y2="506.0" class="lead"/><circle cx="1120.0" cy="506.0" r="13"/><text x="1120.0" y="506.0">8</text></g>
+</svg>
+      </div>
+      <ul class="bp-legend reveal" id="bp-legend" aria-label="Blueprint parts">
+        <li><button type="button" data-part="1" aria-pressed="false"><span class="n">1</span><span><b>Staked holder poles</b><span class="d">Two 1.8 m poles, 120 cm apart, driven 25 cm into the ground. Replaces the two people who held the launcher and swayed.</span><span class="tags"><span class="tag f">F</span></span></span></button></li>
+        <li><button type="button" data-part="2" aria-pressed="false"><span class="n">2</span><span><b>Elastic bands</b><span class="d">The original surgical tubing. Calibrated effective k ≈ 59 N/m. Pulls along the rail with F = kx.</span><span class="tags"><span class="tag f">F</span><span class="tag e">E</span></span></span></button></li>
+        <li><button type="button" data-part="3" aria-pressed="false"><span class="n">3</span><span><b>Height collar and pin</b><span class="d">Slides on the front pole and pins at 10 cm steps. Raising it raises the front of the rail: sin θ = h / L.</span><span class="tags"><span class="tag k">K</span></span></span></button></li>
+        <li><button type="button" data-part="4" aria-pressed="false"><span class="n">4</span><span><b>Launch rail</b><span class="d">A 205 cm 2×4 board. Forces the pull, and so the launch, to happen along one fixed line at angle θ.</span><span class="tags"><span class="tag k">K</span><span class="tag f">F</span></span></span></button></li>
+        <li><button type="button" data-part="5" aria-pressed="false"><span class="n">5</span><span><b>Angle guide quadrant</b><span class="d">Quarter-circle plate with 1° marks, zero mark set perpendicular to the rail. Reads θ directly. See detail A.</span><span class="tags"><span class="tag k">K</span></span></span></button></li>
+        <li><button type="button" data-part="6" aria-pressed="false"><span class="n">6</span><span><b>Plumb bob</b><span class="d">20 g washer on a string. Tension balances F<sub>g</sub>, so the string always hangs true vertical.</span><span class="tags"><span class="tag f">F</span></span></span></button></li>
+        <li><button type="button" data-part="7" aria-pressed="false"><span class="n">7</span><span><b>Angle lock wing nut</b><span class="d">Clamps the collar once the guide reads the target angle. Static friction holds it against the band force.</span><span class="tags"><span class="tag f">F</span></span></span></button></li>
+        <li><button type="button" data-part="8" aria-pressed="false"><span class="n">8</span><span><b>Pullback scale</b><span class="d">Centimeter marks along the rail from the rest point, with pin holes every 5 cm from 150 to 200 cm.</span><span class="tags"><span class="tag e">E</span></span></span></button></li>
+        <li><button type="button" data-part="9" aria-pressed="false"><span class="n">9</span><span><b>Pullback stop block</b><span class="d">A wood block held by a steel pin. The carriage can't pass it, so x is the same every shot and so is ½kx². See detail B.</span><span class="tags"><span class="tag e">E</span><span class="tag p">p</span></span></span></button></li>
+        <li><button type="button" data-part="10" aria-pressed="false"><span class="n">10</span><span><b>Pouch carriage and release clip</b><span class="d">Sled that rides the rail holding the pouch. A squeeze clip releases it without the puller's hand pushing, so the only impulse comes from the bands.</span><span class="tags"><span class="tag p">p</span><span class="tag f">F</span></span></span></button></li>
+      </ul>
+    </div>
+    <div class="bp-specs reveal">
+      <div><h4>Why a rail?</h4><p>The rail turns two hand-held guesses into two settings you read off a scale. Angle comes from the collar height. Pullback comes from the pin hole.</p></div>
+      <div><h4>Design numbers</h4><p>θ range 20° to 60° · x range 150 to 200 cm · at 38° and 160 cm: E<sub>el</sub> ≈ 75 J, v<sub>0</sub> ≈ 24.6 m/s, predicted range ≈ 59.8 m.</p></div>
+      <div><h4>Setup check before each shot</h4><p>Let the plumb bob stop swinging, read the quadrant, confirm the pin hole, then fire with the release clip.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCEDURE ================= -->
+<section id="procedure" class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Procedure: proving the modification works</h2>
+      <span class="pts">Rubric · 10 pts</span>
+    </div>
+    <p class="section-intro reveal">A controlled comparison: the same launcher, balloons, people and target, fired hand-held and then guided. If the guide works, the guided landings bunch together.</p>
+
+    <div class="proc-grid">
+      <div class="reveal">
+        <h3>Setup</h3>
+        <dl class="kv">
+          <dt>Question</dt><dd>Does the angle guide and pullback stop reduce the spread of landing distances?</dd>
+          <dt>Hypothesis</dt><dd>If θ and x are fixed by the guide, then landing spread falls below 3 m, because range R = (k/m)x²·sin 2θ / g depends only on settings the guide now controls.</dd>
+          <dt>Independent</dt><dd>Launch method: hand-held (unguided) vs. rail with guide (guided)</dd>
+          <dt>Dependent</dt><dd>Horizontal landing distance d (m) and airtime t (s), used to compute the actual launch angle</dd>
+          <dt>Controlled</dt><dd>Target setting 38° and 160 cm, balloon mass 0.25 ± 0.01 kg, same bands, same field and launch point, same puller and timers, launches in calm wind</dd>
+        </dl>
+        <div class="callout">
+          <h4>Materials</h4>
+          <ul>
+            <li>Launcher with rail kit (blueprint parts 1 to 10)</li>
+            <li>30 m tape measure, meter stick, 6 marker cones</li>
+            <li>2 stopwatches, kitchen scale, 24 water balloons</li>
+            <li>Phone on a tripod for side-view video (angle check)</li>
+            <li>Data sheet (the table below), safety goggles</li>
+          </ul>
+        </div>
+        <div class="callout warn" style="margin-top:1rem">
+          <h4>Safety</h4>
+          <ul>
+            <li>Goggles for anyone within 3 m of the launcher</li>
+            <li>Keep the launch lane clear; call "launching" before every release</li>
+            <li>Never stand in front of the rail while the carriage is pinned</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3>Steps</h3>
+        <ol class="steps">
+          <li><div><b>Prepare balloons.</b><p>Fill and weigh every balloon. Keep only those between 0.24 and 0.26 kg, since a heavier balloon launches slower from the same energy.</p></div></li>
+          <li><div><b>Mark the field.</b><p>Mark the launch point. Lay the tape along the launch line and place cones every 10 m so spotters can judge landings.</p></div></li>
+          <li><div><b>Unguided baseline (10 shots).</b><p>Without the rail, two people hold the poles and aim "about 38°"; the puller pulls "about 160 cm" using a meter stick, the way we did in the lab.</p></div></li>
+          <li><div><b>Measure each shot.</b><p>A spotter flags the first point of contact and we tape it from the launch point (d). Two timers start at release and stop at impact; average them (t). Record both before the next shot.</p></div></li>
+          <li><div><b>Install the modification.</b><p>Stake the poles, mount the rail, raise the collar until the plumb line rests on 38°, lock the wing nut, and pin the stop at 160 cm.</p></div></li>
+          <li><div><b>Guided trials (10 shots).</b><p>Before each shot, let the plumb bob settle and re-read the angle. Pull the carriage to the pin and fire with the release clip. Measure d and t exactly as in step 4.</p></div></li>
+          <li><div><b>Calculate per shot.</b><p>v<sub>x</sub> = d/t, v<sub>y</sub> = gt/2, actual angle θ = tan⁻¹(v<sub>y</sub>/v<sub>x</sub>), v<sub>0</sub> = √(v<sub>x</sub>² + v<sub>y</sub>²), H = v<sub>y</sub>²/2g, k = mv<sub>0</sub>²/x².</p></div></li>
+          <li><div><b>Compare the groups.</b><p>Find the mean, standard deviation and range of d for each method, and the spread of the actual angle. Percent improvement = 1 − SD<sub>guided</sub>/SD<sub>unguided</sub>. Check the three success criteria from the goal.</p></div></li>
+          <li><div><b>Control for wind.</b><p>Run a second round in alternating order (unguided, guided, unguided...) so a change in wind can't favor one method.</p></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="test-entry reveal">
+      <h3>Data table (type in real results)</h3>
+      <p class="prose">This table is the procedure's data sheet. Unguided rows 1 to 3 are prefilled with our actual lab practice shots, converted to meters. Type guided results in as we test, and the statistics and verdict update. Entries are saved in this browser.</p>
+      <div class="table-wrap">
+        <table id="test-table">
+          <thead>
+            <tr><th scope="col">Shot</th><th scope="col">Unguided d (m)</th><th scope="col">Unguided t (s)</th><th scope="col">Unguided θ</th><th scope="col">Guided d (m)</th><th scope="col">Guided t (s)</th><th scope="col">Guided θ</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="test-results" id="test-results" aria-live="polite"></div>
+      <div class="verdict wait" id="test-verdict" aria-live="polite">Enter at least 3 guided shots to see whether the modification meets its goal.</div>
+      <p style="margin-top:0.8rem"><button type="button" class="btn btn-line" id="test-reset">Reset to lab data</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHYSICS ================= -->
+<section id="physics" class="tint">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Kinematics, forces, energy and momentum</h2>
+      <span class="pts">Rubric · 5 pts</span>
+    </div>
+    <p class="section-intro reveal">The rubric asks how each topic shows up in our goal, our inspiration, our procedure and our blueprint labels. One row per topic.</p>
+    <div class="table-wrap reveal">
+      <table class="matrix">
+        <thead>
+          <tr><th scope="col">Topic</th><th scope="col">In our goal</th><th scope="col">In our inspiration</th><th scope="col">In our procedure</th><th scope="col">In our blueprint labels</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Kinematics<small>motion with constant a = −g</small></th>
+            <td>Range is <span class="eq">R = v<sub>0</sub>² sin 2θ / g</span>. A few degrees of angle error moves the landing, and our lab balloons launched anywhere from 18° to 35°.</td>
+            <td>The gunner's quadrant exists because projectile range depends on launch angle; it lets crews repeat an elevation exactly.</td>
+            <td>We compute <span class="eq">v<sub>x</sub> = d/t</span>, <span class="eq">v<sub>y</sub> = gt/2</span>, actual θ and <span class="eq">H = v<sub>y</sub>²/2g</span> from each shot.</td>
+            <td>Part 3 sets θ through <span class="eq">sin θ = h/L</span>. Parts 4 and 5 fix and read the direction of v<sub>0</sub>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Forces<small>what pushes and pulls</small></th>
+            <td>Two people holding poles apply uneven forces and tilt the launcher. Staked poles and a rigid rail replace those changing human forces with fixed ones.</td>
+            <td>A plumb bob in equilibrium: tension balances F<sub>g</sub> (ΣF = 0), so the string is a true vertical line.</td>
+            <td>In flight the only force is F<sub>g</sub> (we ignore drag), so a<sub>x</sub> = 0 and a<sub>y</sub> = −g. That is why v<sub>x</sub> = d/t is valid.</td>
+            <td>Part 2: <span class="eq">F = kx</span> along the rail. Part 6: F<sub>g</sub> and tension. Part 7: static friction holds the angle. Part 1: ground stakes supply the normal and friction forces.</td>
+          </tr>
+          <tr>
+            <th scope="row">Energy<small>E<sub>el</sub> → E<sub>k</sub> → E<sub>g</sub></small></th>
+            <td>Same pullback means the same <span class="eq">½kx² = ½mv<sub>0</sub>²</span>. A 4% pullback error becomes an 8% energy error and about an 8% range error.</td>
+            <td>The compound bow's draw stop fixes x, so the stored elastic energy is identical every shot.</td>
+            <td>We compute <span class="eq">k = mv<sub>0</sub>²/x²</span> each trial; guided trials should give nearly identical v<sub>0</sub> because x never changes.</td>
+            <td>Parts 8 and 9 fix x = 160 cm, storing <span class="eq">½(59)(1.60)² ≈ 75 J</span>, which becomes about 24.6 m/s of launch speed.</td>
+          </tr>
+          <tr>
+            <th scope="row">Momentum<small>p = mv, J = FΔt = Δp</small></th>
+            <td>The bands give the balloon an impulse <span class="eq">J = Δp = mv<sub>0</sub></span>. The same stroke gives the same impulse, so the same launch momentum.</td>
+            <td>Like the draw stop, a fixed stroke length means the band force acts over the same distance and time every shot, so the impulse repeats.</td>
+            <td>We weigh balloons: for the same energy, <span class="eq">p = √(2mE)</span> grows with mass while v<sub>0</sub> shrinks, so mass is a hidden variable we control.</td>
+            <td>Part 10: the release clip lets go without a push, so the bands are the only source of impulse (≈ 6.1 kg·m/s). Part 9: the pin takes the carriage's force at full draw.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="moment-viewer">
+      <div class="reveal">
+        <h3>The four lab moments, done right</h3>
+        <p class="prose">The same four moments from the lab sheet, computed for a guided shot at 38° and 160 cm. Choose a moment or drag the time slider.</p>
+        <div class="moment-tabs" role="group" aria-label="Flight moment">
+          <button type="button" class="chip" data-moment="0" aria-pressed="true">At release</button>
+          <button type="button" class="chip" data-moment="1" aria-pressed="false">Just after leaving</button>
+          <button type="button" class="chip" data-moment="2" aria-pressed="false">Highest point</button>
+          <button type="button" class="chip" data-moment="3" aria-pressed="false">Reaches the ground</button>
+        </div>
+        <div class="moment-stage"><canvas id="moment-canvas" width="960" height="540" aria-label="Trajectory with the balloon at the selected moment" role="img"></canvas></div>
+        <div class="slider-row">
+          <label for="moment-t">Time</label>
+          <input type="range" id="moment-t" min="-0.15" max="1" step="0.005" value="-0.15">
+          <output id="moment-t-out" class="num">release</output>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="moment-panels">
+          <div class="panel"><h4>Energy bar graph</h4><svg id="energy-svg" viewBox="0 0 220 200" role="img" aria-label="Energy bar graph"></svg></div>
+          <div class="panel"><h4>Free body diagram</h4><svg id="fbd-svg" viewBox="0 0 220 200" role="img" aria-label="Free body diagram"></svg></div>
+        </div>
+        <div class="moment-text" id="moment-text" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOFI MODEL ================= -->
+<section id="model" class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Lofi functional model (interactive)</h2>
+      <span class="pts">Rubric · 10 pts</span>
+    </div>
+    <p class="section-intro reveal">Our working model of the modification. It isn't to scale, but it does the two key jobs: the plumb line shows the true angle however the rail tilts, and the pouch can only be pulled back as far as the stop pin.</p>
+    <div class="lofi">
+      <div class="lofi-stage reveal">
+        <svg id="lofi-svg" viewBox="0 0 800 460" role="application" aria-label="Interactive lofi model. Drag the rail end to change angle, drag the pouch to pull back. Use the sliders below for keyboard control."></svg>
+        <div class="lofi-readout">
+          <div><div class="label">Quadrant reads</div><div class="value" id="lofi-angle">38°</div></div>
+          <div><div class="label">Pull-back</div><div class="value" id="lofi-pull">160 cm</div></div>
+          <div><div class="label">Predicted landing</div><div class="value" id="lofi-range">–</div></div>
+        </div>
+        <div class="lofi-controls">
+          <div class="control"><label for="lofi-angle-in">Rail angle <output for="lofi-angle-in" id="lofi-angle-o">38°</output></label><input id="lofi-angle-in" type="range" min="20" max="60" step="1" value="38"></div>
+          <div class="control"><label for="lofi-pin-in">Stop pin hole <output for="lofi-pin-in" id="lofi-pin-o">160 cm</output></label><input id="lofi-pin-in" type="range" min="150" max="200" step="5" value="160"></div>
+          <label class="toggle"><input type="checkbox" id="lofi-pin-on" checked><span>Stop pin installed (uncheck to feel the hand-held version)</span></label>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3>Try it</h3>
+        <ol class="build-list">
+          <li><span><b>Tilt the rail.</b> Drag the yellow handle at the back end up or down. The plumb bob swings, then settles straight down and reads the new angle.</span></li>
+          <li><span><b>Pull the pouch back.</b> Drag the red balloon down the rail. It stops dead at the pin, every time.</span></li>
+          <li><span><b>Remove the pin.</b> Uncheck "Stop pin installed" and pull again. Now nothing stops you, which is how the launcher worked before.</span></li>
+        </ol>
+        <h3 style="margin-top:var(--space-l)">What it proves</h3>
+        <ul class="proves">
+          <li><b>Angle you can read.</b> Gravity pulls the plumb bob straight down, so the scale shows the real launch angle, not a guess.</li>
+          <li><b>Pull-back you can repeat.</b> The pin fixes the stretch, so the stored energy ½kx², and the predicted landing, is the same on every shot.</li>
+          <li><b>A prediction you can check.</b> The readout turns your settings into a landing distance with the same equations as the game and the error budget.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="game" class="game-section dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>The accuracy game</h2>
+      <span class="pts stretch">Stretch · +2 +1 +1 +1</span>
+    </div>
+    <p class="section-intro reveal">Fire water balloons at a target. Just like a real slingshot, every launch wobbles a little, so the balloon never goes exactly where you aimed. Play hand-held (big wobble) and then with our guide (small wobble) to feel what our modification does.</p>
+    <ol class="howto reveal" aria-label="How to play">
+      <li><b>Aim</b><span>Drag the balloon back and let go. Or set the two sliders and press Launch.</span></li>
+      <li><b>Watch</b><span>The dotted line shows where a perfect shot would go. The real shot wobbles off it.</span></li>
+      <li><b>Learn</b><span>The coach panel tells you why you missed and what to change.</span></li>
+    </ol>
+    <details class="physics-note reveal">
+      <summary>The physics running the game</summary>
+      <p>Stretch energy becomes speed: ½kx² = ½mv<sub>0</sub>², so v<sub>0</sub> = x√(k/m). Then the balloon follows x(t) = v<sub>0</sub>cos θ·t and y(t) = v<sub>0</sub>sin θ·t − ½gt², with no air drag. Each launch adds a random angle and pull-back error, about ±5° and ±7 cm hand-held, or ±0.8° and ±1 cm with our guide.</p>
+    </details>
+
+    <div class="game-shell">
+      <div>
+        <div class="game-stage" id="game-stage">
+          <canvas id="game-canvas" width="1280" height="720" aria-label="Game view: slingshot on the left, target on the right. Drag back from the pouch to aim, or use the sliders and the Launch button." role="img"></canvas>
+          <div class="game-banner" id="game-banner">
+            <div class="inner">
+              <h3 id="banner-title">Level 1 · Open field</h3>
+              <p id="banner-text">Hit the target with 2 of 5 balloons. Drag back from the pouch to aim, or use the sliders.</p>
+              <button type="button" class="btn btn-primary" id="banner-btn">Start level</button>
+            </div>
+          </div>
+        </div>
+        <div class="game-controls">
+          <div class="control"><label for="g-angle">Angle: how steep <output id="g-angle-o" for="g-angle">40.0°</output></label><input type="range" id="g-angle" min="10" max="75" step="0.5" value="40" aria-describedby="g-angle-h"><span class="help" id="g-angle-h">Steeper goes higher. 45° goes farthest.</span></div>
+          <div class="control"><label for="g-pull">Pull-back: how hard <output id="g-pull-o" for="g-pull">1.50 m</output></label><input type="range" id="g-pull" min="0.80" max="2.00" step="0.01" value="1.50" aria-describedby="g-pull-h"><span class="help" id="g-pull-h">More stretch stores more energy, so it flies farther.</span></div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="g-launch">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 Q10 4 20 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="8" r="3" fill="currentColor"/></svg>
+              Launch
+            </button>
+            <button type="button" class="btn btn-ghost" id="g-solve">Calculate the pull-back for me</button>
+            <label class="toggle"><input type="checkbox" id="g-preview" checked><span id="g-preview-label">Show predicted path</span></label>
+            <span class="hint"><kbd>←</kbd><kbd>→</kbd> angle · <kbd>↑</kbd><kbd>↓</kbd> pullback · <kbd>Space</kbd> launch</span>
+          </div>
+          <p class="sr-only" id="g-solve-out" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="game-side">
+        <div class="gcard">
+          <h4>How steady is the launcher?</h4>
+          <div class="seg" role="group" aria-label="Launcher mode">
+            <button type="button" data-mode="unguided" aria-pressed="false">Hand-held</button>
+            <button type="button" data-mode="guided" aria-pressed="true">With our guide</button>
+          </div>
+          <p class="table-note" id="mode-note" style="color:var(--on-teal-2);margin:0.6rem 0 0">Our guide keeps the wobble small: about ±1° of angle and ±1 cm of pull-back.</p>
+        </div>
+        <div class="gcard">
+          <h4>Planet (real gravity)</h4>
+          <div class="planet-row" role="group" aria-label="Planet">
+            <button type="button" data-planet="earth" aria-pressed="true"><i style="background:radial-gradient(circle at 35% 35%,oklch(0.75 0.12 230),oklch(0.50 0.12 160))"></i>Earth<small>9.81</small></button>
+            <button type="button" data-planet="moon" aria-pressed="false"><i style="background:radial-gradient(circle at 35% 35%,oklch(0.90 0 0),oklch(0.55 0 0))"></i>Moon<small>1.62</small></button>
+            <button type="button" data-planet="mars" aria-pressed="false"><i style="background:radial-gradient(circle at 35% 35%,oklch(0.75 0.14 45),oklch(0.48 0.14 35))"></i>Mars<small>3.71</small></button>
+            <button type="button" data-planet="jupiter" aria-pressed="false"><i style="background:radial-gradient(circle at 35% 35%,oklch(0.88 0.06 70),oklch(0.62 0.10 50))"></i>Jupiter<small>24.79</small></button>
+          </div>
+        </div>
+        <div class="gcard">
+          <div class="score-row"><span>Level <b id="g-level">1</b>/6</span><span>Splashes <b id="g-hits">0</b>/<span id="g-need">2</span></span></div>
+          <div class="balloons" id="g-balloons" aria-label="Balloons left" style="margin-top:0.6rem"></div>
+          <div class="moment-tabs" role="group" aria-label="Jump to level" id="g-levels" style="margin:0.8rem 0 0"></div>
+        </div>
+        <div class="gcard feedback" id="g-feedback" aria-live="polite">
+          <h4>Coach</h4>
+          <p>Launch a balloon and this panel tells you where it landed, why it missed, and what to try next.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-data">
+      <div class="reveal">
+        <h3>Shot log</h3>
+        <div class="table-wrap">
+          <table id="shot-log">
+            <thead><tr><th scope="col">#</th><th scope="col">Launcher</th><th scope="col">You set</th><th scope="col">It fired</th><th scope="col">Landed</th><th scope="col">Off by</th><th scope="col">Bigger wobble</th></tr></thead>
+            <tbody><tr class="empty-row"><td colspan="7">No shots yet. Your launches will appear here.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="reveal" id="spread">
+        <div class="section-head" style="margin-bottom:0.6rem"><h3 style="margin:0">Spread: guided vs. unguided</h3><span class="pts stretch">+1</span></div>
+        <div class="table-wrap">
+          <table id="spread-table">
+            <thead><tr><th scope="col">Launcher</th><th scope="col">Shots</th><th scope="col">Average error</th><th scope="col">Typical scatter (±SD)</th><th scope="col">Worst miss</th><th scope="col">Hit rate</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-note" style="color:var(--on-teal-2)">How far each shot landed from where a perfect launch would have gone, as a percent, so shots at any target or planet compare fairly. Smaller scatter means a more repeatable launcher.</p>
+        <div class="strip-plot">
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between">
+            <h4 style="margin:0;font-size:0.95rem;color:var(--on-teal)">Fire 200 balloons each way at your current settings</h4>
+            <button type="button" class="btn btn-ghost" id="sim-run" style="min-height:38px;padding:0.35rem 0.9rem;font-size:0.88rem">Run simulation</button>
+          </div>
+          <canvas id="strip-canvas" width="900" height="375" aria-label="Strip plot of simulated landing distances for hand-held and guided launches" role="img"></canvas>
+          <div class="legend-inline"><span><i style="background:oklch(0.80 0.03 185)"></i>Hand-held</span><span><i style="background:var(--hivis)"></i>Guided</span><span><i style="background:var(--balloon)"></i>Target</span></div>
+          <p class="table-note" id="sim-summary" style="color:var(--on-teal-2)" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ERROR BUDGET ================= -->
+<section id="budget" class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Error budget: which mistake costs more?</h2>
+      <span class="pts stretch">Stretch · +3</span>
+    </div>
+    <p class="section-intro reveal">An error budget splits a miss into its sources. We take the range equation's derivatives to see how far a small angle error δθ and a small pullback error δx each move the landing, then add them.</p>
+    <div class="budget">
+      <div class="budget-controls reveal">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+          <button type="button" class="chip" id="b-preset-hand">Hand-held errors</button>
+          <button type="button" class="chip" id="b-preset-guided" aria-pressed="true">Guided errors</button>
+        </div>
+        <div class="control"><label for="b-angle">Launch angle θ <output id="b-angle-o">38°</output></label><input type="range" id="b-angle" min="10" max="80" step="0.5" value="38"></div>
+        <div class="control"><label for="b-pull">Pullback x <output id="b-pull-o">1.60 m</output></label><input type="range" id="b-pull" min="0.8" max="2.0" step="0.01" value="1.60"></div>
+        <div class="control"><label for="b-dtheta">Angle error δθ <output id="b-dtheta-o">±0.8°</output></label><input type="range" id="b-dtheta" min="0" max="10" step="0.1" value="0.8"></div>
+        <div class="control"><label for="b-dx">Pullback error δx <output id="b-dx-o">±1.0 cm</output></label><input type="range" id="b-dx" min="0" max="15" step="0.5" value="1"></div>
+        <div class="control"><span class="lbl"><label for="b-planet">Planet</label></span>
+          <select id="b-planet"><option value="earth">Earth · 9.81 m/s²</option><option value="moon">Moon · 1.62 m/s²</option><option value="mars">Mars · 3.71 m/s²</option><option value="jupiter">Jupiter · 24.79 m/s²</option></select>
+        </div>
+      </div>
+      <div class="budget-out reveal">
+        <div class="budget-row">
+          <div class="stat"><div class="label">Predicted range R</div><div class="value" id="b-R">–</div></div>
+          <div class="stat"><div class="label">Likely miss (RSS)</div><div class="value" id="b-rss">–</div><div class="sub" id="b-rss-pct"></div></div>
+          <div class="stat"><div class="label">Worst case</div><div class="value" id="b-worst">–</div></div>
+          <div class="stat"><div class="label">Bigger source</div><div class="value" id="b-winner" style="font-size:1.25rem">–</div></div>
+        </div>
+        <div class="contrib">
+          <div class="row"><span>From angle δθ</span><div class="bar"><i id="b-bar-a" style="background:var(--ek)"></i></div><output id="b-a">–</output></div>
+          <div class="row"><span>From pullback δx</span><div class="bar"><i id="b-bar-x" style="background:var(--eel)"></i></div><output id="b-x">–</output></div>
+          <div class="row"><span>Combined (RSS)</span><div class="bar"><i id="b-bar-t" style="background:var(--teal-900)"></i></div><output id="b-t">–</output></div>
+        </div>
+        <div class="chart-card">
+          <h4>How each error's effect changes with launch angle</h4>
+          <canvas id="budget-chart" width="900" height="450" aria-label="Chart of landing error from angle and from pullback versus launch angle" role="img"></canvas>
+          <p id="budget-insight"></p>
+        </div>
+      </div>
+    </div>
+    <div class="derivation reveal">
+      <div>
+        <h4>1 · Range from energy + kinematics</h4>
+        <span class="formula">½kx² = ½mv<sub>0</sub>²  →  v<sub>0</sub> = x√(k/m)</span>
+        <span class="formula">R = v<sub>0</sub>² sin 2θ / g = (k/m) x² sin 2θ / g</span>
+        <p>k/m = 236 s⁻², the average from our five lab launches.</p>
+      </div>
+      <div>
+        <h4>2 · Pullback sensitivity</h4>
+        <span class="formula">∂R/∂x = 2R/x   →   δR<sub>x</sub> = 2R·(δx/x)</span>
+        <p>Range grows with x², so a 1% pullback error is always a 2% range error, at any angle.</p>
+      </div>
+      <div>
+        <h4>3 · Angle sensitivity</h4>
+        <span class="formula">∂R/∂θ = 2(k/m)x² cos 2θ / g   →   δR<sub>θ</sub> = 2R·cot 2θ·δθ</span>
+        <p>cos 2θ = 0 at 45°, so angle errors barely matter near 45° and matter more the further you go from it. δθ is in radians.</p>
+      </div>
+      <div>
+        <h4>4 · Combine</h4>
+        <span class="formula">δR = √(δR<sub>x</sub>² + δR<sub>θ</sub>²)</span>
+        <p>The errors are independent, so they add in quadrature (RSS). Worst case is the straight sum, when both push the same way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ASSUMPTIONS ================= -->
+<section id="assumptions" class="tint">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>What our model ignores, and how much it matters</h2>
+      <span class="pts stretch">Stretch · +1</span>
+    </div>
+    <p class="section-intro reveal">The game and the error budget leave out air drag and the pouch's mass. Both are <em>systematic</em> errors: they shift every shot by about the same amount. Our modification targets <em>random</em> error, the shot-to-shot scatter, which is why leaving them out doesn't change our conclusions.</p>
+    <div class="assume">
+      <article class="reveal">
+        <h3>Air drag</h3>
+        <p>Drag force is F<sub>d</sub> = ½ρC<sub>d</sub>Av², opposite the velocity. A balloon is light for its size, so drag is not tiny. We solve the flight step by step (every 0.002 s) and compare it to the no-drag answer.</p>
+        <div class="control"><label for="d-diam">Balloon diameter <output id="d-diam-o">8 cm</output></label><input type="range" id="d-diam" min="5" max="14" step="0.5" value="8"></div>
+        <div class="control"><label for="d-ang">Launch angle <output id="d-ang-o">38°</output></label><input type="range" id="d-ang" min="15" max="70" step="1" value="38"></div>
+        <canvas id="drag-canvas" width="800" height="400" aria-label="Trajectory with and without air drag" role="img"></canvas>
+        <div class="compare">
+          <div><div class="label">No drag</div><div class="value" id="d-nodrag">–</div></div>
+          <div><div class="label">With drag</div><div class="value" id="d-drag">–</div></div>
+          <div><div class="label">Drag at launch vs. weight</div><div class="value" id="d-ratio">–</div></div>
+        </div>
+        <p class="table-note" id="d-note"></p>
+      </article>
+      <article class="reveal">
+        <h3>Pouch mass</h3>
+        <p>When the bands snap forward they also have to speed up the pouch. Energy is shared: ½kx² = ½(m + m<sub>p</sub>)v<sub>0</sub>². The heavier the pouch, the slower the balloon.</p>
+        <div class="control"><label for="p-mass">Pouch mass m<sub>p</sub> <output id="p-mass-o">40 g</output></label><input type="range" id="p-mass" min="0" max="120" step="5" value="40"></div>
+        <div class="compare">
+          <div><div class="label">v<sub>0</sub>, massless pouch</div><div class="value" id="p-v0">–</div></div>
+          <div><div class="label">v<sub>0</sub> with pouch</div><div class="value" id="p-v1">–</div></div>
+          <div><div class="label">Range change</div><div class="value" id="p-dr">–</div></div>
+        </div>
+        <p>Why we can still ignore it: we found k from real launches (k = mv<sub>0</sub>²/x²), so the pouch's share of the energy is already built into our effective k of 59 N/m. It also costs the same fraction on every shot, so it can't add scatter. Momentum gives the same answer: the pouch and balloon move together until the pouch is stopped by the bands, and then the balloon keeps its momentum mv<sub>0</sub>.</p>
+        <div class="callout" style="margin-top:0.4rem">
+          <h4>Other things we left out</h4>
+          <ul>
+            <li>Launch height above the ground (adds a little airtime)</li>
+            <li>Wind (handled in the procedure by alternating test order)</li>
+            <li>Bands that don't follow F = kx exactly at large stretch</li>
+            <li>Stopwatch reaction time, about ±0.2 s, which mainly affects our computed angles</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POINTS LEDGER ================= -->
+<section id="points" class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Stretch points, as approved</h2>
+      <span class="pts stretch">10 / 10</span>
+    </div>
+    <p class="section-intro reveal">Our signed stretch plan, "Water balloon accuracy game with error budget analysis", feature by feature, with links to where each one is.</p>
+    <div class="table-wrap reveal">
+      <table class="ledger">
+        <thead><tr><th scope="col">Approved feature</th><th scope="col">What we built</th><th scope="col">Where</th><th scope="col">Points</th></tr></thead>
+        <tbody>
+          <tr><td>Calculate pullback and angle errors and how they change landing distance</td><td>Live error budget with derivatives, RSS and worst-case totals, and a sensitivity chart across launch angles</td><td><a href="#budget">Error budget</a></td><td class="pts-cell">+3</td></tr>
+          <tr><td>Playable browser game using kinematic and energy equations for the flight path, levels increasing in difficulty</td><td>6 levels: smaller targets, longer shots, fences to clear, and the predicted path hidden from level 4 on. A coach explains every shot in plain language.</td><td><a href="#game">Game</a></td><td class="pts-cell">+2</td></tr>
+          <tr><td>Game adds random pullback and angle errors so shots aren't perfect</td><td>Normally distributed errors on every launch, sized for hand-held vs. guided</td><td><a href="#game">Game</a></td><td class="pts-cell">+1</td></tr>
+          <tr><td>After every shot, feedback on pullback vs. angle errors</td><td>Per-shot breakdown of the miss into angle and pullback parts, with a bar for each and the main cause</td><td><a href="#game">Shot feedback</a></td><td class="pts-cell">+1</td></tr>
+          <tr><td>Table showing the spread of guided vs. not guided shots</td><td>Spread table from your own shots plus a 200-shot simulation and strip plot</td><td><a href="#spread">Spread table</a></td><td class="pts-cell">+1</td></tr>
+          <tr><td>Ignores air drag and pouch mass</td><td>Assumptions stated, and both effects measured with their own calculators so we know what we ignored</td><td><a href="#assumptions">Assumptions</a></td><td class="pts-cell">+1</td></tr>
+          <tr><td>Choose different planet settings for gravity changes, real g, scenery change</td><td>Earth, Moon, Mars and Jupiter at real surface g, each with its own scene; also in the error budget</td><td><a href="#game">Game</a></td><td class="pts-cell">+1</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">Total stretch points</td><td class="pts-cell">10</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="table-wrap reveal" style="margin-top:var(--space-l)">
+      <table class="ledger">
+        <caption>Base rubric (50 points)</caption>
+        <thead><tr><th scope="col">Rubric item</th><th scope="col">Where we answer it</th><th scope="col">Points</th></tr></thead>
+        <tbody>
+          <tr><td>Clearly stated goal: the problem and how the modification resolves it</td><td><a href="#goal">Goal</a>: lab evidence, goal statement, three measurable success criteria</td><td class="pts-cell">10</td></tr>
+          <tr><td>Physics principle or device that inspires the modification, and how we use it</td><td><a href="#inspiration">Inspiration</a>: gunner's quadrant (gravity) and bow draw stop (elastic energy)</td><td class="pts-cell">5</td></tr>
+          <tr><td>Highly detailed, labeled blueprint</td><td><a href="#blueprint">Blueprint</a>: side view, front view, two details, title block, 10 labeled parts</td><td class="pts-cell">10</td></tr>
+          <tr><td>Procedure that proves the device meets its goal</td><td><a href="#procedure">Procedure</a>: variables, materials, safety, 9 steps, live data table with verdict</td><td class="pts-cell">10</td></tr>
+          <tr><td>Roles of kinematics, forces, energy and momentum</td><td><a href="#physics">Physics</a>: 4 × 4 matrix plus energy bar graphs and free body diagrams</td><td class="pts-cell">5</td></tr>
+          <tr><td>Lofi functional model of the key function</td><td><a href="#model">Lofi model</a>: interactive model of the angle guide and pullback stop, with live predictions</td><td class="pts-cell">10</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Base + stretch</td><td class="pts-cell">60</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Dial It In</b> · Shivain Chhatbar &amp; Sahas Konreddy</span>
+    <span>Model: no air drag, massless pouch, launch from ground level, k/m = 236 s⁻² from our lab data</span>
+  </div>
+</footer>
+
+<script src="js/physics.js"></script>
+<script src="js/site.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

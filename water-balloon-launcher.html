@@ -1,0 +1,602 @@
+<meta charset="utf-8">
+<title>Water Balloon Launcher Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a school physics lab, playful at the top because it is a game
+   IDEA a field-day launch range (sky, grass, striped target) above a tidy lab notebook
+   PICTURE the playable launch field canvas, edge to edge, one screen tall
+   COLOUR deep lake-blue band, plain page, grass green for hits, coral for by-hand shots
+   TYPE Barlow Condensed 800 + Barlow
+   LAYOUT game fills the window: title card top-left, shot report top-right, control dock along the bottom; phone: report folds into the dock */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1317);--ink:light-dark(#13181c,#e8eef2);--mute:light-dark(#4a5660,#a3b0b9);--line:light-dark(#d6dfe5,#28333b);--panel:light-dark(#f0f5f9,#161e24);--blue:light-dark(#1260c4,#5aa6ff);--band:light-dark(#0c4a9a,#0a2c57);--bandink:#f3f8fd;--green:light-dark(#1d7a3a,#5cc27c);--coral:light-dark(#d23d27,#ff765c);--ff:'Barlow',system-ui,sans-serif;--fd:'Barlow Condensed','Arial Narrow',sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin-bottom:12px;max-width:26em}
+h3{font-size:23px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.game{position:relative;height:100svh;min-height:580px;overflow:hidden;background:#4ea9ea;color:#fff}
+.game canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.game canvas:focus-visible{outline:3px solid #ffd23f;outline-offset:-3px}
+.ov{position:absolute;pointer-events:none}
+.ov>*{pointer-events:auto}
+.ov.tl{top:calc(env(safe-area-inset-top,0px) + 14px);left:max(16px,env(safe-area-inset-left,0px));max-width:min(600px,calc(100% - 32px))}
+.ov.tr{top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,env(safe-area-inset-right,0px));width:min(340px,calc(100% - 32px));display:grid;gap:8px;justify-items:end}
+.card-dark{background:rgba(8,14,22,.9);color:#fff;border-radius:14px;padding:10px 14px}
+.ov.tl h1{font-size:clamp(26px,3.2vw,38px)}
+.by{margin:4px 0 0;font-size:15px;opacity:.88}
+.hud{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hud span{background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pills{display:flex;gap:6px}
+.pill{font:600 14px var(--ff);background:rgba(8,14,22,.78);color:#fff;border:0;border-radius:999px;padding:7px 14px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pill:hover{background:rgba(8,14,22,.92)}
+.report{width:100%}
+.report summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;list-style:none}
+.report summary::-webkit-details-marker{display:none}
+.rtog{font-size:13px;opacity:.75;white-space:nowrap}
+.report[open] .rtog::after{content:" ▴"}
+.report:not([open]) .rtog::after{content:" ▾"}
+.report p{font-size:14px;margin:6px 0 0}
+.mini{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-top:6px}
+.mini th,.mini td{padding:3px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.mini th{font-weight:600;opacity:.75}
+.mini th:first-child,.mini td:first-child{text-align:left;padding-left:0}
+.report .bars{margin:8px 0 0;font-size:14px}
+.report .track{background:rgba(255,255,255,.14)}
+.report .track::before{background:rgba(255,255,255,.55)}
+.report .rhead{font-size:26px}
+.report .rhead.hit{color:#74e392}
+.report .rhead.miss{color:#ff9178}
+.dock{position:absolute;left:0;right:0;bottom:0;background:rgba(8,14,22,.86);color:#fff;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dockin{max-width:1240px;margin:0 auto;display:grid;gap:10px 22px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"ang pull go" "mode planet level" "note note note";align-items:center}
+.d-ang{grid-area:ang}.d-pull{grid-area:pull}.d-mode{grid-area:mode}.d-planet{grid-area:planet}.d-level{grid-area:level;display:flex;align-items:center;gap:8px}.dock .go{grid-area:go}.d-note{grid-area:note;font-size:14px;opacity:.85;margin:0;max-width:none}.d-rep{grid-area:rep}
+.dock .lbl output{color:#ffd23f}
+.dock input[type=range]{accent-color:#ffd23f}
+.dock .seg button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+.dock .seg button[aria-pressed=true]{background:#2f7fe0;border-color:#2f7fe0}
+.dock .seg button:hover{border-color:#ffd23f}
+.seglbl{font-weight:600}
+.sm{display:none}
+@media(max-width:700px){.sm{display:inline}}
+.sitenav{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;padding-block:14px;background:var(--band)}
+.sitenav a{color:var(--bandink);text-decoration:none;border-bottom:2px solid rgba(255,255,255,.35)}
+.sitenav a:hover{border-color:#fff}
+.lbl{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:2px}
+.lbl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:700}
+.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+input[type=range]{width:100%;height:30px;accent-color:var(--blue);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:600 15px var(--ff);min-height:40px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg button:hover,.btn:hover{border-color:var(--blue)}
+.seg button:focus-visible,.btn:focus-visible,.go:focus-visible,.pill:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.seg.lv button{min-width:44px;padding:6px 10px}
+.seg.lv button.done::after{content:" ✓";color:#74e392}
+.go{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--coral);color:#fff;font:800 24px var(--fd);letter-spacing:.02em;cursor:pointer}
+.go:disabled{opacity:.55;cursor:wait}
+@media(max-width:700px){.ov.tr{display:none}.dockin{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;grid-template-areas:"rep rep" "ang pull" "mode go" "planet planet" "level level" "note note"}.dock .go{min-height:44px;font-size:21px}.lg{display:none}.dock .d-mode .seg{gap:4px;flex-wrap:nowrap}.dock .seg button{min-height:38px;padding:5px 10px;font-size:14px}.d-rep{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px}.report .rhead{font-size:21px}.by{display:none}.dock{padding-top:10px}}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.tbl th,.tbl td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{font-weight:600;color:var(--mute);font-size:14px}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin:12px 0;font-size:15px}
+.track{position:relative;height:14px;background:var(--panel);border-radius:4px}
+.track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:var(--mute)}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+.val{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.two{display:grid;gap:24px}
+.box{background:var(--panel);border-radius:16px;padding:18px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.strip{min-height:170px}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink);font:14px var(--ff)}
+.inrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inrow label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.inrow input,.inrow select{font:16px var(--ff);padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.big{font:800 clamp(40px,6vw,60px) var(--fd);line-height:1;white-space:nowrap}
+.err{color:var(--coral);font-weight:600}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));counter-reset:s;margin-top:8px}
+.steps div{border-top:3px solid var(--blue);padding-top:10px}
+.steps b{font:800 26px var(--fd);display:block}
+.mathbox{background:var(--panel);border-radius:16px;padding:18px;margin-top:24px}
+.track.one::before{display:none}
+.mathbox li{margin-bottom:6px}
+code,.eq{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--panel);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.card{background:var(--panel);border-radius:16px;padding:20px}
+.card svg{width:100%;max-width:280px;height:auto;display:block;margin-bottom:10px}
+.card .eq{display:inline-block;margin:2px 0 10px;font-size:16px}
+.card h4{margin:14px 0 4px;font-size:16px}
+.bp{background:var(--panel);border-radius:16px;padding:12px}
+.bp svg{width:100%;height:auto;display:block}
+.bp text{font:600 22px var(--ff);fill:var(--ink);stroke:var(--panel);stroke-width:6px;paint-order:stroke}
+ol.tight,ul.tight{padding-left:22px;margin:0 0 12px}
+ol.tight li,ul.tight li{margin-bottom:6px;max-width:66ch}
+.pts{font:800 22px var(--fd);color:var(--green);white-space:nowrap}
+.total td{font-weight:700;border-bottom:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+footer{background:var(--band);color:var(--bandink)}
+.ovtl-pills{display:none;margin-top:8px}
+@media(max-width:700px){.ovtl-pills{display:flex}}
+footer p{margin:0}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.two.wide{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.sticky{position:sticky;top:16px}}
+@media(max-width:600px){.tbl{font-size:13px}.tbl th,.tbl td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.inrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="game" id="game">
+  <canvas id="cv" tabindex="0" aria-label="Launch field. Drag back from anywhere on the field to aim and release to launch, or press Space."></canvas>
+  <div class="ov tl">
+    <div class="card-dark">
+      <h1>Water Balloon Launcher Lab</h1>
+      <p class="by">Accuracy game with error budget analysis. Shivain Chhatbar and Sahas Konreddy.</p>
+      <div class="hud"><span id="hudLevel">Level 1</span><span id="hudTarget">Target</span><span id="hudPlanet">Earth</span><span id="hudScore">0 hits</span></div>
+      <div class="pills ovtl-pills"><a class="pill" href="#budget" style="background:rgba(255,255,255,.14)">Write-up ↓</a></div>
+    </div>
+  </div>
+  <div class="ov tr" id="trBox">
+    <div class="pills"><button type="button" class="pill" id="fsBtn" hidden>Full screen</button><a class="pill" href="#budget">Write-up ↓</a></div>
+    <div class="card-dark" id="repWrap" style="width:100%">
+      <details class="report" id="report" open aria-live="polite">
+        <summary><span class="rhead" id="rHead">Ready</span><span class="rtog">Shot report</span></summary>
+        <p id="rSub"></p>
+        <table class="mini" id="rTbl"></table>
+        <div class="bars" id="rBars"></div>
+        <p id="rWhy"></p>
+        <p id="rFlight" style="opacity:.8"></p>
+      </details>
+    </div>
+  </div>
+  <div class="dock" id="dock">
+    <div class="dockin" id="dockin">
+      <div class="d-ang"><label class="lbl" for="ang"><span>Launch angle</span><output id="angOut">45.0°</output></label><input type="range" id="ang" min="10" max="80" step="0.5" value="45"></div>
+      <div class="d-pull"><label class="lbl" for="pull"><span>Pullback</span><output id="pullOut">2.00 m</output></label><input type="range" id="pull" min="0.5" max="2.5" step="0.01" value="2"></div>
+      <button type="button" class="go" id="go">Launch</button>
+      <div class="d-mode"><div class="seg" id="modeSeg" role="group" aria-label="Launcher setup">
+        <button type="button" data-mode="guided" aria-pressed="true"><span class="lg">With g</span><span class="sm">G</span>uides</button>
+        <button type="button" data-mode="hand" aria-pressed="false">By hand</button>
+      </div></div>
+      <div class="d-planet"><div class="seg" id="planetSeg" role="group" aria-label="Planet">
+        <button type="button" data-p="earth" aria-pressed="true">Earth</button>
+        <button type="button" data-p="moon" aria-pressed="false">Moon</button>
+        <button type="button" data-p="mars" aria-pressed="false">Mars</button>
+        <button type="button" data-p="jupiter" aria-pressed="false">Jupiter</button>
+      </div></div>
+      <div class="d-level"><span class="seglbl">Level</span><div class="seg lv" id="levelSeg" role="group" aria-label="Level"></div></div>
+      <p class="d-note" id="dockNote"></p>
+    </div>
+  </div>
+</header>
+<nav class="sitenav band" aria-label="Sections"><a href="#game">Game</a><a href="#budget">Error budget</a><a href="#spread">Guided vs by hand</a><a href="#plan">Design plan</a><a href="#physics">Physics</a><a href="#prototype">Prototype</a></nav>
+
+<section class="band" id="budget">
+<div class="wrap">
+  <h2>Pullback errors move the landing far more than angle errors</h2>
+  <p>An error budget lists each source of error and how many meters it moves the landing. Our launcher has two big ones: how far the pouch gets pulled back, and the launch angle. We treat each as a bell-curve error with a typical size σ, run it through the range equation, and see how much landing spread it causes. The two errors are independent, so they combine like the sides of a right triangle.</p>
+  <div class="two wide" style="margin-top:18px">
+    <div class="box">
+      <div class="btns" style="margin-top:0">
+        <button type="button" class="btn" id="ebGuided">Guides (±3 cm, ±1°)</button>
+        <button type="button" class="btn" id="ebHand">By hand (±25 cm, ±5°)</button>
+        <button type="button" class="btn" id="ebGame">Copy game settings</button>
+      </div>
+      <div class="inrow">
+        <label>Pullback x (m)<input id="ebX" type="number" step="0.05" min="0.3" max="3" value="2"></label>
+        <label>Launch angle θ (°)<input id="ebA" type="number" step="1" min="1" max="89" value="45"></label>
+        <label>Pullback error σx (m)<input id="ebSx" type="number" step="0.01" min="0" max="1" value="0.25"></label>
+        <label>Angle error σθ (°)<input id="ebSa" type="number" step="0.5" min="0" max="20" value="5"></label>
+        <label>Planet<select id="ebP"><option value="earth">Earth, 9.81 m/s²</option><option value="moon">Moon, 1.62 m/s²</option><option value="mars">Mars, 3.71 m/s²</option><option value="jupiter">Jupiter, 24.79 m/s²</option></select></label>
+        <div><span style="font-weight:600;font-size:15px">Aimed range</span><div class="big" id="ebR" style="font-size:36px">50.2 m</div></div>
+      </div>
+      <p class="err" id="ebErr" hidden></p>
+      <div style="margin-top:16px">
+        <div style="font-weight:600">Landing spread (σ of landing distance)</div>
+        <div class="big" id="ebTot">12.6 m</div>
+      </div>
+      <div class="bars" id="ebBars"></div>
+      <p id="ebWhy" style="margin:0"></p>
+    </div>
+    <div class="box">
+      <h3 id="chartHead">Spread at every launch angle</h3>
+      <p class="note" style="margin-top:-4px">Uses the pullback, error sizes and planet on the left. The dot is your angle.</p>
+      <div class="fig" id="chart"></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:36px">Working backward from our two real launches</h3>
+  <p>We launched twice with the same 2.0 m pullback and got 41.38 m and 58.95 m. We didn't measure the angle, so we assume about 45°, which is also where the range peaks.</p>
+  <div class="steps" id="labSteps"></div>
+
+  <div class="mathbox">
+    <h3>How the budget is calculated</h3>
+    <ul class="tight">
+      <li>Range with no drag, launched and landing at the same height: <span class="eq">R = v² sin 2θ / g</span>. Energy gives <span class="eq">v = x √(k/m)</span>, so <span class="eq">R = (k/m) x² sin 2θ / g</span>.</li>
+      <li>Pullback slope: <span class="eq">∂R/∂x = 2R/x</span>. Range grows with x², so a 1% pull error makes a 2% range error.</li>
+      <li>Angle slope: <span class="eq">∂R/∂θ = 2v² cos 2θ / g</span>. This is zero at 45°, which is why angle errors hurt least there.</li>
+      <li>Since the angle slope is zero at 45°, a slope-only estimate would say a 5° error costs nothing. It actually costs a little, because <span class="eq">R(45° ± 5°) = R cos 10°</span>, about 1.5% short. So for each error we compute R at +σ and −σ and take the root-mean-square change. That catches the curve near the top.</li>
+      <li>Total: <span class="eq">σR = √(σ_pull² + σ_angle²)</span>. The share of the spread from each source is its square divided by σR².</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="band" id="spread" style="background:var(--panel)">
+<div class="wrap">
+  <h2 id="spreadHead">Guided and by-hand shots, side by side</h2>
+  <p>Every shot is scored by how far it landed from where it was <em>aimed</em> to land (no target involved), so this measures how repeatable the launcher is. Wall hits count too, using where the balloon would have landed. Game shots on harder levels include the extra hand shake.</p>
+  <div class="btns">
+    <button type="button" class="btn" id="tG">Test 25 shots with guides</button>
+    <button type="button" class="btn" id="tH">Test 25 shots by hand</button>
+    <button type="button" class="btn" id="tClear">Clear all shots</button>
+  </div>
+  <p class="note" id="testNote" style="margin-top:-4px"></p>
+  <div class="scroll" style="margin-top:12px"><table class="tbl stack" id="sTbl"></table></div>
+  <div class="fig strip" id="strip" style="margin-top:16px"></div>
+  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Every shot (newest first)</summary><div class="scroll"><table class="tbl" id="logTbl"></table></div></details>
+</div>
+</section>
+
+<section class="band" id="plan">
+<div class="wrap">
+  <h2>Design plan: an adjustable angle guide and a pullback marker</h2>
+  <div class="two">
+    <div>
+      <h3>1. What could be improved</h3>
+      <p>One aspect of our water balloon launcher that could be improved is the consistency of the launch angle and pullback distance. In the lab, our group had two people of similar height holding the slingshot while a third person pulled it back and released the balloon, which was dropped in the pouch by a fourth person. Since we were doing this by hand, it was difficult to keep everything consistent across all trials. During our two real launches, we used the same pullback distance of 2 meters, but the first balloon traveled 41.38 meters while the second traveled 58.95 meters. This shows that even though we tried to keep the setup consistent, our results were different. We additionally found that the launch angle affected the vertical velocity and maximum height of the balloon. Improving our ability to control the angle and pullback distance increases our chances of making the launcher more accurate and helping us hit the target consistently.</p>
+      <h3>2. Research on other slingshot devices</h3>
+      <p>One feature used in some slingshot style devices is an aiming guide or adjustable angle indicator. These help a person aim in a more consistent direction instead of estimating the angle every time. Some devices also use a fixed draw length reference to help keep the pullback distance consistent. We would like to incorporate an adjustable angle guide and a pullback distance marker into our water balloon launcher. The angle guide would help us measure the angle of the launch, while the pullback marker would show how far the slingshot should be stretched. This would allow us to repeat the same setup during multiple trials and get consistent results.</p>
+      <h3>3. Blueprint</h3>
+      <h4 style="margin:10px 0 4px">The problem it addresses</h4>
+      <p>The main problem is that our launcher is not completely consistent because people are holding and pulling the slingshot manually. Tiny changes in the angle, pullback distance, or release can cause the water balloon to land in different places. This makes it harder to hit a target accurately.</p>
+      <h4 style="margin:10px 0 4px">How it solves the problem</h4>
+      <p>Our modification adds an angle indicator to the side of the launcher and a measuring guide for the pullback distance. The angle indicator shows the direction the balloon is being aimed, and the pullback guide helps the person launching pull back to the same distance each time. By using these guides, we can control two important variables that affect the balloon's path and make our launches more repeatable.</p>
+      <h4 style="margin:10px 0 4px">What success looks like</h4>
+      <p>The modification is successful if it lets us repeat launches with about the same angle and pullback distance and get more consistent landing distances. We can test this by launching several water balloons with the same settings and measuring where they land. If the balloons land closer together and closer to the intended target than they did before the modification, our design improved the accuracy of the launcher.</p>
+    </div>
+    <div class="sticky">
+      <div class="bp">
+        <svg viewBox="0 0 640 430" role="img" aria-label="Blueprint of the launcher: two holders, bands to the balloon pouch, an angle guide on the left holder, and a pullback marker below the pouch">
+          <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="var(--line)" stroke-width="1"/></pattern></defs>
+          <rect width="640" height="430" fill="url(#grid)"/>
+          <rect x="96" y="70" width="18" height="270" rx="9" fill="var(--mute)"/>
+          <rect x="526" y="70" width="18" height="270" rx="9" fill="var(--mute)"/>
+          <path d="M105 92 Q220 150 300 222" stroke="#2b9a8f" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M535 92 Q420 150 340 222" stroke="#2b9a8f" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <ellipse cx="320" cy="236" rx="44" ry="28" fill="#a8d8ea" stroke="#1f6f8b" stroke-width="5"/>
+          <path d="M114 300 L114 226 A74 74 0 0 1 188 300 Z" fill="color-mix(in srgb,#e2a33a 35%,transparent)" stroke="#c9861d" stroke-width="3"/>
+          <g stroke="#c9861d" stroke-width="2.5"><path d="M114 238 L114 226"/><path d="M146 233 L151 222"/><path d="M166 248 L175 240"/><path d="M180 268 L191 263"/><path d="M186 300 L174 300"/></g>
+          <path d="M114 300 L160 252" stroke="var(--coral)" stroke-width="3"/>
+          <circle cx="160" cy="252" r="5" fill="var(--coral)"/>
+          <path d="M320 264 V378" stroke="#e2a33a" stroke-width="5" stroke-dasharray="10 8"/>
+          <path d="M282 378 H358" stroke="#e2a33a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M392 260 V392" stroke="var(--blue)" stroke-width="4"/>
+          <g stroke="var(--blue)" stroke-width="4"><path d="M380 260 H404"/><path d="M384 293 H400"/><path d="M380 326 H404"/><path d="M384 359 H400"/><path d="M380 392 H404"/></g>
+          <path d="M404 359 L428 352 L404 345 Z" fill="var(--coral)"/>
+          <text x="58" y="52">Holder</text>
+          <text x="500" y="52">Holder</text>
+          <text x="34" y="352">Angle guide</text>
+          <text x="236" y="420">Pouch pulled to</text>
+          <text x="434" y="366">Stop flag 2.0 m</text>
+          <text x="410" y="270">Pullback marker</text>
+          <text x="262" y="190">Pouch</text>
+        </svg>
+      </div>
+      <ul class="tight" style="margin-top:12px">
+        <li><b>Angle guide:</b> a quarter-circle protractor fixed to the left holder, with a weighted string hanging from its center. The string always points straight down, so the reading is the real tilt of the launch line.</li>
+        <li><b>Pullback marker:</b> a rope staked behind the pouch, in line with the target, with tape flags every 0.5 m. The red flag at 2.0 m is the stop line.</li>
+        <li><b>Holders and bands:</b> unchanged from our lab launcher. The modification only adds measuring tools, so nothing about the launch itself gets weaker.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="physics" style="background:var(--panel)">
+<div class="wrap">
+  <h2>How kinematics, forces, energy and momentum shape the modification</h2>
+  <p>Each topic explains a different part of the launch, and each one shows why controlling the angle and the pullback makes the launcher more accurate. The numbers come from our lab launches (see the error budget above).</p>
+  <div class="cards" style="margin-top:18px">
+    <article class="card" style="background:var(--bg)">
+      <svg viewBox="0 0 280 120" aria-hidden="true"><path d="M10 108 H270" stroke="var(--mute)" stroke-width="3"/><path d="M24 106 Q140 -30 256 106" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="7 6"/><path d="M24 106 L74 56" stroke="var(--coral)" stroke-width="4"/><path d="M74 56 l-14 2 l12 12 z" fill="var(--coral)"/><path d="M24 106 H76" stroke="var(--ink)" stroke-width="3"/><path d="M76 106 l-10 -6 v12 z" fill="var(--ink)"/><path d="M24 106 V54" stroke="var(--ink)" stroke-width="3"/><path d="M24 54 l-6 10 h12 z" fill="var(--ink)"/><circle cx="140" cy="38" r="9" fill="#ff4f6d"/></svg>
+      <h3>Kinematics</h3>
+      <span class="eq">R = v² sin 2θ / g</span>
+      <p>Once the balloon leaves the pouch, nothing pushes it sideways, so its horizontal speed stays at v cos θ for the whole flight. Gravity slows the vertical part, v sin θ, by g every second until the balloon comes back down. That gives a flight time of t = 2v sin θ / g, and multiplying by the horizontal speed gives the range equation above. The game uses it for every shot.</p>
+      <h4>Why it matters for our modification</h4>
+      <p>The angle guide sets θ and the pullback marker sets v, but they don't matter equally. Range goes as v², so a pull that is 10% short loses about 19% of the distance, around <b data-v="tenPct"></b> on our launcher. The sin 2θ term is flat near 45°, so a 5° mistake there costs only about <b data-v="fiveDeg"></b>. At 30°, though, every degree is worth about <b data-v="perDeg30"></b>, so the angle guide matters most when we aim high or low on purpose, like when we need to clear a wall.</p>
+    </article>
+    <article class="card" style="background:var(--bg)">
+      <svg viewBox="0 0 280 120" aria-hidden="true"><rect x="20" y="14" width="10" height="96" rx="5" fill="var(--mute)"/><rect x="250" y="14" width="10" height="96" rx="5" fill="var(--mute)"/><path d="M25 22 L140 84 M255 22 L140 84" stroke="#2b9a8f" stroke-width="4"/><ellipse cx="140" cy="88" rx="16" ry="10" fill="#e2a33a"/><path d="M140 76 V30" stroke="var(--coral)" stroke-width="4"/><path d="M140 22 l-8 12 h16 z" fill="var(--coral)"/><path d="M196 52 V96" stroke="var(--ink)" stroke-width="3"/><path d="M196 104 l-6 -10 h12 z" fill="var(--ink)"/><circle cx="196" cy="44" r="9" fill="#ff4f6d"/></svg>
+      <h3>Forces</h3>
+      <span class="eq">F = kx</span>
+      <p>While the pouch is pulled back, the stretched bands pull it forward with a force that grows with the stretch. We model that with Hooke's law. The holders feel the same pull in the opposite direction (Newton's third law), which is why they have to brace. The band force points along the line from the pouch to the holders, so the direction the puller drags the pouch becomes the launch direction.</p>
+      <h4>Why it matters for our modification</h4>
+      <p>The pullback marker fixes x, so the band force at release is the same every launch: about <b data-v="force2"></b> at 2.0 m with our effective k. The angle guide makes that force point along the chosen angle instead of wherever the puller happens to lean. Once the balloon is in the air the only force left is its weight, mg, straight down. That is why the path is a parabola, and why changing planets (changing g) changes the range.</p>
+    </article>
+    <article class="card" style="background:var(--bg)">
+      <svg viewBox="0 0 280 120" aria-hidden="true"><rect x="40" y="18" width="60" height="92" rx="4" fill="#2b9a8f"/><rect x="180" y="18" width="60" height="92" rx="4" fill="var(--coral)"/><path d="M110 64 H164" stroke="var(--ink)" stroke-width="4"/><path d="M172 64 l-12 -8 v16 z" fill="var(--ink)"/><path d="M10 110 H270" stroke="var(--mute)" stroke-width="3"/></svg>
+      <h3>Energy</h3>
+      <span class="eq">½kx² = ½mv²</span>
+      <p>Pulling back stores elastic potential energy, ½kx². When the bands snap forward, that energy becomes the balloon's kinetic energy, ½mv². Setting them equal gives v = x√(k/m), so launch speed is proportional to pullback: about <b data-v="w0"></b> for every meter of pull on our launcher, with <b data-v="pe2"></b> stored at 2.0 m.</p>
+      <h4>Why it matters for our modification</h4>
+      <p>Energy goes as x², so small pull errors grow. Pulling 1.8 m instead of 2.0 m stores 19% less energy. The pullback marker exists to make the stored energy repeatable. Energy also gives the peak height: at the top, the vertical part of the kinetic energy has turned into gravitational potential energy, so h = (v sin θ)² / 2g, about <b data-v="peak"></b> for a 2.0 m pull at 45°. Real bands lose some energy to heat and to moving their own mass. Our k is fitted to our real launches, so it already includes those losses.</p>
+    </article>
+    <article class="card" style="background:var(--bg)">
+      <svg viewBox="0 0 280 120" aria-hidden="true"><ellipse cx="44" cy="70" rx="16" ry="10" fill="#e2a33a"/><path d="M14 70 H30" stroke="var(--coral)" stroke-width="5"/><path d="M36 70 l-10 -7 v14 z" fill="var(--coral)"/><circle cx="128" cy="62" r="11" fill="#ff4f6d"/><path d="M144 62 H196" stroke="var(--ink)" stroke-width="4"/><path d="M204 62 l-12 -8 v16 z" fill="var(--ink)"/><g fill="#5ab4e8"><circle cx="246" cy="98" r="6"/><circle cx="232" cy="88" r="4"/><circle cx="260" cy="86" r="4"/><circle cx="240" cy="76" r="3"/><circle cx="254" cy="74" r="3"/></g><path d="M10 110 H270" stroke="var(--mute)" stroke-width="3"/></svg>
+      <h3>Momentum</h3>
+      <span class="eq">J = FΔt = Δp = mv</span>
+      <p>The bands give the balloon momentum by pushing on it for a short time. That push is an impulse. At 2.0 m, our 0.15 kg balloon leaves with about <b data-v="mom"></b>. With no drag there is no horizontal force in flight, so horizontal momentum stays constant all the way to the target. Gravity changes only the vertical momentum, by mg every second.</p>
+      <h4>Why it matters for our modification</h4>
+      <p>We ignored the pouch's mass. If the bands also had to speed up a 0.05 kg pouch, the same energy would be shared by 0.20 kg, launch speed would drop to about <b data-v="vPouch"></b>, and the range would fall to about <b data-v="rPouch"></b>. A jerky or twisted release gives the balloon a sideways impulse, which is another reason to pull straight back along the marker. The guides don't change the momentum physics. They make the impulse the same every time.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="band" id="prototype">
+<div class="wrap">
+  <h2>Prototype: the game is the model, the guides are the build</h2>
+  <div class="two">
+    <div>
+      <h3>Digital model (this page)</h3>
+      <p>The game is our lo-fi model of the modification. The <b>With guides</b> and <b>By hand</b> switch is the modification turned on and off. With guides, each shot gets small random errors (±3 cm of pull, ±1° of angle), about what a person stopping at a tape flag and reading a protractor can manage. By hand, the errors are ±25 cm and ±5°.</p>
+      <p>We picked ±25 cm from our lab data. Two pulls drawn from that spread end up about 28 cm apart on average, close to the 35 cm gap our two launches point to. Two launches is a tiny sample, so this is a rough estimate.</p>
+      <p>With those numbers, the model predicts a landing spread of <b data-v="predHand"></b> by hand and <b data-v="predGuided"></b> with the guides, at 2.0 m and 45° on Earth.</p>
+    </div>
+    <div>
+      <h3>Physical prototype (due 12/18)</h3>
+      <ul class="tight">
+        <li>Cardboard or foam-board quarter circle with a printed protractor, taped to the left holder</li>
+        <li>String and a metal washer for the plumb line</li>
+        <li>3 m rope or a tape measure, plus a tent stake</li>
+        <li>Colored tape flags at 0.5, 1.0, 1.5 and 2.0 m (red at 2.0 m)</li>
+      </ul>
+      <ol class="tight">
+        <li>Tape the protractor so 0° is level with the ground when the holder stands straight. Hang the washer from the center point.</li>
+        <li>Stake the rope behind the pouch, pointing at the target.</li>
+        <li>The puller walks back along the rope until the pouch reaches the red flag, a holder checks the angle reading, then the puller releases.</li>
+        <li>Test: 5 launches by hand, then 5 with the guides, same settings. Measure each landing with a tape measure and fill in the same table as the spread section above.</li>
+      </ol>
+      <p><b>It works if</b> the spread of landing distances is at least cut in half and the average landing is closer to the target.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap"><p>Water Balloon Modification Design Plan. Shivain Chhatbar and Sahas Konreddy.</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const M=0.15,XLAB=2,RL=[41.38,58.95],GE=9.81,XMAX=2.5,MP=0.05;
+const RAVG=(RL[0]+RL[1])/2,VLAB=Math.sqrt(RAVG*GE),K=M*VLAB*VLAB/(XLAB*XLAB),W0=Math.sqrt(K/M);
+const rad=d=>d*Math.PI/180;
+const vOf=x=>x*W0;
+const rangeOf=(x,a,g)=>{const v=vOf(x);return v*v*Math.sin(2*rad(a))/g};
+const PL={earth:{n:'Earth',g:9.81},moon:{n:'Moon',g:1.62},mars:{n:'Mars',g:3.71},jupiter:{n:'Jupiter',g:24.79}};
+const SIG={guided:{x:.03,a:1},hand:{x:.25,a:5}};
+const LV=[{d:.40,r:.065,e:1},{d:.52,r:.05,e:1.15},{d:.60,r:.04,e:1.3,w:{at:.45,h:.12}},{d:.72,r:.032,e:1.5,w:{at:.5,h:.17}},{d:.85,r:.025,e:1.75,w:{at:.42,h:.2}}];
+const f=(n,d=1)=>Number(n).toFixed(d);
+const sg=(n,d=1)=>(n<0?'−':'+')+Math.abs(n).toFixed(d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=20261201;const srnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let rnd=Math.random;
+const gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S={planet:'earth',level:0,mode:'guided',angle:45,pull:2,cleared:{},log:[],marks:{},stats:{},last:null};
+const key=()=>S.planet+'-'+S.level;
+
+function geo(){const g=PL[S.planet].g,Rm=rangeOf(XMAX,45,g),L=LV[S.level],D=Math.round(L.d*Rm*10)/10;
+  return {g,Rm,D,r:L.r*Rm,e:L.e,wall:L.w?{x:L.w.at*D,w:Rm*.014,h:L.w.h*Rm}:null}}
+
+function fire(x,a,mode,G){const s=SIG[mode];
+  const xa=Math.min(2.9,Math.max(.2,x+gauss()*s.x*G.e)),aa=Math.min(88,Math.max(2,a+gauss()*s.a*G.e));
+  const v=vOf(xa),vx=v*Math.cos(rad(aa)),vy=v*Math.sin(rad(aa)),T=2*vy/G.g,Rf=vx*T;
+  const yAt=X=>{const t=X/vx;return vy*t-.5*G.g*t*t};
+  let land=Rf,blocked=false,ly=0;const w=G.wall;
+  if(w&&Rf>w.x){
+    if(yAt(w.x)<w.h){blocked=true;land=w.x;ly=Math.max(0,yAt(w.x))}
+    else if(yAt(w.x+w.w)<w.h){blocked=true;const t=(vy+Math.sqrt(Math.max(0,vy*vy-2*G.g*w.h)))/G.g;land=Math.min(vx*t,w.x+w.w);ly=w.h}}
+  const R0=rangeOf(x,a,G.g);
+  return {x,a,xa,aa,v,vx,vy,g:G.g,end:land/vx,land,ly,blocked,R0,Rf,dRx:rangeOf(xa,a,G.g)-R0,dRa:rangeOf(x,aa,G.g)-R0,dR:Rf-R0,D:G.D,r:G.r,wh:w?w.h:0,miss:land-G.D,hit:!blocked&&Math.abs(Rf-G.D)<=G.r,mode,H:vy*vy/(2*G.g),E:.5*K*xa*xa,k:key()}}
+
+/* ---------- canvas ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d'),game=$('#game'),dock=$('#dock');let W=0,H=0,DH=0,anim=null;
+function size(){const b=game.getBoundingClientRect(),d=devicePixelRatio||1;W=b.width;H=b.height;DH=dock.offsetHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);draw()}
+function view(G){const gy=Math.round(Math.max(H*.4,H-DH-46)),x0=Math.round(Math.max(50,W*.075)),sc=(W-x0-22)/(G.Rm*1.04);
+  return {gy,x0,sc,pm:Math.min(18,(x0-8)/2.9),ledge:Math.min(50,H-gy-4),X:x=>x0+x*sc,Y:y=>gy-y*sc}}
+const SC={
+  earth:{sky:['#4ea9ea','#cdeefc'],far:'#8ccf8c',far2:'#6dbb72',ground:'#3e9b4b',edge:'#2c7a37',soil:'#7a5433',wall:'#2f6e35',wallHi:'#5aa860',tick:'#ffffff',ts:'rgba(10,40,15,.55)'},
+  moon:{sky:['#03050c','#171c2c'],far:'#3b3f4b',far2:'#4b505c',ground:'#9a9ca4',edge:'#c3c5cb',soil:'#5d5f66',wall:'#6b6d75',wallHi:'#b1b3ba',tick:'#111317',ts:'rgba(255,255,255,.6)'},
+  mars:{sky:['#c4835a','#f0d3ae'],far:'#bd6b45',far2:'#a65a37',ground:'#a6472a',edge:'#c86a42',soil:'#6e2c18',wall:'#7a321f',wallHi:'#c0603f',tick:'#ffffff',ts:'rgba(60,15,5,.6)'},
+  jupiter:{sky:['#7f5236','#e9c79c'],far:'#d6a476',far2:'#b97f52',ground:'#525b67',edge:'#8a95a3',soil:'#2f353d',wall:'#39414b',wallHi:'#97a2b0',tick:'#ffffff',ts:'rgba(10,15,25,.6)'}};
+function ell(x,y,rx,ry){cx.beginPath();cx.ellipse(x,y,Math.max(.5,rx),Math.max(.5,ry),0,0,Math.PI*2)}
+function chip(t,x,y,align){cx.font='600 13px Barlow, system-ui, sans-serif';const w=cx.measureText(t).width+12,l=align==='left'?x:x-w/2;cx.fillStyle='rgba(10,18,26,.74)';cx.beginPath();cx.roundRect?cx.roundRect(l,y-15,w,21,10):cx.rect(l,y-15,w,21);cx.fill();cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(t,l+6,y)}
+function scene(V){const P=S.planet,p=SC[P],c=cx;let r=11;const R=()=>(r=r*16807%2147483647)/2147483647;
+  let g=c.createLinearGradient(0,0,0,V.gy);g.addColorStop(0,p.sky[0]);g.addColorStop(1,p.sky[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const m=Math.min(W,H);
+  if(P==='earth'){c.fillStyle='rgba(255,246,190,.35)';ell(W*.84,V.gy*.24,m*.11,m*.11);c.fill();c.fillStyle='#fff6c4';ell(W*.84,V.gy*.24,m*.065,m*.065);c.fill();
+    c.fillStyle='rgba(255,255,255,.92)';for(let i=0;i<4;i++){const x=W*(.15+i*.2)+R()*40,y=V.gy*(.18+R()*.25),s=m*(.05+R()*.03);ell(x,y,s*1.6,s*.6);c.fill();ell(x-s*.6,y+2,s,s*.45);c.fill();ell(x+s*.3,y-s*.35,s*.8,s*.55);c.fill()}}
+  if(P==='moon'){c.fillStyle='#fff';for(let i=0;i<110;i++){const s=R()*1.5+.4;c.globalAlpha=.35+R()*.65;c.fillRect(R()*W,R()*V.gy*.95,s,s)}c.globalAlpha=1;
+    const ex=W*.8,ey=V.gy*.3,er=m*.08;c.save();ell(ex,ey,er,er);c.clip();c.fillStyle='#2e6fd0';c.fillRect(ex-er,ey-er,er*2,er*2);c.fillStyle='#53a85c';ell(ex-er*.3,ey-er*.2,er*.45,er*.3);c.fill();ell(ex+er*.4,ey+er*.4,er*.3,er*.35);c.fill();c.fillStyle='rgba(255,255,255,.8)';ell(ex,ey-er*.8,er*.6,er*.18);c.fill();c.fillStyle='rgba(3,5,12,.6)';ell(ex+er*.75,ey,er,er*1.05);c.fill();c.restore()}
+  if(P==='mars'){c.fillStyle='rgba(255,244,226,.5)';ell(W*.8,V.gy*.22,m*.07,m*.07);c.fill();c.fillStyle='#fff4e2';ell(W*.8,V.gy*.22,m*.035,m*.035);c.fill();c.fillStyle='#8c6a58';ell(W*.3,V.gy*.15,3,2.5);c.fill()}
+  if(P==='jupiter'){const cols=['rgba(255,236,205,.25)','rgba(120,60,30,.22)'];for(let i=0;i<9;i++){c.fillStyle=cols[i%2];const y=V.gy*(i/9);c.beginPath();c.moveTo(0,y);for(let x=0;x<=W;x+=20)c.lineTo(x,y+Math.sin(x*.01+i)*6);c.lineTo(W,y+V.gy/9+6);c.lineTo(0,y+V.gy/9+6);c.fill()}
+    c.fillStyle='#b8543a';ell(W*.72,V.gy*.42,m*.12,m*.06);c.fill();c.fillStyle='#d47a5a';ell(W*.72,V.gy*.42,m*.07,m*.032);c.fill()}
+  [[p.far,.075,1],[p.far2,.04,2.3]].forEach(([col,amp,ph])=>{c.fillStyle=col;c.beginPath();c.moveTo(0,V.gy);for(let x=0;x<=W+8;x+=8)c.lineTo(x,V.gy-H*amp-Math.sin(x*.009+ph)*H*.03-Math.sin(x*.023+ph*2)*H*.012);c.lineTo(W,V.gy);c.fill()});
+  c.fillStyle=p.ground;c.beginPath();c.moveTo(0,V.gy+V.ledge);c.lineTo(V.x0-3,V.gy+V.ledge);c.lineTo(V.x0-3,V.gy);c.lineTo(W,V.gy);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+  c.fillStyle=p.soil;c.fillRect(V.x0-3,V.gy+3,6,V.ledge);
+  c.fillStyle=p.edge;c.fillRect(V.x0-3,V.gy,W,3);c.fillRect(0,V.gy+V.ledge,V.x0,3);
+  for(let i=0;i<70;i++){const x=V.x0+8+R()*(W-V.x0),y=V.gy+8+R()*(H-V.gy-10),s=R();
+    if(P==='earth'){c.strokeStyle=p.edge;c.lineWidth=1.5;c.beginPath();c.moveTo(x,y);c.lineTo(x-2,y-5);c.moveTo(x,y);c.lineTo(x+2,y-5);c.stroke()}
+    else if(P==='moon'&&i<26){c.fillStyle='#82848c';ell(x,y,4+s*9,1.5+s*3);c.fill();c.fillStyle='#b4b6bc';ell(x,y-1.5,3+s*7,1);c.fill()}
+    else if(P==='mars'&&i<40){c.fillStyle='#7d3521';ell(x,y,2+s*4,1.5+s*2);c.fill()}
+    else if(P==='jupiter'&&i<20){c.fillStyle=p.soil;c.fillRect(V.x0+i*((W-V.x0)/20),V.gy+3,2,H-V.gy)}}}
+function nice(span,n){const raw=span/n,p=10**Math.floor(Math.log10(raw)),q=raw/p;return (q<1.5?1:q<3?2:q<7?5:10)*p}
+function ticks(G,V){const p=SC[S.planet],st=nice(G.Rm*1.04,Math.max(3,Math.floor((W-V.x0)/85)));cx.font='600 13px Barlow, system-ui, sans-serif';cx.textAlign='center';
+  for(let d=st;V.X(d)<W-20;d+=st){const X=V.X(d);cx.fillStyle=p.edge;cx.fillRect(X-1,V.gy,2,8);cx.lineWidth=3;cx.strokeStyle=p.ts;cx.strokeText(+d.toFixed(1)+' m',X,V.gy+26);cx.fillStyle=p.tick;cx.fillText(+d.toFixed(1)+' m',X,V.gy+26)}}
+function target(G,V){const X=V.X(G.D),rw=Math.max(6,G.r*V.sc),y=V.gy+2;
+  [[1,'#ffffff'],[.66,'#e5402b'],[.36,'#ffffff'],[.16,'#e5402b']].forEach(([k,col])=>{cx.fillStyle=col;ell(X,y,rw*k,Math.max(2.5,rw*k*.2));cx.fill()});
+  cx.strokeStyle='#f4f4f4';cx.lineWidth=2;cx.beginPath();cx.moveTo(X,V.gy);cx.lineTo(X,V.gy-36);cx.stroke();cx.fillStyle='#ffd23f';cx.beginPath();cx.moveTo(X,V.gy-36);cx.lineTo(X+16,V.gy-31);cx.lineTo(X,V.gy-26);cx.fill();
+  chip(f(G.D)+' m',X,V.gy-44,'center')}
+function wall(G,V){if(!G.wall)return;const w=G.wall,p=SC[S.planet],x1=V.X(w.x),x2=Math.max(x1+6,V.X(w.x+w.w)),yt=V.Y(w.h);
+  cx.fillStyle=p.wall;cx.beginPath();cx.roundRect?cx.roundRect(x1,yt,x2-x1,V.gy-yt+2,[4,4,0,0]):cx.rect(x1,yt,x2-x1,V.gy-yt+2);cx.fill();cx.fillStyle=p.wallHi;cx.fillRect(x1,yt+3,Math.max(2,(x2-x1)*.35),V.gy-yt-3);
+  chip(f(w.h)+' m wall',(x1+x2)/2,yt-8,'center')}
+function path(vx,vy,g,upto,V){cx.beginPath();for(let i=0;i<=64;i++){const t=upto*i/64,X=V.X(vx*t),Y=V.Y(vy*t-.5*g*t*t);i?cx.lineTo(X,Y):cx.moveTo(X,Y)}cx.stroke()}
+function balloon(x,y,r){cx.fillStyle='#ff4f6d';ell(x,y,r,r*1.08);cx.fill();cx.fillStyle='rgba(255,255,255,.7)';ell(x-r*.35,y-r*.4,r*.3,r*.22);cx.fill()}
+function launcher(V,pullPx,ang,ball){const ox=V.x0,oy=V.gy,a=rad(ang),ca=Math.cos(a),sa=Math.sin(a),px=ox-ca*pullPx,py=oy+sa*pullPx,rp=Math.min(56,H*.16);
+  if(S.mode==='guided'){cx.fillStyle='rgba(255,226,140,.25)';cx.beginPath();cx.moveTo(ox,oy);cx.arc(ox,oy,rp,-Math.PI/2,0);cx.closePath();cx.fill();cx.strokeStyle='#ffd23f';cx.lineWidth=2;cx.stroke();
+    for(let d=0;d<=90;d+=15){const t=rad(d),l=d%45?6:11;cx.beginPath();cx.moveTo(ox+Math.cos(t)*(rp-l),oy-Math.sin(t)*(rp-l));cx.lineTo(ox+Math.cos(t)*rp,oy-Math.sin(t)*rp);cx.stroke()}
+    cx.strokeStyle='#ffd23f';cx.lineWidth=2;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(ox-ca*V.pm*2.5,oy+sa*V.pm*2.5);cx.stroke();
+    for(let m=.5;m<=2.5;m+=.5){const tx=ox-ca*V.pm*m,ty=oy+sa*V.pm*m;cx.beginPath();cx.moveTo(tx-sa*4,ty-ca*4);cx.lineTo(tx+sa*4,ty+ca*4);cx.stroke()}
+    const mx=ox-ca*V.pm*S.pull,my=oy+sa*V.pm*S.pull;cx.strokeStyle='#e5402b';cx.lineWidth=3;cx.beginPath();cx.moveTo(mx-sa*7,my-ca*7);cx.lineTo(mx+sa*7,my+ca*7);cx.stroke()}
+  if(ball){const L=16+S.pull/XMAX*44,hx=ox+ca*L,hy=oy-sa*L;cx.strokeStyle='#ffffff';cx.lineWidth=3.5;cx.lineCap='round';cx.beginPath();cx.moveTo(ox+ca*6,oy-sa*6);cx.lineTo(hx,hy);cx.stroke();cx.fillStyle='#ffffff';cx.beginPath();cx.moveTo(hx+ca*9,hy-sa*9);cx.lineTo(hx-sa*6,hy-ca*6);cx.lineTo(hx+sa*6,hy+ca*6);cx.fill();cx.lineCap='butt'}
+  cx.fillStyle='#8a5a33';cx.fillRect(ox-6,oy-8,6,V.ledge+8);
+  cx.strokeStyle='#2b9a8f';cx.lineWidth=3;cx.beginPath();cx.moveTo(ox-3,oy-8);cx.lineTo(px,py);cx.moveTo(ox-3,oy+4);cx.lineTo(px,py);cx.stroke();
+  cx.fillStyle='#e2a33a';ell(px,py,5,4);cx.fill();
+  if(ball)balloon(px+ca*2,py-sa*2-3,7)}
+function draw(){if(!W)return;const G=geo(),V=view(G);scene(V);ticks(G,V);target(G,V);wall(G,V);
+  (S.marks[key()]||[]).forEach(m=>{cx.fillStyle=m.m==='guided'?'#2f7fe0':'#ff6a4d';cx.strokeStyle='#fff';cx.lineWidth=1.5;ell(V.X(m.x),m.b?V.Y(m.y):V.gy+2,4,4);cx.fill();cx.stroke()});
+  launcher(V,anim?0:S.pull*V.pm,S.angle,!anim);
+  const s=anim?anim.s:(S.last&&S.last.k===key()?S.last:null);
+  if(s&&!anim){cx.globalAlpha=.55;cx.strokeStyle=s.mode==='guided'?'#1f5fc0':'#d63a20';cx.lineWidth=2.5;path(s.vx,s.vy,s.g,s.end,V);cx.globalAlpha=1;
+    const X=V.X(s.land),Y=s.blocked?V.Y(s.ly):V.gy;cx.fillStyle='rgba(120,200,255,.55)';ell(X,Y+2,14,4);cx.fill();cx.fillStyle='#7cc8ff';[[-10,-8,3],[9,-10,3],[-4,-16,2.5],[5,-5,2.5],[14,-3,2],[-14,-2,2]].forEach(([dx,dy,r])=>{ell(X+dx,Y+dy,r,r);cx.fill()})}
+  if(anim){const t=anim.t||0;cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=2;path(s.vx,s.vy,s.g,t,V);const X=V.X(s.vx*t),Y=V.Y(s.vy*t-.5*s.g*t*t);
+    if(Y<6){cx.fillStyle='#ff4f6d';cx.beginPath();cx.moveTo(X,4);cx.lineTo(X-7,16);cx.lineTo(X+7,16);cx.fill();chip(f(s.vy*t-.5*s.g*t*t)+' m up',X,34,'center')}else balloon(X,Y,7)}}
+function launch(){if(anim)return;const G=geo(),s=fire(S.pull,S.angle,S.mode,G);if(reduce||!W){finish(s);return}
+  const dur=Math.min(2.4,Math.max(1.1,s.end*.42))*1000;anim={s,t0:performance.now(),dur,t:0};anim.fb=setTimeout(()=>endAnim(true),dur+400);$('#go').disabled=true;requestAnimationFrame(step)}
+function endAnim(land){if(!anim)return;const s=anim.s;clearTimeout(anim.fb);anim=null;$('#go').disabled=false;if(land)finish(s);else draw()}
+function step(){if(!anim)return;const p=Math.min(1,Math.max(0,(performance.now()-anim.t0)/anim.dur));anim.t=p*anim.s.end;draw();if(p<1)requestAnimationFrame(step);else endAnim(true)}
+function finish(s){S.last=s;const k=s.k,mk=S.marks[k]=S.marks[k]||[];mk.push({x:s.land,y:s.ly,m:s.mode,b:s.blocked});if(mk.length>10)mk.shift();
+  const st=S.stats[k]=S.stats[k]||{n:0,h:0};st.n++;if(s.hit){st.h++;S.cleared[k]=1}
+  S.log.push({m:s.mode,e:+s.dR.toFixed(3),p:+(s.dR/s.R0*100).toFixed(2),src:'Game, '+PL[S.planet].n+' L'+(S.level+1)});
+  report(s);hud();levels();spread();draw()}
+
+/* ---------- shot report ---------- */
+function bars(el,rows,scale){el.innerHTML=rows.map(([l,v,col])=>{const w=Math.min(50,Math.abs(v)/scale*50);return `<span>${l}</span><div class="track"><i style="background:${col};width:${w}%;${v<0?'right:50%':'left:50%'}"></i></div><span class="val">${sg(v)} m</span>`}).join('')}
+function report(s){const h=$('#rHead');
+  const head=s.blocked?'Splat on the wall':s.hit?(Math.abs(s.miss)<=s.r*.36?'Bullseye!':'Hit the target'):(s.miss<0?`Short by ${f(-s.miss)} m`:`Long by ${f(s.miss)} m`);
+  h.textContent=head;h.className='rhead '+(s.hit?'hit':'miss');
+  $('#rSub').textContent=s.blocked?`It hit ${f(s.ly)} m up the ${f(s.wh)} m wall. Aim higher, or pull harder at a steeper angle.`:`Landed at ${f(s.land)} m. The target was at ${f(s.D)} m, ${f(2*s.r)} m wide. Shot made ${s.mode==='guided'?'with the guides':'by hand'}.`;
+  $('#rTbl').innerHTML=`<thead><tr><th></th><th>Set</th><th>Actual</th><th>Error</th></tr></thead><tbody>
+  <tr><td>Pullback</td><td>${f(s.x,2)} m</td><td>${f(s.xa,2)} m</td><td>${sg(s.xa-s.x,2)} m</td></tr>
+  <tr><td>Angle</td><td>${f(s.a)}°</td><td>${f(s.aa)}°</td><td>${sg(s.aa-s.a)}°</td></tr>
+  <tr><td>Landing</td><td>${f(s.R0)} m</td><td>${f(s.Rf)} m</td><td>${sg(s.dR)} m</td></tr></tbody>`;
+  bars($('#rBars'),[['From pullback',s.dRx,'var(--blue)'],['From angle',s.dRa,'var(--green)']],Math.max(Math.abs(s.dRx),Math.abs(s.dRa),.5));
+  const big=Math.abs(s.dRx)>=Math.abs(s.dRa)?'pullback':'angle';
+  $('#rWhy').textContent=`The ${big} error did most of the damage.`+(big==='pullback'&&Math.abs(s.a-45)<8?' Near 45°, angle mistakes barely change the range.':'')+(s.blocked?' The landing row shows where it would have come down with no wall.':'');
+  $('#rFlight').textContent=`Launch speed ${f(s.v)} m/s, flight time ${f(s.blocked?s.end:2*s.vy/s.g)} s, peak height ${f(s.H)} m, stored energy ${f(s.E)} J.`}
+
+/* ---------- controls ---------- */
+function hud(){const G=geo(),st=S.stats[key()]||{n:0,h:0};$('#hudLevel').textContent=`Level ${S.level+1}`;$('#hudTarget').textContent=`Target ${f(G.D)} m`;$('#hudPlanet').textContent=`${PL[S.planet].n}, g = ${PL[S.planet].g} m/s²`;$('#hudScore').textContent=`${st.h} ${st.h===1?'hit':'hits'} in ${st.n} ${st.n===1?'shot':'shots'}`}
+function levels(){const G=geo();$('#levelSeg').innerHTML=LV.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===S.level}" class="${S.cleared[S.planet+'-'+i]?'done':''}" aria-label="Level ${i+1}${S.cleared[S.planet+'-'+i]?', cleared':''}">${i+1}</button>`).join('');
+  note()}
+function note(){const G=geo(),s=SIG[S.mode];$('#dockNote').textContent=`Level ${S.level+1}: target ${f(G.D)} m away, ${f(2*G.r)} m wide`+(G.wall?`, ${f(G.wall.h)} m wall at ${f(G.wall.x)} m`:'')+`. ${S.mode==='guided'?'Guides':'By hand'}: about ±${f(s.x*100*G.e,0)} cm of pull and ±${f(s.a*G.e)}° of random error per shot. Launch speed ${f(vOf(S.pull))} m/s, stored energy ${f(.5*K*S.pull**2)} J. Drag back on the field to aim, or press Space.`}
+function sync(){$('#ang').value=S.angle;$('#pull').value=S.pull;$('#angOut').textContent=f(S.angle)+'°';$('#pullOut').textContent=f(S.pull,2)+' m';
+  note();
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+  document.querySelectorAll('#planetSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.planet));}
+$('#ang').addEventListener('input',e=>{S.angle=+e.target.value;sync();if(!anim)draw()});
+$('#pull').addEventListener('input',e=>{S.pull=+e.target.value;sync();if(!anim)draw()});
+$('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.mode;sync();draw()});
+$('#planetSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;endAnim(false);S.planet=b.dataset.p;sync();hud();levels();draw()});
+$('#levelSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;endAnim(false);S.level=+b.dataset.l;sync();hud();levels();draw()});
+$('#go').addEventListener('click',launch);
+cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();launch()}});
+let drag=null;
+cv.addEventListener('pointerdown',e=>{if(anim)return;drag={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=drag.x-e.clientX,dy=e.clientY-drag.y,L=Math.hypot(dx,dy);if(L<10)return;drag.moved=true;
+  S.angle=Math.round(Math.min(80,Math.max(10,Math.atan2(dy,dx)*180/Math.PI))*2)/2;S.pull=Math.round(Math.min(2.5,Math.max(.5,L/Math.min(W*.3,260)*2.5))*100)/100;sync();draw()});
+cv.addEventListener('pointerup',()=>{if(drag&&drag.moved)launch();drag=null});
+cv.addEventListener('pointercancel',()=>{drag=null});
+
+/* ---------- spread ---------- */
+function statsOf(m){const rows=S.log.filter(r=>r.m===m),e=rows.map(r=>r.e),n=e.length;if(!n)return{n:0};const mean=e.reduce((a,b)=>a+b,0)/n,sd=n>1?Math.sqrt(e.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)):0;
+  const ps=rows.map(r=>r.p),pm=ps.reduce((a,b)=>a+b,0)/n,psd=n>1?Math.sqrt(ps.reduce((a,b)=>a+(b-pm)**2,0)/(n-1)):0;
+  return{n,mean,sd,psd,wide:Math.max(...e.map(Math.abs)),in2:e.filter(x=>Math.abs(x)<=2).length/n,e}}
+function spread(){const g=statsOf('guided'),h=statsOf('hand');
+  $('#spreadHead').textContent=g.n>1&&h.n>1?`With the guides, landings spread ${f(g.sd)} m instead of ${f(h.sd)} m`:'Guided and by-hand shots, side by side';
+  const row=(name,s)=>s.n?`<tr><td data-l="">${name}</td><td data-l="Shots">${s.n}</td><td data-l="Average miss">${sg(s.mean)} m</td><td data-l="Spread (σ)">${f(s.sd)} m</td><td data-l="Spread, % of distance">${f(s.psd)}%</td><td data-l="Widest miss">${f(s.wide)} m</td><td data-l="Within ±2 m">${f(s.in2*100,0)}%</td></tr>`:`<tr><td data-l="">${name}</td><td data-l="Shots">0</td><td data-l="Average miss">no shots yet</td><td></td><td></td><td></td><td></td></tr>`;
+  $('#sTbl').innerHTML=`<thead><tr><th>Mode</th><th>Shots</th><th>Average miss</th><th>Spread (σ)</th><th>Spread, % of distance</th><th>Widest miss</th><th>Within ±2 m</th></tr></thead><tbody>${row('With guides',g)}${row('By hand',h)}</tbody>`;
+  $('#logTbl').innerHTML=`<thead><tr><th>#</th><th>Mode</th><th>Source</th><th>Miss from aim</th></tr></thead><tbody>${S.log.map((r,i)=>[i,r]).reverse().slice(0,300).map(([i,r])=>`<tr><td>${i+1}</td><td>${r.m==='guided'?'Guides':'By hand'}</td><td>${esc(r.src)}</td><td>${sg(r.e,2)} m</td></tr>`).join('')}</tbody>`;
+  drawStrip()}
+const stripEl=$('#strip');
+function drawStrip(){const Wd=stripEl.clientWidth,Hd=stripEl.clientHeight;if(!Wd)return;const all=S.log.map(r=>Math.abs(r.e)),mx=nice(Math.max(2,...all)*1.05,1)*Math.ceil(Math.max(2,...all)*1.05/nice(Math.max(2,...all)*1.05,1));
+  const l=30,r=30,X=v=>l+(v+mx)/(2*mx)*(Wd-l-r),rows=[['guided','With guides','var(--blue)',Hd*.3],['hand','By hand','var(--coral)',Hd*.66]];let o='';
+  o+=`<line x1="${X(0)}" x2="${X(0)}" y1="14" y2="${Hd-30}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+  rows.forEach(([m,name,col,y])=>{const s=statsOf(m);o+=`<text x="${l}" y="${y-18}" font-weight="600">${name}</text>`;if(s.n>1)o+=`<rect x="${X(s.mean-s.sd)}" y="${y-9}" width="${Math.max(1,X(s.mean+s.sd)-X(s.mean-s.sd))}" height="18" rx="4" fill="${col}" opacity=".15"/>`;
+    S.log.filter(q=>q.m===m).forEach(q=>{o+=`<circle cx="${X(q.e)}" cy="${y}" r="4.5" fill="${col}" opacity=".55"/>`})});
+  const st=nice(2*mx,Wd<520?4:8);for(let v=-Math.floor(mx/st)*st;v<=mx+1e-9;v+=st){o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${Hd-28}" y2="${Hd-22}" stroke="var(--mute)"/><text x="${X(v)}" y="${Hd-6}" text-anchor="middle">${v>0?'+':''}${+v.toFixed(1)} m</text>`}
+  o+=`<text x="${Wd-r}" y="${Hd*.3-18}" text-anchor="end" fill="var(--mute)">${Wd<520?'shaded: ±1σ':'shaded band: ±1σ around the average'}</text>`;
+  stripEl.innerHTML=`<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="Dot plot of landing misses from the aimed distance, guided vs by hand">${o}</svg>`}
+const sro=new ResizeObserver(drawStrip);sro.observe(stripEl);
+function test(m,n=25){const G={...geo(),e:1,wall:null};for(let i=0;i<n;i++){const s=fire(S.pull,S.angle,m,G);S.log.push({m,e:+s.dR.toFixed(3),p:+(s.dR/s.R0*100).toFixed(2),src:`Test, ${PL[S.planet].n}, ${f(S.pull,2)} m at ${f(S.angle)}°`})}
+  $('#testNote').textContent=`Test shots use the game's current pullback (${f(S.pull,2)} m), angle (${f(S.angle)}°) and planet (${PL[S.planet].n}), with no level hand shake.`;spread()}
+$('#tG').addEventListener('click',()=>test('guided'));
+$('#tH').addEventListener('click',()=>test('hand'));
+$('#tClear').addEventListener('click',()=>{S.log=[];$('#testNote').textContent='All shots cleared. Fire some in the game or run a test.';spread()});
+
+/* ---------- error budget ---------- */
+const eb={x:$('#ebX'),a:$('#ebA'),sx:$('#ebSx'),sa:$('#ebSa'),p:$('#ebP')},chartEl=$('#chart');
+const swing=(fn,p,d)=>{const c=fn(p);return Math.sqrt(((fn(p+d)-c)**2+(fn(p-d)-c)**2)/2)};
+const parts=(x,a,sx,sa,g)=>{const ex=swing(X=>rangeOf(X,a,g),x,sx),ea=swing(A=>rangeOf(x,A,g),a,sa);return{ex,ea,tot:Math.hypot(ex,ea)}};
+function budget(){const x=+eb.x.value,a=+eb.a.value,sx=+eb.sx.value,sa=+eb.sa.value,g=PL[eb.p.value].g,er=$('#ebErr');
+  if(!(x>=.3&&x<=3&&a>=1&&a<=89&&sx>=0&&sa>=0)){er.hidden=false;er.textContent='Pullback must be 0.3 to 3 m, the angle 1° to 89°, and errors zero or more.';return}
+  er.hidden=true;const R=rangeOf(x,a,g),P=parts(x,a,sx,sa,g),v=vOf(x);
+  $('#ebR').textContent=f(R)+' m';$('#ebTot').textContent='±'+f(P.tot)+' m';
+  const sh=P.tot?P.ex**2/P.tot**2*100:0;
+  $('#ebBars').innerHTML=[['From pullback',P.ex,sh,'var(--blue)'],['From angle',P.ea,100-sh,'var(--green)']].map(([l,m,pc,col])=>`<span>${l}</span><div class="track one" style="background:var(--bg)"><i style="background:${col};left:0;width:${P.tot?m/P.tot*100:0}%"></i></div><span class="val">±${f(m)} m, ${f(P.tot?pc:0,0)}%</span>`).join('');
+  const perCm=2*R/x/100,perDeg=2*v*v*Math.cos(2*rad(a))/g*Math.PI/180;
+  $('#ebWhy').textContent=`${sh>=50?'Pullback':'Angle'} error causes ${f(sh>=50?sh:100-sh,0)}% of the spread here. Each centimeter of pull moves the landing ${f(perCm,2)} m. Each degree of angle moves it ${f(Math.abs(perDeg),2)} m${Math.abs(a-45)<1?' (almost nothing, because 45° is the top of the range curve)':a<45?' (more angle goes farther)':' (more angle comes up shorter)'}.`;
+  drawChart(x,a,sx,sa,g)}
+function drawChart(x,a,sx,sa,g){const Wd=chartEl.clientWidth,Hd=chartEl.clientHeight;if(!Wd)return;const L=44,Rr=Wd<520?14:110,T=14,B=34,A0=15,A1=75;
+  const pts=[];for(let t=A0;t<=A1;t+=.5)pts.push([t,parts(x,t,sx,sa,g)]);const ym=Math.max(...pts.map(p=>p[1].tot))*1.1||1,st=nice(ym,4);
+  const X=t=>L+(t-A0)/(A1-A0)*(Wd-L-Rr),Y=v=>Hd-B-v/(Math.ceil(ym/st)*st)*(Hd-B-T);let o='';
+  for(let v=0;v<=Math.ceil(ym/st)*st+1e-9;v+=st)o+=`<line x1="${L}" x2="${Wd-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+5}" text-anchor="end">${+v.toFixed(1)}</text>`;
+  for(let t=15;t<=75;t+=Wd<520?20:10)o+=`<text x="${X(t)}" y="${Hd-10}" text-anchor="middle">${t}°</text>`;
+  const line=(k,col,w,dash)=>`<polyline points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1][k]).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="5 5"':''}/>`;
+  o+=line('ex','var(--blue)',2,true)+line('ea','var(--green)',2,true)+line('tot','var(--coral)',3.5);
+  const end=pts[pts.length-1][1];
+  if(Wd>=520){o+=`<text x="${Wd-Rr+6}" y="${Y(end.tot)+5}" font-weight="700">Total</text><text x="${Wd-Rr+6}" y="${Y(end.ex)+5}">From pullback</text><text x="${Wd-Rr+6}" y="${Y(end.ea)+20}">From angle</text>`}
+  else o+=`<text x="${L+4}" y="${T+12}" font-weight="700">Total (thick), pullback, angle</text>`;
+  if(a>=A0&&a<=A1){const P=parts(x,a,sx,sa,g);o+=`<circle cx="${X(a)}" cy="${Y(P.tot)}" r="6" fill="var(--coral)" stroke="var(--panel)" stroke-width="2"/>`}
+  o+=`<text x="${L}" y="${T+2}" fill="var(--mute)" text-anchor="start" dy="-2" font-size="13">${Wd>=520?'meters of spread':''}</text>`;
+  chartEl.innerHTML=`<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="Landing spread versus launch angle, split into pullback and angle parts">${o}</svg>`}
+const cro=new ResizeObserver(budget);cro.observe(chartEl);
+['ebX','ebA','ebSx','ebSa','ebP'].forEach(id=>$('#'+id).addEventListener('input',budget));
+$('#ebGuided').addEventListener('click',()=>{eb.sx.value=SIG.guided.x;eb.sa.value=SIG.guided.a;budget()});
+$('#ebHand').addEventListener('click',()=>{eb.sx.value=SIG.hand.x;eb.sa.value=SIG.hand.a;budget()});
+$('#ebGame').addEventListener('click',()=>{eb.x.value=S.pull;eb.a.value=S.angle;eb.p.value=S.planet;const s=SIG[S.mode],e=LV[S.level].e;eb.sx.value=+(s.x*e).toFixed(3);eb.sa.value=+(s.a*e).toFixed(2);budget()});
+
+/* ---------- lab numbers ---------- */
+function fillLab(){const x1=XLAB*Math.sqrt(RL[0]/RAVG),x2=XLAB*Math.sqrt(RL[1]/RAVG);
+  $('#labSteps').innerHTML=[
+    ['Average range',`${f(RAVG,2)} m`,`(41.38 + 58.95) / 2, both launched with a 2.0 m pull.`],
+    ['Launch speed',`${f(VLAB)} m/s`,`At 45°, R = v²/g, so v = √(Rg) = √(${f(RAVG,2)} × 9.81).`],
+    ['Effective band constant',`${f(K)} N/m`,`½kx² = ½mv² gives k = mv²/x², using an assumed 0.15 kg balloon. Stored energy at 2.0 m: ${f(.5*K*4)} J.`],
+    ['Pulls that match each launch',`${f(x1,2)} m and ${f(x2,2)} m`,`Same launcher, ${f((x2-x1)*100,0)} cm apart. The angle can't explain the long one: a perfect 45° at 2.0 m tops out at ${f(RAVG)} m, so that balloon was almost certainly pulled farther.`]
+  ].map(([a,b,c])=>`<div><span style="font-weight:600">${a}</span><b>${b}</b><span class="note" style="display:block;margin:0;font-size:15px">${c}</span></div>`).join('');
+  const R2=rangeOf(2,45,GE),vP=2*Math.sqrt(K/(M+MP)),hand=parts(2,45,SIG.hand.x,SIG.hand.a,GE).tot,gd=parts(2,45,SIG.guided.x,SIG.guided.a,GE).tot;
+  const V={tenPct:f(R2-rangeOf(1.8,45,GE))+' m',fiveDeg:f(R2-rangeOf(2,40,GE))+' m',perDeg30:f(2*VLAB**2*Math.cos(rad(60))/GE*Math.PI/180)+' m',force2:f(K*2)+' N',w0:f(W0)+' m/s',pe2:f(.5*K*4)+' J',peak:f((VLAB*Math.sin(rad(45)))**2/(2*GE))+' m',mom:f(M*VLAB,2)+' kg·m/s',vPouch:f(vP)+' m/s',rPouch:f(vP*vP/GE)+' m',predHand:'±'+f(hand)+' m',predGuided:'±'+f(gd)+' m'};
+  document.querySelectorAll('[data-v]').forEach(el=>{el.textContent=V[el.dataset.v]??''})}
+
+/* ---------- boot ---------- */
+window.claude?.hot?.snapshot?.(()=>({planet:S.planet,level:S.level,mode:S.mode,angle:S.angle,pull:S.pull,cleared:S.cleared,log:S.log,marks:S.marks,stats:S.stats,last:S.last}));
+function start(d){
+  if(d&&Array.isArray(d.log)){Object.assign(S,d)}
+  else{rnd=srnd;S.pull=2;S.angle=45;test('guided');test('hand');$('#testNote').textContent='Opens with 50 sample test shots at 2.00 m and 45° on Earth. Your game shots and tests add to these.';
+    S.pull=1.6;S.angle=45;finish(fire(S.pull,S.angle,'guided',geo()));rnd=Math.random}
+  rnd=Math.random;sync();hud();levels();spread();fillLab();budget();if(S.last)report(S.last);
+  const ro=new ResizeObserver(size);ro.observe(game);ro.observe(dock);
+  const mq=matchMedia('(max-width:700px)'),place=()=>{const w=$('#repWrap'),r=$('#report');if(mq.matches){w.classList.add('d-rep');$('#dockin').prepend(w);if(!S.last||!w.dataset.opened)r.open=false}else{w.classList.remove('d-rep');$('#trBox').append(w);r.open=true}};
+  place();mq.addEventListener?.('change',place);$('#report').addEventListener('toggle',()=>{if($('#report').open)$('#repWrap').dataset.opened='1'});
+  const fb=$('#fsBtn');if(document.fullscreenEnabled&&game.requestFullscreen){fb.hidden=false;fb.addEventListener('click',()=>{const p=document.fullscreenElement?document.exitFullscreen():game.requestFullscreen();p&&p.catch&&p.catch(()=>{fb.hidden=true})});document.addEventListener('fullscreenchange',()=>{fb.textContent=document.fullscreenElement?'Exit full screen':'Full screen'})}}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>

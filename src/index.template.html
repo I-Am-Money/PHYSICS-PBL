@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial It In · Water Balloon Launcher Modification</title>
+<meta name="claude:search" content="A physics project site for a water balloon launcher modification: an angle guide and pullback stop. It has a labeled blueprint, test procedure with a live data table, kinematics, forces, energy and momentum analysis, an interactive lofi model, an error budget calculator and a playable slingshot accuracy game with planets and levels. Deep teal blueprint sections with hi-vis yellow accents.">
+<meta name="description" content="An angle guide and pullback stop for the water balloon launcher, with a blueprint, test procedure, physics analysis, interactive lofi model, error budget and a playable accuracy game.">
+<meta name="theme-color" content="#0d3b38">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d3b38'/%3E%3Cpath d='M6 25 Q14 2 26 22' fill='none' stroke='%23f2d43c' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='22' r='4' fill='%23e4473a'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Dial It In, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26 Q14 0 27 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 3.5"/><circle cx="26.5" cy="22.5" r="4" fill="oklch(0.62 0.21 27)"/></svg>
+      Dial It In
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#goal">Goal</a>
+      <a href="#inspiration">Inspiration</a>
+      <a href="#blueprint">Blueprint</a>
+      <a href="#procedure">Procedure</a>
+      <a href="#physics">Physics</a>
+      <a href="#model">Lofi model</a>
+      <a href="#game">Game</a>
+      <a href="#budget">Error budget</a>
+      <a href="#points">Points</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Same settings.<br><em>Same landing.</em></h1>
+      <p class="hero-lede">At settings we wrote down as identical, our launcher landed balloons anywhere from 32&nbsp;m to 48&nbsp;m. We designed an angle guide and a pullback stop to close that gap, then built a game that shows why it works.</p>
+      <div class="hero-meta">
+        <span><b>Shivain Chhatbar</b> &amp; <b>Sahas Konreddy</b></span>
+        <span>Water Balloon Modification</span>
+        <span>Due <b>December 17</b></span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#game">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+          Play the accuracy game
+        </a>
+        <a class="btn btn-ghost" href="#blueprint">See the blueprint</a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <canvas id="hero-canvas" aria-label="Animation: hand-held launches scatter widely while guided launches land in a tight group" role="img"></canvas>
+      <div class="hero-legend" aria-hidden="true">
+        <span><i style="background:oklch(0.86 0.03 185 / 0.6)"></i>Hand-held launches</span>
+        <span><i style="background:var(--hivis)"></i>Guided launches</span>
+      </div>
+    </div>
+  </div>
+  <nav class="rubric-strip" aria-label="Rubric map">
+    <div class="wrap">
+      <ol>
+        <li><a href="#goal"><b>10</b>Goal statement</a></li>
+        <li><a href="#inspiration"><b>5</b>Inspiration</a></li>
+        <li><a href="#blueprint"><b>10</b>Blueprint</a></li>
+        <li><a href="#procedure"><b>10</b>Procedure</a></li>
+        <li><a href="#physics"><b>5</b>K · F · E · p</a></li>
+        <li><a href="#model"><b>10</b>Lofi model</a></li>
+        <li class="stretch"><a href="#points"><b>+10</b>Stretch points</a></li>
+      </ol>
+    </div>
+  </nav>
+</div>
+
+<!-- ================= GOAL ================= -->
+<section id="goal" class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>The problem: our launcher wasn't repeatable</h2>
+      <span class="pts">Rubric · 10 pts</span>
+    </div>
+    <p class="section-intro reveal">In the lab, two people held the poles, a third pulled the pouch back and a fourth loaded the balloon. Nobody controlled the angle or the pullback with anything but their eyes, and our own data shows it.</p>
+
+    <div class="table-wrap reveal">
+      <table id="lab-table">
+        <caption>Our lab data, reworked (1 ft = 0.3048 m, g = 9.81 m/s²)</caption>
+        <thead>
+          <tr><th scope="col">Trial</th><th scope="col">Recorded angle</th><th scope="col">Pullback</th><th scope="col">Landing</th><th scope="col">Airtime</th><th scope="col">v<sub>x</sub> = d/t</th><th scope="col">v<sub>y</sub> = gt/2</th><th scope="col">Actual angle, tan⁻¹(v<sub>y</sub>/v<sub>x</sub>)</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="split" style="margin-top:var(--space-l);align-items:center">
+      <div class="reveal">
+        <h3>We wrote down 40.6°. The balloon disagreed.</h3>
+        <p>Three practice shots at the <em>same written settings</em> landed 16.1&nbsp;m apart, a standard deviation of 9.0&nbsp;m. Working backwards from airtime and distance, the balloon actually left the launcher at 18° to 35°, never the 40.6° we recorded. Real launch 2 also went 13&nbsp;m farther than real launch 1 after only a 2&nbsp;cm change in pullback, more than that 2&nbsp;cm can explain.</p>
+        <p>Nobody could see the real angle or hold the pullback steady, so we couldn't repeat a shot. That gap is the problem our modification fixes.</p>
+      </div>
+      <figure class="angle-strip reveal" style="margin:0">
+        <svg id="angle-fan" viewBox="0 0 420 300" role="img" aria-labelledby="fan-t"><title id="fan-t">Recorded launch angle of 40.6 degrees compared with the actual angles of 35.3, 22.2 and 18.4 degrees</title></svg>
+        <figcaption class="table-note">Dashed: the angle we recorded. Red: the angle each practice shot actually launched at.</figcaption>
+      </figure>
+    </div>
+
+    <div class="goal-statement reveal">
+      <span class="mark">Goal</span>
+      <div>
+        <p>Our launcher misses because the <b>launch angle</b> and the <b>pullback distance</b> change from shot to shot when people set them by hand. We will add a <b>gravity-referenced angle guide</b> and a <b>pinned pullback stop</b> on a rigid launch rail, so every launch at the same setting has the same direction and the same stored elastic energy.</p>
+        <p>The modification succeeds if, at one fixed setting:</p>
+        <div class="goal-criteria">
+          <span>Landing spread (standard deviation) drops below 3&nbsp;m, down from 9.0&nbsp;m</span>
+          <span>Actual launch angle stays within ±3° of the guide reading</span>
+          <span>At least 3 of 5 shots land within ±3&nbsp;m of the target</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSPIRATION ================= -->
+<section id="inspiration" class="tint">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Inspiration: two devices that already solved this</h2>
+      <span class="pts">Rubric · 5 pts</span>
+    </div>
+    <p class="section-intro reveal">Artillery crews and archers had our exact problem: hit a far target, again and again. Each one fixed one of our two variables.</p>
+    <div class="insp">
+      <article class="reveal">
+        <figure>
+          <svg viewBox="0 0 420 240" role="img" aria-labelledby="gq-t">
+            <title id="gq-t">Gunner's quadrant: its arm sits in a cannon barrel tilted 30 degrees, and a plumb line hanging straight down crosses the degree scale at 30</title>
+            <defs><marker id="gqa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="oklch(0.50 0.19 27)"/></marker></defs>
+            <line x1="16" y1="222" x2="404" y2="222" stroke="oklch(0.36 0.02 190)" stroke-width="2"/>
+            <line x1="70" y1="182" x2="256.2" y2="74.5" stroke="oklch(0.29 0.056 185)" stroke-width="34" stroke-linecap="round"/>
+            <line x1="70" y1="182" x2="256.2" y2="74.5" stroke="oklch(0.89 0.04 182)" stroke-width="29" stroke-linecap="round"/>
+            <circle cx="110" cy="188" r="30" fill="none" stroke="oklch(0.29 0.056 185)" stroke-width="4"/>
+            <circle cx="110" cy="188" r="4" fill="oklch(0.29 0.056 185)"/>
+            <line x1="243.2" y1="82.0" x2="329.8" y2="32.0" stroke="oklch(0.19 0.02 190)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M329.8 32.0 L377.8 115.1 L373.4 117.5 L368.9 119.7 L364.2 121.6 L359.5 123.3 L354.7 124.7 L349.8 125.9 L344.8 126.8 L339.8 127.5 L334.8 127.9 L329.8 128.0 L324.8 127.9 L319.8 127.5 L314.8 126.8 L309.8 125.9 L305.0 124.7 L300.1 123.3 L295.4 121.6 L290.8 119.7 L286.2 117.5 L281.8 115.1 L277.5 112.5 L273.4 109.7 L269.4 106.6 L265.6 103.3 L261.9 99.9 L258.5 96.2 L255.2 92.4 L252.1 88.4 L249.3 84.3 L246.7 80.0 Z" fill="oklch(0.87 0.17 95 / 0.4)" stroke="oklch(0.55 0.12 85)" stroke-width="2"/>
+            <g stroke="oklch(0.38 0.08 85)" stroke-width="1.3"><line x1="372.8" y1="106.5" x2="377.8" y2="115.1"/><line x1="359.2" y1="112.8" x2="362.6" y2="122.2"/><line x1="344.7" y1="116.7" x2="346.5" y2="126.5"/><line x1="329.8" y1="118.0" x2="329.8" y2="128.0"/><line x1="314.9" y1="116.7" x2="313.1" y2="126.5"/><line x1="300.4" y1="112.8" x2="297.0" y2="122.2"/><line x1="286.8" y1="106.5" x2="281.8" y2="115.1"/><line x1="274.5" y1="97.9" x2="268.1" y2="105.5"/><line x1="263.9" y1="87.3" x2="256.3" y2="93.7"/><line x1="255.3" y1="75.0" x2="246.7" y2="80.0"/></g>
+            <line x1="329.8" y1="32.0" x2="329.8" y2="134.0" stroke="oklch(0.19 0.02 190)" stroke-width="1.6"/>
+            <circle cx="329.8" cy="140.0" r="7" fill="oklch(0.19 0.02 190)"/>
+            <circle cx="329.8" cy="32.0" r="4" fill="oklch(0.19 0.02 190)"/>
+            <path d="M369.8 122.0 v44" stroke="oklch(0.50 0.19 27)" stroke-width="2.4" marker-end="url(#gqa)"/>
+            <text x="377.8" y="156.0" font-family="Archivo, Arial" font-size="13" font-weight="700" fill="oklch(0.50 0.19 27)">F<tspan baseline-shift="sub" font-size="10">g</tspan></text>
+            <text x="209.8" y="38.0" font-family="Archivo, Arial" font-size="12" fill="oklch(0.36 0.02 190)">arm in the bore</text>
+            <text x="315.8" y="148.0" text-anchor="end" font-family="Archivo, Arial" font-size="12" fill="oklch(0.36 0.02 190)">plumb bob reads 30°</text>
+            <line x1="70" y1="182" x2="220" y2="182" stroke="oklch(0.50 0.018 190)" stroke-dasharray="4 4"/>
+            <path d="M190 182 A120 120 0 0 0 173.9 122.0" fill="none" stroke="oklch(0.29 0.056 185)" stroke-width="1.6"/>
+            <text x="196" y="164" font-family="Archivo, Arial" font-size="13" font-weight="700" fill="oklch(0.29 0.056 185)">θ = 30°</text>
+          </svg>
+          <figcaption>Gunner's quadrant, 1500s. Placed on the barrel, the plumb line reads elevation.</figcaption>
+        </figure>
+        <div>
+          <h3>The gunner's quadrant</h3>
+          <p class="principle">Physics principle: gravity always points straight down.</p>
+          <p>A plumb bob feels only two forces, its weight F<sub>g</sub> and the string tension. When it hangs still those forces balance, so the string lines up exactly with gravity. That gives a vertical reference that doesn't depend on how anyone is standing or how the ground slopes.</p>
+        </div>
+        <div class="how-we-use">
+          <h4>How we use it</h4>
+          <p>We mount a quarter-circle protractor on the launch rail with a washer on a string (blueprint parts 5 and 6). When the rail tilts, the string stays vertical and points at the rail's angle. We set 38° by reading the scale, not by guessing.</p>
+        </div>
+      </article>
+
+      <article class="reveal">
+        <figure>
+          <svg viewBox="0 0 420 230" role="img" aria-labelledby="ds-t">
+            <title id="ds-t">Force versus draw distance graph for an elastic band. A draw stop fixes the end point so the shaded area, the stored energy, is the same every time.</title>
+            <line x1="50" y1="195" x2="400" y2="195" stroke="oklch(0.19 0.02 190)" stroke-width="2"/>
+            <line x1="50" y1="195" x2="50" y2="20" stroke="oklch(0.19 0.02 190)" stroke-width="2"/>
+            <path d="M50 195 L280 75 L280 195 Z" fill="oklch(0.58 0.21 27 / 0.22)"/>
+            <line x1="50" y1="195" x2="370" y2="28" stroke="oklch(0.29 0.056 185)" stroke-width="2.4"/>
+            <line x1="280" y1="40" x2="280" y2="205" stroke="oklch(0.55 0.12 85)" stroke-width="3"/>
+            <rect x="268" y="28" width="24" height="16" rx="2" fill="oklch(0.87 0.17 95)" stroke="oklch(0.55 0.12 85)" stroke-width="1.5"/>
+            <text x="298" y="40" font-family="Archivo, Arial" font-size="12.5" font-weight="700" fill="oklch(0.38 0.08 85)">draw stop</text>
+            <text x="140" y="172" font-family="Archivo, Arial" font-size="13" font-weight="700" fill="oklch(0.50 0.19 27)">E<tspan baseline-shift="sub" font-size="10">el</tspan> = ½kx²</text>
+            <text x="300" y="110" font-family="Archivo, Arial" font-size="12.5" fill="oklch(0.29 0.056 185)">F = kx</text>
+            <text x="120" y="222" font-family="Archivo, Arial" font-size="12" fill="oklch(0.36 0.02 190)">pullback x →</text>
+            <text x="14" y="110" font-family="Archivo, Arial" font-size="12" fill="oklch(0.36 0.02 190)" transform="rotate(-90 22 110)">band force F</text>
+            <text x="264" y="214" font-family="Archivo, Arial" font-size="12" font-weight="700" fill="oklch(0.19 0.02 190)">x<tspan baseline-shift="sub" font-size="9">stop</tspan></text>
+          </svg>
+          <figcaption>Draw-length stop on a compound bow. Same stop, same area under the curve.</figcaption>
+        </figure>
+        <div>
+          <h3>The bow's draw stop</h3>
+          <p class="principle">Physics principle: elastic potential energy, E<sub>el</sub> = ½kx².</p>
+          <p>A compound bow has a hard stop so the archer can't pull too far or too short. Energy goes with x², so a 5% short pull loses about 10% of the energy and the arrow falls short. The stop locks x, so every shot starts with the same energy.</p>
+        </div>
+        <div class="how-we-use">
+          <h4>How we use it</h4>
+          <p>Our rail has holes every 5&nbsp;cm from 150 to 200&nbsp;cm with a pin-in stop block (parts 8 and 9). The puller drags the pouch carriage back until it hits the pin, so x = 160&nbsp;cm stores ½(59)(1.60)² ≈ 75&nbsp;J on every shot.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLUEPRINT ================= -->
+<section id="blueprint" class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Blueprint: launch rail with angle guide and pullback stop</h2>
+      <span class="pts">Rubric · 10 pts</span>
+    </div>
+    <p class="section-intro reveal">Choose a numbered part to highlight it on the drawing. Each label lists its job and the physics topic it depends on (K kinematics, F forces, E energy, p momentum).</p>
+    <div class="bp-layout">
+      <div class="blueprint-sheet reveal" id="bp-sheet">
+<!--BLUEPRINT-->
+      </div>
+      <ul class="bp-legend reveal" id="bp-legend" aria-label="Blueprint parts">
+        <li><button type="button" data-part="1" aria-pressed="false"><span class="n">1</span><span><b>Staked holder poles</b><span class="d">Two 1.8 m poles, 120 cm apart, driven 25 cm into the ground. Replaces the two people who held the launcher and swayed.</span><span class="tags"><span class="tag f">F</span></span></span></button></li>
+        <li><button type="button" data-part="2" aria-pressed="false"><span class="n">2</span><span><b>Elastic bands</b><span class="d">The original surgical tubing. Calibrated effective k ≈ 59 N/m. Pulls along the rail with F = kx.</span><span class="tags"><span class="tag f">F</span><span class="tag e">E</span></span></span></button></li>
+        <li><button type="button" data-part="3" aria-pressed="false"><span class="n">3</span><span><b>Height collar and pin</b><span class="d">Slides on the front pole and pins at 10 cm steps. Raising it raises the front of the rail: sin θ = h / L.</span><span class="tags"><span class="tag k">K</span></span></span></button></li>
+        <li><button type="button" data-part="4" aria-pressed="false"><span class="n">4</span><span><b>Launch rail</b><span class="d">A 205 cm 2×4 board. Forces the pull, and so the launch, to happen along one fixed line at angle θ.</span><span class="tags"><span class="tag k">K</span><span class="tag f">F</span></span></span></button></li>
+        <li><button type="button" data-part="5" aria-pressed="false"><span class="n">5</span><span><b>Angle guide quadrant</b><span class="d">Quarter-circle plate with 1° marks, zero mark set perpendicular to the rail. Reads θ directly. See detail A.</span><span class="tags"><span class="tag k">K</span></span></span></button></li>
+        <li><button type="button" data-part="6" aria-pressed="false"><span class="n">6</span><span><b>Plumb bob</b><span class="d">20 g washer on a string. Tension balances F<sub>g</sub>, so the string always hangs true vertical.</span><span class="tags"><span class="tag f">F</span></span></span></button></li>
+        <li><button type="button" data-part="7" aria-pressed="false"><span class="n">7</span><span><b>Angle lock wing nut</b><span class="d">Clamps the collar once the guide reads the target angle. Static friction holds it against the band force.</span><span class="tags"><span class="tag f">F</span></span></span></button></li>
+        <li><button type="button" data-part="8" aria-pressed="false"><span class="n">8</span><span><b>Pullback scale</b><span class="d">Centimeter marks along the rail from the rest point, with pin holes every 5 cm from 150 to 200 cm.</span><span class="tags"><span class="tag e">E</span></span></span></button></li>
+        <li><button type="button" data-part="9" aria-pressed="false"><span class="n">9</span><span><b>Pullback stop block</b><span class="d">A wood block held by a steel pin. The carriage can't pass it, so x is the same every shot and so is ½kx². See detail B.</span><span class="tags"><span class="tag e">E</span><span class="tag p">p</span></span></span></button></li>
+        <li><button type="button" data-part="10" aria-pressed="false"><span class="n">10</span><span><b>Pouch carriage and release clip</b><span class="d">Sled that rides the rail holding the pouch. A squeeze clip releases it without the puller's hand pushing, so the only impulse comes from the bands.</span><span class="tags"><span class="tag p">p</span><span class="tag f">F</span></span></span></button></li>
+      </ul>
+    </div>
+    <div class="bp-specs reveal">
+      <div><h4>Why a rail?</h4><p>The rail turns two hand-held guesses into two settings you read off a scale. Angle comes from the collar height. Pullback comes from the pin hole.</p></div>
+      <div><h4>Design numbers</h4><p>θ range 20° to 60° · x range 150 to 200 cm · at 38° and 160 cm: E<sub>el</sub> ≈ 75 J, v<sub>0</sub> ≈ 24.6 m/s, predicted range ≈ 59.8 m.</p></div>
+      <div><h4>Setup check before each shot</h4><p>Let the plumb bob stop swinging, read the quadrant, confirm the pin hole, then fire with the release clip.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCEDURE ================= -->
+<section id="procedure" class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Procedure: proving the modification works</h2>
+      <span class="pts">Rubric · 10 pts</span>
+    </div>
+    <p class="section-intro reveal">A controlled comparison: the same launcher, balloons, people and target, fired hand-held and then guided. If the guide works, the guided landings bunch together.</p>
+
+    <div class="proc-grid">
+      <div class="reveal">
+        <h3>Setup</h3>
+        <dl class="kv">
+          <dt>Question</dt><dd>Does the angle guide and pullback stop reduce the spread of landing distances?</dd>
+          <dt>Hypothesis</dt><dd>If θ and x are fixed by the guide, then landing spread falls below 3 m, because range R = (k/m)x²·sin 2θ / g depends only on settings the guide now controls.</dd>
+          <dt>Independent</dt><dd>Launch method: hand-held (unguided) vs. rail with guide (guided)</dd>
+          <dt>Dependent</dt><dd>Horizontal landing distance d (m) and airtime t (s), used to compute the actual launch angle</dd>
+          <dt>Controlled</dt><dd>Target setting 38° and 160 cm, balloon mass 0.25 ± 0.01 kg, same bands, same field and launch point, same puller and timers, launches in calm wind</dd>
+        </dl>
+        <div class="callout">
+          <h4>Materials</h4>
+          <ul>
+            <li>Launcher with rail kit (blueprint parts 1 to 10)</li>
+            <li>30 m tape measure, meter stick, 6 marker cones</li>
+            <li>2 stopwatches, kitchen scale, 24 water balloons</li>
+            <li>Phone on a tripod for side-view video (angle check)</li>
+            <li>Data sheet (the table below), safety goggles</li>
+          </ul>
+        </div>
+        <div class="callout warn" style="margin-top:1rem">
+          <h4>Safety</h4>
+          <ul>
+            <li>Goggles for anyone within 3 m of the launcher</li>
+            <li>Keep the launch lane clear; call "launching" before every release</li>
+            <li>Never stand in front of the rail while the carriage is pinned</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3>Steps</h3>
+        <ol class="steps">
+          <li><div><b>Prepare balloons.</b><p>Fill and weigh every balloon. Keep only those between 0.24 and 0.26 kg, since a heavier balloon launches slower from the same energy.</p></div></li>
+          <li><div><b>Mark the field.</b><p>Mark the launch point. Lay the tape along the launch line and place cones every 10 m so spotters can judge landings.</p></div></li>
+          <li><div><b>Unguided baseline (10 shots).</b><p>Without the rail, two people hold the poles and aim "about 38°"; the puller pulls "about 160 cm" using a meter stick, the way we did in the lab.</p></div></li>
+          <li><div><b>Measure each shot.</b><p>A spotter flags the first point of contact and we tape it from the launch point (d). Two timers start at release and stop at impact; average them (t). Record both before the next shot.</p></div></li>
+          <li><div><b>Install the modification.</b><p>Stake the poles, mount the rail, raise the collar until the plumb line rests on 38°, lock the wing nut, and pin the stop at 160 cm.</p></div></li>
+          <li><div><b>Guided trials (10 shots).</b><p>Before each shot, let the plumb bob settle and re-read the angle. Pull the carriage to the pin and fire with the release clip. Measure d and t exactly as in step 4.</p></div></li>
+          <li><div><b>Calculate per shot.</b><p>v<sub>x</sub> = d/t, v<sub>y</sub> = gt/2, actual angle θ = tan⁻¹(v<sub>y</sub>/v<sub>x</sub>), v<sub>0</sub> = √(v<sub>x</sub>² + v<sub>y</sub>²), H = v<sub>y</sub>²/2g, k = mv<sub>0</sub>²/x².</p></div></li>
+          <li><div><b>Compare the groups.</b><p>Find the mean, standard deviation and range of d for each method, and the spread of the actual angle. Percent improvement = 1 − SD<sub>guided</sub>/SD<sub>unguided</sub>. Check the three success criteria from the goal.</p></div></li>
+          <li><div><b>Control for wind.</b><p>Run a second round in alternating order (unguided, guided, unguided...) so a change in wind can't favor one method.</p></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="test-entry reveal">
+      <h3>Data table (type in real results)</h3>
+      <p class="prose">This table is the procedure's data sheet. Unguided rows 1 to 3 are prefilled with our actual lab practice shots, converted to meters. Type guided results in as we test, and the statistics and verdict update. Entries are saved in this browser.</p>
+      <div class="table-wrap">
+        <table id="test-table">
+          <thead>
+            <tr><th scope="col">Shot</th><th scope="col">Unguided d (m)</th><th scope="col">Unguided t (s)</th><th scope="col">Unguided θ</th><th scope="col">Guided d (m)</th><th scope="col">Guided t (s)</th><th scope="col">Guided θ</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="test-results" id="test-results" aria-live="polite"></div>
+      <div class="verdict wait" id="test-verdict" aria-live="polite">Enter at least 3 guided shots to see whether the modification meets its goal.</div>
+      <p style="margin-top:0.8rem"><button type="button" class="btn btn-line" id="test-reset">Reset to lab data</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHYSICS ================= -->
+<section id="physics" class="tint">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Kinematics, forces, energy and momentum</h2>
+      <span class="pts">Rubric · 5 pts</span>
+    </div>
+    <p class="section-intro reveal">The rubric asks how each topic shows up in our goal, our inspiration, our procedure and our blueprint labels. One row per topic.</p>
+    <div class="table-wrap reveal">
+      <table class="matrix">
+        <thead>
+          <tr><th scope="col">Topic</th><th scope="col">In our goal</th><th scope="col">In our inspiration</th><th scope="col">In our procedure</th><th scope="col">In our blueprint labels</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Kinematics<small>motion with constant a = −g</small></th>
+            <td>Range is <span class="eq">R = v<sub>0</sub>² sin 2θ / g</span>. A few degrees of angle error moves the landing, and our lab balloons launched anywhere from 18° to 35°.</td>
+            <td>The gunner's quadrant exists because projectile range depends on launch angle; it lets crews repeat an elevation exactly.</td>
+            <td>We compute <span class="eq">v<sub>x</sub> = d/t</span>, <span class="eq">v<sub>y</sub> = gt/2</span>, actual θ and <span class="eq">H = v<sub>y</sub>²/2g</span> from each shot.</td>
+            <td>Part 3 sets θ through <span class="eq">sin θ = h/L</span>. Parts 4 and 5 fix and read the direction of v<sub>0</sub>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Forces<small>what pushes and pulls</small></th>
+            <td>Two people holding poles apply uneven forces and tilt the launcher. Staked poles and a rigid rail replace those changing human forces with fixed ones.</td>
+            <td>A plumb bob in equilibrium: tension balances F<sub>g</sub> (ΣF = 0), so the string is a true vertical line.</td>
+            <td>In flight the only force is F<sub>g</sub> (we ignore drag), so a<sub>x</sub> = 0 and a<sub>y</sub> = −g. That is why v<sub>x</sub> = d/t is valid.</td>
+            <td>Part 2: <span class="eq">F = kx</span> along the rail. Part 6: F<sub>g</sub> and tension. Part 7: static friction holds the angle. Part 1: ground stakes supply the normal and friction forces.</td>
+          </tr>
+          <tr>
+            <th scope="row">Energy<small>E<sub>el</sub> → E<sub>k</sub> → E<sub>g</sub></small></th>
+            <td>Same pullback means the same <span class="eq">½kx² = ½mv<sub>0</sub>²</span>. A 4% pullback error becomes an 8% energy error and about an 8% range error.</td>
+            <td>The compound bow's draw stop fixes x, so the stored elastic energy is identical every shot.</td>
+            <td>We compute <span class="eq">k = mv<sub>0</sub>²/x²</span> each trial; guided trials should give nearly identical v<sub>0</sub> because x never changes.</td>
+            <td>Parts 8 and 9 fix x = 160 cm, storing <span class="eq">½(59)(1.60)² ≈ 75 J</span>, which becomes about 24.6 m/s of launch speed.</td>
+          </tr>
+          <tr>
+            <th scope="row">Momentum<small>p = mv, J = FΔt = Δp</small></th>
+            <td>The bands give the balloon an impulse <span class="eq">J = Δp = mv<sub>0</sub></span>. The same stroke gives the same impulse, so the same launch momentum.</td>
+            <td>Like the draw stop, a fixed stroke length means the band force acts over the same distance and time every shot, so the impulse repeats.</td>
+            <td>We weigh balloons: for the same energy, <span class="eq">p = √(2mE)</span> grows with mass while v<sub>0</sub> shrinks, so mass is a hidden variable we control.</td>
+            <td>Part 10: the release clip lets go without a push, so the bands are the only source of impulse (≈ 6.1 kg·m/s). Part 9: the pin takes the carriage's force at full draw.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="moment-viewer">
+      <div class="reveal">
+        <h3>The four lab moments, done right</h3>
+        <p class="prose">The same four moments from the lab sheet, computed for a guided shot at 38° and 160 cm. Choose a moment or drag the time slider.</p>
+        <div class="moment-tabs" role="group" aria-label="Flight moment">
+          <button type="button" class="chip" data-moment="0" aria-pressed="true">At release</button>
+          <button type="button" class="chip" data-moment="1" aria-pressed="false">Just after leaving</button>
+          <button type="button" class="chip" data-moment="2" aria-pressed="false">Highest point</button>
+          <button type="button" class="chip" data-moment="3" aria-pressed="false">Reaches the ground</button>
+        </div>
+        <div class="moment-stage"><canvas id="moment-canvas" width="960" height="540" aria-label="Trajectory with the balloon at the selected moment" role="img"></canvas></div>
+        <div class="slider-row">
+          <label for="moment-t">Time</label>
+          <input type="range" id="moment-t" min="-0.15" max="1" step="0.005" value="-0.15">
+          <output id="moment-t-out" class="num">release</output>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="moment-panels">
+          <div class="panel"><h4>Energy bar graph</h4><svg id="energy-svg" viewBox="0 0 220 200" role="img" aria-label="Energy bar graph"></svg></div>
+          <div class="panel"><h4>Free body diagram</h4><svg id="fbd-svg" viewBox="0 0 220 200" role="img" aria-label="Free body diagram"></svg></div>
+        </div>
+        <div class="moment-text" id="moment-text" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOFI MODEL ================= -->
+<section id="model" class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Lofi functional model (interactive)</h2>
+      <span class="pts">Rubric · 10 pts</span>
+    </div>
+    <p class="section-intro reveal">Our working model of the modification. It isn't to scale, but it does the two key jobs: the plumb line shows the true angle however the rail tilts, and the pouch can only be pulled back as far as the stop pin.</p>
+    <div class="lofi">
+      <div class="lofi-stage reveal">
+        <svg id="lofi-svg" viewBox="0 0 800 460" role="application" aria-label="Interactive lofi model. Drag the rail end to change angle, drag the pouch to pull back. Use the sliders below for keyboard control."></svg>
+        <div class="lofi-readout">
+          <div><div class="label">Quadrant reads</div><div class="value" id="lofi-angle">38°</div></div>
+          <div><div class="label">Pull-back</div><div class="value" id="lofi-pull">160 cm</div></div>
+          <div><div class="label">Predicted landing</div><div class="value" id="lofi-range">–</div></div>
+        </div>
+        <div class="lofi-controls">
+          <div class="control"><label for="lofi-angle-in">Rail angle <output for="lofi-angle-in" id="lofi-angle-o">38°</output></label><input id="lofi-angle-in" type="range" min="20" max="60" step="1" value="38"></div>
+          <div class="control"><label for="lofi-pin-in">Stop pin hole <output for="lofi-pin-in" id="lofi-pin-o">160 cm</output></label><input id="lofi-pin-in" type="range" min="150" max="200" step="5" value="160"></div>
+          <label class="toggle"><input type="checkbox" id="lofi-pin-on" checked><span>Stop pin installed (uncheck to feel the hand-held version)</span></label>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3>Try it</h3>
+        <ol class="build-list">
+          <li><span><b>Tilt the rail.</b> Drag the yellow handle at the back end up or down. The plumb bob swings, then settles straight down and reads the new angle.</span></li>
+          <li><span><b>Pull the pouch back.</b> Drag the red balloon down the rail. It stops dead at the pin, every time.</span></li>
+          <li><span><b>Remove the pin.</b> Uncheck "Stop pin installed" and pull again. Now nothing stops you, which is how the launcher worked before.</span></li>
+        </ol>
+        <h3 style="margin-top:var(--space-l)">What it proves</h3>
+        <ul class="proves">
+          <li><b>Angle you can read.</b> Gravity pulls the plumb bob straight down, so the scale shows the real launch angle, not a guess.</li>
+          <li><b>Pull-back you can repeat.</b> The pin fixes the stretch, so the stored energy ½kx², and the predicted landing, is the same on every shot.</li>
+          <li><b>A prediction you can check.</b> The readout turns your settings into a landing distance with the same equations as the game and the error budget.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="game" class="game-section dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>The accuracy game</h2>
+      <span class="pts stretch">Stretch · +2 +1 +1 +1</span>
+    </div>
+    <p class="section-intro reveal">Fire water balloons at a target. Just like a real slingshot, every launch wobbles a little, so the balloon never goes exactly where you aimed. Play hand-held (big wobble) and then with our guide (small wobble) to feel what our modification does.</p>
+    <ol class="howto reveal" aria-label="How to play">
+      <li><b>Aim</b><span>Drag the balloon back and let go. Or set the two sliders and press Launch.</span></li>
+      <li><b>Watch</b><span>The dotted line shows where a perfect shot would go. The real shot wobbles off it.</span></li>
+      <li><b>Learn</b><span>The coach panel tells you why you missed and what to change.</span></li>
+    </ol>
+    <details class="physics-note reveal">
+      <summary>The physics running the game</summary>
+      <p>Stretch energy becomes speed: ½kx² = ½mv<sub>0</sub>², so v<sub>0</sub> = x√(k/m). Then the balloon follows x(t) = v<sub>0</sub>cos θ·t and y(t) = v<sub>0</sub>sin θ·t − ½gt², with no air drag. Each launch adds a random angle and pull-back error, about ±5° and ±7 cm hand-held, or ±0.8° and ±1 cm with our guide.</p>
+    </details>
+
+    <div class="game-shell">
+      <div>
+        <div class="game-stage" id="game-stage">
+          <canvas id="game-canvas" width="1280" height="720" aria-label="Game view: slingshot on the left, target on the right. Drag back from the pouch to aim, or use the sliders and the Launch button." role="img"></canvas>
+          <div class="game-banner" id="game-banner">
+            <div class="inner">
+              <h3 id="banner-title">Level 1 · Open field</h3>
+              <p id="banner-text">Hit the target with 2 of 5 balloons. Drag back from the pouch to aim, or use the sliders.</p>
+              <button type="button" class="btn btn-primary" id="banner-btn">Start level</button>
+            </div>
+          </div>
+        </div>
+        <div class="game-controls">
+          <div class="control"><label for="g-angle">Angle: how steep <output id="g-angle-o" for="g-angle">40.0°</output></label><input type="range" id="g-angle" min="10" max="75" step="0.5" value="40" aria-describedby="g-angle-h"><span class="help" id="g-angle-h">Steeper goes higher. 45° goes farthest.</span></div>
+          <div class="control"><label for="g-pull">Pull-back: how hard <output id="g-pull-o" for="g-pull">1.50 m</output></label><input type="range" id="g-pull" min="0.80" max="2.00" step="0.01" value="1.50" aria-describedby="g-pull-h"><span class="help" id="g-pull-h">More stretch stores more energy, so it flies farther.</span></div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="g-launch">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 Q10 4 20 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="8" r="3" fill="currentColor"/></svg>
+              Launch
+            </button>
+            <button type="button" class="btn btn-ghost" id="g-solve">Calculate the pull-back for me</button>
+            <label class="toggle"><input type="checkbox" id="g-preview" checked><span id="g-preview-label">Show predicted path</span></label>
+            <span class="hint"><kbd>←</kbd><kbd>→</kbd> angle · <kbd>↑</kbd><kbd>↓</kbd> pullback · <kbd>Space</kbd> launch</span>
+          </div>
+          <p class="sr-only" id="g-solve-out" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="game-side">
+        <div class="gcard">
+          <h4>How steady is the launcher?</h4>
+          <div class="seg" role="group" aria-label="Launcher mode">
+            <button type="button" data-mode="unguided" aria-pressed="false">Hand-held</button>
+            <button type="button" data-mode="guided" aria-pressed="true">With our guide</button>
+          </div>
+          <p class="table-note" id="mode-note" style="color:var(--on-teal-2);margin:0.6rem 0 0">Our guide keeps the wobble small: about ±1° of angle and ±1 cm of pull-back.</p>
+        </div>
+        <div class="gcard">
+          <h4>Planet (real gravity)</h4>
+          <div class="planet-row" role="group" aria-label="Planet">
+            <button type="button" data-planet="earth" aria-pressed="true"><i style="background:radial-gradient(circle at 35% 35%,oklch(0.75 0.12 230),oklch(0.50 0.12 160))"></i>Earth<small>9.81</small></button>
+            <button type="button" data-planet="moon" aria-pressed="false"><i style="background:radial-gradient(circle at 35% 35%,oklch(0.90 0 0),oklch(0.55 0 0))"></i>Moon<small>1.62</small></button>
+            <button type="button" data-planet="mars" aria-pressed="false"><i style="background:radial-gradient(circle at 35% 35%,oklch(0.75 0.14 45),oklch(0.48 0.14 35))"></i>Mars<small>3.71</small></button>
+            <button type="button" data-planet="jupiter" aria-pressed="false"><i style="background:radial-gradient(circle at 35% 35%,oklch(0.88 0.06 70),oklch(0.62 0.10 50))"></i>Jupiter<small>24.79</small></button>
+          </div>
+        </div>
+        <div class="gcard">
+          <div class="score-row"><span>Level <b id="g-level">1</b>/6</span><span>Splashes <b id="g-hits">0</b>/<span id="g-need">2</span></span></div>
+          <div class="balloons" id="g-balloons" aria-label="Balloons left" style="margin-top:0.6rem"></div>
+          <div class="moment-tabs" role="group" aria-label="Jump to level" id="g-levels" style="margin:0.8rem 0 0"></div>
+        </div>
+        <div class="gcard feedback" id="g-feedback" aria-live="polite">
+          <h4>Coach</h4>
+          <p>Launch a balloon and this panel tells you where it landed, why it missed, and what to try next.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-data">
+      <div class="reveal">
+        <h3>Shot log</h3>
+        <div class="table-wrap">
+          <table id="shot-log">
+            <thead><tr><th scope="col">#</th><th scope="col">Launcher</th><th scope="col">You set</th><th scope="col">It fired</th><th scope="col">Landed</th><th scope="col">Off by</th><th scope="col">Bigger wobble</th></tr></thead>
+            <tbody><tr class="empty-row"><td colspan="7">No shots yet. Your launches will appear here.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="reveal" id="spread">
+        <div class="section-head" style="margin-bottom:0.6rem"><h3 style="margin:0">Spread: guided vs. unguided</h3><span class="pts stretch">+1</span></div>
+        <div class="table-wrap">
+          <table id="spread-table">
+            <thead><tr><th scope="col">Launcher</th><th scope="col">Shots</th><th scope="col">Average error</th><th scope="col">Typical scatter (±SD)</th><th scope="col">Worst miss</th><th scope="col">Hit rate</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-note" style="color:var(--on-teal-2)">How far each shot landed from where a perfect launch would have gone, as a percent, so shots at any target or planet compare fairly. Smaller scatter means a more repeatable launcher.</p>
+        <div class="strip-plot">
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between">
+            <h4 style="margin:0;font-size:0.95rem;color:var(--on-teal)">Fire 200 balloons each way at your current settings</h4>
+            <button type="button" class="btn btn-ghost" id="sim-run" style="min-height:38px;padding:0.35rem 0.9rem;font-size:0.88rem">Run simulation</button>
+          </div>
+          <canvas id="strip-canvas" width="900" height="375" aria-label="Strip plot of simulated landing distances for hand-held and guided launches" role="img"></canvas>
+          <div class="legend-inline"><span><i style="background:oklch(0.80 0.03 185)"></i>Hand-held</span><span><i style="background:var(--hivis)"></i>Guided</span><span><i style="background:var(--balloon)"></i>Target</span></div>
+          <p class="table-note" id="sim-summary" style="color:var(--on-teal-2)" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ERROR BUDGET ================= -->
+<section id="budget" class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Error budget: which mistake costs more?</h2>
+      <span class="pts stretch">Stretch · +3</span>
+    </div>
+    <p class="section-intro reveal">An error budget splits a miss into its sources. We take the range equation's derivatives to see how far a small angle error δθ and a small pullback error δx each move the landing, then add them.</p>
+    <div class="budget">
+      <div class="budget-controls reveal">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+          <button type="button" class="chip" id="b-preset-hand">Hand-held errors</button>
+          <button type="button" class="chip" id="b-preset-guided" aria-pressed="true">Guided errors</button>
+        </div>
+        <div class="control"><label for="b-angle">Launch angle θ <output id="b-angle-o">38°</output></label><input type="range" id="b-angle" min="10" max="80" step="0.5" value="38"></div>
+        <div class="control"><label for="b-pull">Pullback x <output id="b-pull-o">1.60 m</output></label><input type="range" id="b-pull" min="0.8" max="2.0" step="0.01" value="1.60"></div>
+        <div class="control"><label for="b-dtheta">Angle error δθ <output id="b-dtheta-o">±0.8°</output></label><input type="range" id="b-dtheta" min="0" max="10" step="0.1" value="0.8"></div>
+        <div class="control"><label for="b-dx">Pullback error δx <output id="b-dx-o">±1.0 cm</output></label><input type="range" id="b-dx" min="0" max="15" step="0.5" value="1"></div>
+        <div class="control"><span class="lbl"><label for="b-planet">Planet</label></span>
+          <select id="b-planet"><option value="earth">Earth · 9.81 m/s²</option><option value="moon">Moon · 1.62 m/s²</option><option value="mars">Mars · 3.71 m/s²</option><option value="jupiter">Jupiter · 24.79 m/s²</option></select>
+        </div>
+      </div>
+      <div class="budget-out reveal">
+        <div class="budget-row">
+          <div class="stat"><div class="label">Predicted range R</div><div class="value" id="b-R">–</div></div>
+          <div class="stat"><div class="label">Likely miss (RSS)</div><div class="value" id="b-rss">–</div><div class="sub" id="b-rss-pct"></div></div>
+          <div class="stat"><div class="label">Worst case</div><div class="value" id="b-worst">–</div></div>
+          <div class="stat"><div class="label">Bigger source</div><div class="value" id="b-winner" style="font-size:1.25rem">–</div></div>
+        </div>
+        <div class="contrib">
+          <div class="row"><span>From angle δθ</span><div class="bar"><i id="b-bar-a" style="background:var(--ek)"></i></div><output id="b-a">–</output></div>
+          <div class="row"><span>From pullback δx</span><div class="bar"><i id="b-bar-x" style="background:var(--eel)"></i></div><output id="b-x">–</output></div>
+          <div class="row"><span>Combined (RSS)</span><div class="bar"><i id="b-bar-t" style="background:var(--teal-900)"></i></div><output id="b-t">–</output></div>
+        </div>
+        <div class="chart-card">
+          <h4>How each error's effect changes with launch angle</h4>
+          <canvas id="budget-chart" width="900" height="450" aria-label="Chart of landing error from angle and from pullback versus launch angle" role="img"></canvas>
+          <p id="budget-insight"></p>
+        </div>
+      </div>
+    </div>
+    <div class="derivation reveal">
+      <div>
+        <h4>1 · Range from energy + kinematics</h4>
+        <span class="formula">½kx² = ½mv<sub>0</sub>²  →  v<sub>0</sub> = x√(k/m)</span>
+        <span class="formula">R = v<sub>0</sub>² sin 2θ / g = (k/m) x² sin 2θ / g</span>
+        <p>k/m = 236 s⁻², the average from our five lab launches.</p>
+      </div>
+      <div>
+        <h4>2 · Pullback sensitivity</h4>
+        <span class="formula">∂R/∂x = 2R/x   →   δR<sub>x</sub> = 2R·(δx/x)</span>
+        <p>Range grows with x², so a 1% pullback error is always a 2% range error, at any angle.</p>
+      </div>
+      <div>
+        <h4>3 · Angle sensitivity</h4>
+        <span class="formula">∂R/∂θ = 2(k/m)x² cos 2θ / g   →   δR<sub>θ</sub> = 2R·cot 2θ·δθ</span>
+        <p>cos 2θ = 0 at 45°, so angle errors barely matter near 45° and matter more the further you go from it. δθ is in radians.</p>
+      </div>
+      <div>
+        <h4>4 · Combine</h4>
+        <span class="formula">δR = √(δR<sub>x</sub>² + δR<sub>θ</sub>²)</span>
+        <p>The errors are independent, so they add in quadrature (RSS). Worst case is the straight sum, when both push the same way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ASSUMPTIONS ================= -->
+<section id="assumptions" class="tint">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>What our model ignores, and how much it matters</h2>
+      <span class="pts stretch">Stretch · +1</span>
+    </div>
+    <p class="section-intro reveal">The game and the error budget leave out air drag and the pouch's mass. Both are <em>systematic</em> errors: they shift every shot by about the same amount. Our modification targets <em>random</em> error, the shot-to-shot scatter, which is why leaving them out doesn't change our conclusions.</p>
+    <div class="assume">
+      <article class="reveal">
+        <h3>Air drag</h3>
+        <p>Drag force is F<sub>d</sub> = ½ρC<sub>d</sub>Av², opposite the velocity. A balloon is light for its size, so drag is not tiny. We solve the flight step by step (every 0.002 s) and compare it to the no-drag answer.</p>
+        <div class="control"><label for="d-diam">Balloon diameter <output id="d-diam-o">8 cm</output></label><input type="range" id="d-diam" min="5" max="14" step="0.5" value="8"></div>
+        <div class="control"><label for="d-ang">Launch angle <output id="d-ang-o">38°</output></label><input type="range" id="d-ang" min="15" max="70" step="1" value="38"></div>
+        <canvas id="drag-canvas" width="800" height="400" aria-label="Trajectory with and without air drag" role="img"></canvas>
+        <div class="compare">
+          <div><div class="label">No drag</div><div class="value" id="d-nodrag">–</div></div>
+          <div><div class="label">With drag</div><div class="value" id="d-drag">–</div></div>
+          <div><div class="label">Drag at launch vs. weight</div><div class="value" id="d-ratio">–</div></div>
+        </div>
+        <p class="table-note" id="d-note"></p>
+      </article>
+      <article class="reveal">
+        <h3>Pouch mass</h3>
+        <p>When the bands snap forward they also have to speed up the pouch. Energy is shared: ½kx² = ½(m + m<sub>p</sub>)v<sub>0</sub>². The heavier the pouch, the slower the balloon.</p>
+        <div class="control"><label for="p-mass">Pouch mass m<sub>p</sub> <output id="p-mass-o">40 g</output></label><input type="range" id="p-mass" min="0" max="120" step="5" value="40"></div>
+        <div class="compare">
+          <div><div class="label">v<sub>0</sub>, massless pouch</div><div class="value" id="p-v0">–</div></div>
+          <div><div class="label">v<sub>0</sub> with pouch</div><div class="value" id="p-v1">–</div></div>
+          <div><div class="label">Range change</div><div class="value" id="p-dr">–</div></div>
+        </div>
+        <p>Why we can still ignore it: we found k from real launches (k = mv<sub>0</sub>²/x²), so the pouch's share of the energy is already built into our effective k of 59 N/m. It also costs the same fraction on every shot, so it can't add scatter. Momentum gives the same answer: the pouch and balloon move together until the pouch is stopped by the bands, and then the balloon keeps its momentum mv<sub>0</sub>.</p>
+        <div class="callout" style="margin-top:0.4rem">
+          <h4>Other things we left out</h4>
+          <ul>
+            <li>Launch height above the ground (adds a little airtime)</li>
+            <li>Wind (handled in the procedure by alternating test order)</li>
+            <li>Bands that don't follow F = kx exactly at large stretch</li>
+            <li>Stopwatch reaction time, about ±0.2 s, which mainly affects our computed angles</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POINTS LEDGER ================= -->
+<section id="points" class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Stretch points, as approved</h2>
+      <span class="pts stretch">10 / 10</span>
+    </div>
+    <p class="section-intro reveal">Our signed stretch plan, "Water balloon accuracy game with error budget analysis", feature by feature, with links to where each one is.</p>
+    <div class="table-wrap reveal">
+      <table class="ledger">
+        <thead><tr><th scope="col">Approved feature</th><th scope="col">What we built</th><th scope="col">Where</th><th scope="col">Points</th></tr></thead>
+        <tbody>
+          <tr><td>Calculate pullback and angle errors and how they change landing distance</td><td>Live error budget with derivatives, RSS and worst-case totals, and a sensitivity chart across launch angles</td><td><a href="#budget">Error budget</a></td><td class="pts-cell">+3</td></tr>
+          <tr><td>Playable browser game using kinematic and energy equations for the flight path, levels increasing in difficulty</td><td>6 levels: smaller targets, longer shots, fences to clear, and the predicted path hidden from level 4 on. A coach explains every shot in plain language.</td><td><a href="#game">Game</a></td><td class="pts-cell">+2</td></tr>
+          <tr><td>Game adds random pullback and angle errors so shots aren't perfect</td><td>Normally distributed errors on every launch, sized for hand-held vs. guided</td><td><a href="#game">Game</a></td><td class="pts-cell">+1</td></tr>
+          <tr><td>After every shot, feedback on pullback vs. angle errors</td><td>Per-shot breakdown of the miss into angle and pullback parts, with a bar for each and the main cause</td><td><a href="#game">Shot feedback</a></td><td class="pts-cell">+1</td></tr>
+          <tr><td>Table showing the spread of guided vs. not guided shots</td><td>Spread table from your own shots plus a 200-shot simulation and strip plot</td><td><a href="#spread">Spread table</a></td><td class="pts-cell">+1</td></tr>
+          <tr><td>Ignores air drag and pouch mass</td><td>Assumptions stated, and both effects measured with their own calculators so we know what we ignored</td><td><a href="#assumptions">Assumptions</a></td><td class="pts-cell">+1</td></tr>
+          <tr><td>Choose different planet settings for gravity changes, real g, scenery change</td><td>Earth, Moon, Mars and Jupiter at real surface g, each with its own scene; also in the error budget</td><td><a href="#game">Game</a></td><td class="pts-cell">+1</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">Total stretch points</td><td class="pts-cell">10</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="table-wrap reveal" style="margin-top:var(--space-l)">
+      <table class="ledger">
+        <caption>Base rubric (50 points)</caption>
+        <thead><tr><th scope="col">Rubric item</th><th scope="col">Where we answer it</th><th scope="col">Points</th></tr></thead>
+        <tbody>
+          <tr><td>Clearly stated goal: the problem and how the modification resolves it</td><td><a href="#goal">Goal</a>: lab evidence, goal statement, three measurable success criteria</td><td class="pts-cell">10</td></tr>
+          <tr><td>Physics principle or device that inspires the modification, and how we use it</td><td><a href="#inspiration">Inspiration</a>: gunner's quadrant (gravity) and bow draw stop (elastic energy)</td><td class="pts-cell">5</td></tr>
+          <tr><td>Highly detailed, labeled blueprint</td><td><a href="#blueprint">Blueprint</a>: side view, front view, two details, title block, 10 labeled parts</td><td class="pts-cell">10</td></tr>
+          <tr><td>Procedure that proves the device meets its goal</td><td><a href="#procedure">Procedure</a>: variables, materials, safety, 9 steps, live data table with verdict</td><td class="pts-cell">10</td></tr>
+          <tr><td>Roles of kinematics, forces, energy and momentum</td><td><a href="#physics">Physics</a>: 4 × 4 matrix plus energy bar graphs and free body diagrams</td><td class="pts-cell">5</td></tr>
+          <tr><td>Lofi functional model of the key function</td><td><a href="#model">Lofi model</a>: interactive model of the angle guide and pullback stop, with live predictions</td><td class="pts-cell">10</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Base + stretch</td><td class="pts-cell">60</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Dial It In</b> · Shivain Chhatbar &amp; Sahas Konreddy</span>
+    <span>Model: no air drag, massless pouch, launch from ground level, k/m = 236 s⁻² from our lab data</span>
+  </div>
+</footer>
+
+<script src="js/physics.js"></script>
+<script src="js/site.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
