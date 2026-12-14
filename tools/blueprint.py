@@ -242,7 +242,7 @@ tx,ty,tw,th=800,650,360,96
 W(f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" class="ln" stroke-width="1.5"/>')
 W(f'<line x1="{tx}" y1="{ty+36}" x2="{tx+tw}" y2="{ty+36}" class="thin"/><line x1="{tx+180}" y1="{ty+36}" x2="{tx+180}" y2="{ty+th}" class="thin"/><line x1="{tx}" y1="{ty+66}" x2="{tx+tw}" y2="{ty+66}" class="thin"/>')
 W(f'<text x="{tx+12}" y="{ty+24}" class="t-h">DIAL IT IN · Angle guide + pullback stop</text>')
-W(f'<text x="{tx+12}" y="{ty+56}" class="t-s">Drawn by: S. Chhatbar, S. Konreddy</text><text x="{tx+192}" y="{ty+56}" class="t-s">Units: cm unless noted</text>')
+W(f'<text x="{tx+12}" y="{ty+56}" class="t-s">Drawn by: S. Konreddy</text><text x="{tx+192}" y="{ty+56}" class="t-s">Units: cm unless noted</text>')
 W(f'<text x="{tx+12}" y="{ty+86}" class="t-s">Scale: not to scale (NTS)</text><text x="{tx+192}" y="{ty+86}" class="t-s">Due 12/17 · Sheet 1 of 1</text>')
 
 # ---------------- CALLOUTS ----------------
