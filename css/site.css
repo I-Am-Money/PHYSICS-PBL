@@ -416,25 +416,6 @@ select {
   -webkit-appearance: none; appearance: none; font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; cursor: pointer;
 }
 
-/* ---------- Lofi model ---------- */
-.lofi { display: grid; gap: var(--space-l); grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
-.lofi-stage { background: var(--teal-950); border-radius: var(--radius-l); border: 1px solid oklch(1 0 0 / 0.12); overflow: hidden; touch-action: none; }
-.lofi-stage svg { width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
-.lofi-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid oklch(1 0 0 / 0.12); }
-.lofi-readout div { padding: 0.8rem 1rem; }
-.lofi-readout div + div { border-left: 1px solid oklch(1 0 0 / 0.12); }
-.lofi-readout .label { font-family: var(--font-display); font-size: 0.78rem; color: var(--on-teal-2); }
-.lofi-readout .value { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--on-teal); font-variant-numeric: tabular-nums; }
-.lofi-controls { display: grid; gap: 1rem; padding: 1rem; border-top: 1px solid oklch(1 0 0 / 0.12); }
-.build-list { counter-reset: b; list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
-.build-list li { counter-increment: b; display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: 0.6rem; color: var(--on-teal-2); font-size: 0.97rem; }
-.build-list li::before { content: counter(b); font-family: var(--font-display); font-weight: 800; color: var(--hivis); }
-.build-list b { color: var(--on-teal); font-family: var(--font-display); }
-.materials { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 1.2rem; padding: 0; list-style: none; }
-.materials li { font-family: var(--font-display); font-size: 0.82rem; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid oklch(1 0 0 / 0.25); color: var(--on-teal); }
-.snap-flash { animation: snap 0.35s var(--ease-out); }
-@keyframes snap { from { fill: var(--on-teal); } to { fill: var(--hivis); } }
-
 /* ---------- Game ---------- */
 .game-section, .game-section.dark { background: var(--teal-950); color: var(--on-teal); }
 .game-shell { display: grid; gap: var(--space-m); grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
@@ -533,10 +514,6 @@ kbd { font-family: var(--font-display); font-size: 0.78rem; padding: 0.05rem 0.4
 .feedback .next { color: var(--on-teal); background: oklch(1 0 0 / 0.06); border-radius: var(--radius); padding: 0.55rem 0.7rem; }
 .feedback .next strong { color: var(--hivis); }
 .control .help { font-size: 0.85rem; color: var(--on-teal-2); }
-.proves { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.8rem; }
-.proves li { color: var(--on-teal-2); font-size: 0.97rem; padding-left: 1.1rem; position: relative; }
-.proves li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--hivis); }
-.proves b { color: var(--on-teal); font-family: var(--font-display); }
 @media (max-width: 900px) { .howto { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Error budget ---------- */
@@ -605,7 +582,7 @@ footer b { color: var(--on-teal); }
   .bp-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .hero-grid, .split, .split.wide-left, .split.wide-right, .proc-grid, .moment-viewer, .lofi, .budget, .assume, .insp, .game-data { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .split, .split.wide-left, .split.wide-right, .proc-grid, .moment-viewer, .budget, .assume, .insp, .game-data { grid-template-columns: minmax(0, 1fr); }
   .hero-figure { aspect-ratio: 16 / 11; }
   .budget-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -622,13 +599,11 @@ footer b { color: var(--on-teal); }
   .goal-statement { grid-template-columns: minmax(0, 1fr); }
   .bp-legend { grid-template-columns: minmax(0, 1fr); }
   .compare { grid-template-columns: minmax(0, 1fr); }
-  .lofi-readout { grid-template-columns: minmax(0, 1fr); }
-  .lofi-readout div + div { border-left: 0; border-top: 1px solid oklch(1 0 0 / 0.12); }
   .contrib .row { grid-template-columns: 6rem minmax(0, 1fr) 4rem; }
 }
 
 @media print {
   .topbar, .game-section, .hero-actions, .skip { display: none !important; }
-  .dark, .hero, .blueprint-sheet, .lofi-stage { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .dark, .hero, .blueprint-sheet { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   section { padding-block: 1.5rem; break-inside: avoid-page; }
 }

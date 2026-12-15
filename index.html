@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dial It In · Water Balloon Launcher Modification</title>
-<meta name="claude:search" content="A physics project site for a water balloon launcher modification: an angle guide and pullback stop. It has a labeled blueprint, test procedure with a live data table, kinematics, forces, energy and momentum analysis, an interactive lofi model, an error budget calculator and a playable slingshot accuracy game with planets and levels. Deep teal blueprint sections with hi-vis yellow accents.">
-<meta name="description" content="An angle guide and pullback stop for the water balloon launcher, with a blueprint, test procedure, physics analysis, interactive lofi model, error budget and a playable accuracy game.">
+<meta name="claude:search" content="A physics project site for a water balloon launcher modification: an angle guide and pullback stop. It has a labeled blueprint, test procedure with a live data table, kinematics, forces, energy and momentum analysis, an error budget calculator and a playable slingshot accuracy game with planets and levels. Deep teal blueprint sections with hi-vis yellow accents.">
+<meta name="description" content="An angle guide and pullback stop for the water balloon launcher, with a blueprint, test procedure, physics analysis, error budget and a playable accuracy game.">
 <meta name="theme-color" content="#0d3b38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,6 @@
       <a href="#blueprint">Blueprint</a>
       <a href="#procedure">Procedure</a>
       <a href="#physics">Physics</a>
-      <a href="#model">Lofi model</a>
       <a href="#game">Game</a>
       <a href="#budget">Error budget</a>
       <a href="#points">Points</a>
@@ -73,7 +72,7 @@
         <li><a href="#blueprint"><b>10</b>Blueprint</a></li>
         <li><a href="#procedure"><b>10</b>Procedure</a></li>
         <li><a href="#physics"><b>5</b>K · F · E · p</a></li>
-        <li><a href="#model"><b>10</b>Lofi model</a></li>
+        <li><a href="#points"><b>10</b>Physical model</a></li>
         <li class="stretch"><a href="#points"><b>+10</b>Stretch points</a></li>
       </ol>
     </div>
@@ -759,46 +758,6 @@
   </div>
 </section>
 
-<!-- ================= LOFI MODEL ================= -->
-<section id="model" class="dark">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2>Lofi functional model (interactive)</h2>
-      <span class="pts">Rubric · 10 pts</span>
-    </div>
-    <p class="section-intro reveal">Our working model of the modification. It isn't to scale, but it does the two key jobs: the plumb line shows the true angle however the rail tilts, and the pouch can only be pulled back as far as the stop pin.</p>
-    <div class="lofi">
-      <div class="lofi-stage reveal">
-        <svg id="lofi-svg" viewBox="0 0 800 460" role="application" aria-label="Interactive lofi model. Drag the rail end to change angle, drag the pouch to pull back. Use the sliders below for keyboard control."></svg>
-        <div class="lofi-readout">
-          <div><div class="label">Quadrant reads</div><div class="value" id="lofi-angle">38°</div></div>
-          <div><div class="label">Pull-back</div><div class="value" id="lofi-pull">160 cm</div></div>
-          <div><div class="label">Predicted landing</div><div class="value" id="lofi-range">–</div></div>
-        </div>
-        <div class="lofi-controls">
-          <div class="control"><label for="lofi-angle-in">Rail angle <output for="lofi-angle-in" id="lofi-angle-o">38°</output></label><input id="lofi-angle-in" type="range" min="20" max="60" step="1" value="38"></div>
-          <div class="control"><label for="lofi-pin-in">Stop pin hole <output for="lofi-pin-in" id="lofi-pin-o">160 cm</output></label><input id="lofi-pin-in" type="range" min="150" max="200" step="5" value="160"></div>
-          <label class="toggle"><input type="checkbox" id="lofi-pin-on" checked><span>Stop pin installed (uncheck to feel the hand-held version)</span></label>
-        </div>
-      </div>
-      <div class="reveal">
-        <h3>Try it</h3>
-        <ol class="build-list">
-          <li><span><b>Tilt the rail.</b> Drag the yellow handle at the back end up or down. The plumb bob swings, then settles straight down and reads the new angle.</span></li>
-          <li><span><b>Pull the pouch back.</b> Drag the red balloon down the rail. It stops dead at the pin, every time.</span></li>
-          <li><span><b>Remove the pin.</b> Uncheck "Stop pin installed" and pull again. Now nothing stops you, which is how the launcher worked before.</span></li>
-        </ol>
-        <h3 style="margin-top:var(--space-l)">What it proves</h3>
-        <ul class="proves">
-          <li><b>Angle you can read.</b> Gravity pulls the plumb bob straight down, so the scale shows the real launch angle, not a guess.</li>
-          <li><b>Pull-back you can repeat.</b> The pin fixes the stretch, so the stored energy ½kx², and the predicted landing, is the same on every shot.</li>
-          <li><b>A prediction you can check.</b> The readout turns your settings into a landing distance with the same equations as the game and the error budget.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= GAME ================= -->
 <section id="game" class="game-section dark">
   <div class="wrap">
@@ -1054,7 +1013,7 @@
           <tr><td>Highly detailed, labeled blueprint</td><td><a href="#blueprint">Blueprint</a>: side view, front view, two details, title block, 10 labeled parts</td><td class="pts-cell">10</td></tr>
           <tr><td>Procedure that proves the device meets its goal</td><td><a href="#procedure">Procedure</a>: variables, materials, safety, 9 steps, live data table with verdict</td><td class="pts-cell">10</td></tr>
           <tr><td>Roles of kinematics, forces, energy and momentum</td><td><a href="#physics">Physics</a>: 4 × 4 matrix plus energy bar graphs and free body diagrams</td><td class="pts-cell">5</td></tr>
-          <tr><td>Lofi functional model of the key function</td><td><a href="#model">Lofi model</a>: interactive model of the angle guide and pullback stop, with live predictions</td><td class="pts-cell">10</td></tr>
+          <tr><td>Lofi functional model of the key function</td><td>Physical cardboard model of the angle guide and pull-back stop, shown in a separate video</td><td class="pts-cell">10</td></tr>
         </tbody>
         <tfoot><tr><td colspan="2">Base + stretch</td><td class="pts-cell">60</td></tr></tfoot>
       </table>

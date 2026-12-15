@@ -1,5 +1,5 @@
 /* Page interactions: lab table, angle fan, test data sheet, flight moments,
-   blueprint highlighting, lofi model, error budget, assumptions, hero animation. */
+   blueprint highlighting, error budget, assumptions, hero animation. */
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -353,165 +353,6 @@
     });
   }
 
-  /* ---------------- Lofi model ---------------- */
-  function initLofi() {
-    const svg = $('#lofi-svg');
-    const aIn = $('#lofi-angle-in'), pIn = $('#lofi-pin-in'), pinOn = $('#lofi-pin-on');
-    const P = { x: 610, y: 160 };   // rail pivot
-    const BASE = 430;
-    const RAIL = 340;                // px
-    const PXCM = 1.5;                // px per cm along rail
-    const col = { line: 'oklch(0.93 0.02 185)', dim: 'oklch(0.85 0.04 185 / 0.5)', hv: 'oklch(0.87 0.17 95)', band: 'oklch(0.72 0.09 180)', bal: 'oklch(0.62 0.21 27)' };
-    let theta = 38, pull = 160, pin = 160, phi = 0, omega = 0, lastTheta = 38;
-    let anim = null;
-
-    // static layer
-    const bg = el('g', {}, svg);
-    el('rect', { x: 0, y: 0, width: 800, height: 460, fill: 'oklch(0.20 0.04 188)' }, bg);
-    el('line', { x1: 30, y1: BASE, x2: 770, y2: BASE, stroke: col.line, 'stroke-width': 3 }, bg);
-    el('rect', { x: 120, y: BASE, width: 560, height: 14, fill: 'oklch(0.93 0.02 185 / 0.12)', stroke: col.line, 'stroke-width': 1.5 }, bg);
-    const lbl = (x, y, t, c = col.dim, size = 12) => { const e = el('text', { x, y, fill: c, 'font-family': 'Archivo, Arial', 'font-size': size }, bg); e.textContent = t; return e; };
-    lbl(126, BASE + 32, 'foam board base');
-    el('rect', { x: P.x - 6, y: 60, width: 12, height: BASE - 60, fill: 'oklch(0.93 0.02 185 / 0.12)', stroke: col.line, 'stroke-width': 1.5 }, bg);
-    lbl(P.x + 14, 76, 'pencil pole');
-
-    const dyn = el('g', {}, svg);
-    function draw() {
-      dyn.innerHTML = '';
-      const c = Math.cos(theta * DEG), s = Math.sin(theta * DEG);
-      const d = { x: -c, y: s };               // along rail, back-down
-      const n = { x: s, y: c };                // perpendicular, down-forward
-      const back = { x: P.x + d.x * RAIL, y: P.y + d.y * RAIL };
-      // back leg
-      el('line', { x1: back.x, y1: back.y, x2: back.x, y2: BASE, stroke: col.dim, 'stroke-width': 3, 'stroke-dasharray': '5 5' }, dyn);
-      // rail
-      el('line', { x1: P.x, y1: P.y, x2: back.x, y2: back.y, stroke: col.line, 'stroke-width': 10, 'stroke-linecap': 'round' }, dyn);
-      el('line', { x1: P.x, y1: P.y, x2: back.x, y2: back.y, stroke: 'oklch(0.20 0.04 188)', 'stroke-width': 6, 'stroke-linecap': 'round' }, dyn);
-      // scale ticks + holes
-      for (let cm = 0; cm <= 220; cm += 10) {
-        const p = { x: P.x + d.x * cm * PXCM, y: P.y + d.y * cm * PXCM };
-        const len = cm % 50 === 0 ? 12 : 6;
-        el('line', { x1: p.x - n.x * 6, y1: p.y - n.y * 6, x2: p.x - n.x * (6 + len), y2: p.y - n.y * (6 + len), stroke: col.dim, 'stroke-width': 1 }, dyn);
-      }
-      for (let cm = 150; cm <= 200; cm += 5) {
-        const p = { x: P.x + d.x * cm * PXCM, y: P.y + d.y * cm * PXCM };
-        el('circle', { cx: p.x, cy: p.y, r: 2.2, fill: col.dim }, dyn);
-      }
-      // stop pin
-      if (pinOn.checked) {
-        const p = { x: P.x + d.x * pin * PXCM, y: P.y + d.y * pin * PXCM };
-        const pinG = el('g', {}, dyn);
-        el('line', { x1: p.x + n.x * 10, y1: p.y + n.y * 10, x2: p.x - n.x * 22, y2: p.y - n.y * 22, stroke: col.hv, 'stroke-width': 4, 'stroke-linecap': 'round' }, pinG);
-        el('circle', { cx: p.x - n.x * 24, cy: p.y - n.y * 24, r: 5, fill: col.hv }, pinG);
-        const t = el('text', { x: p.x - n.x * 40, y: p.y - n.y * 40, fill: col.hv, 'font-family': 'Archivo, Arial', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, dyn);
-        t.textContent = `pin ${pin}`;
-      }
-      // quadrant
-      const R = 78;
-      let dpath = `M${P.x} ${P.y}`;
-      for (let a = 0; a <= 90; a += 3) {
-        const v = { x: n.x * Math.cos(a * DEG) + d.x * Math.sin(a * DEG), y: n.y * Math.cos(a * DEG) + d.y * Math.sin(a * DEG) };
-        dpath += ` L${P.x + v.x * R} ${P.y + v.y * R}`;
-      }
-      el('path', { d: dpath + 'Z', fill: 'oklch(0.87 0.17 95 / 0.15)', stroke: col.hv, 'stroke-width': 1.5 }, dyn);
-      for (let a = 0; a <= 90; a += 5) {
-        const v = { x: n.x * Math.cos(a * DEG) + d.x * Math.sin(a * DEG), y: n.y * Math.cos(a * DEG) + d.y * Math.sin(a * DEG) };
-        const L = a % 10 === 0 ? 12 : 6;
-        el('line', { x1: P.x + v.x * (R - L), y1: P.y + v.y * (R - L), x2: P.x + v.x * R, y2: P.y + v.y * R, stroke: col.hv, 'stroke-width': 1 }, dyn);
-        if (a % 20 === 0 && a > 0 && a < 90) {
-          const t = el('text', { x: P.x + v.x * (R - 22), y: P.y + v.y * (R - 22) + 4, fill: col.hv, 'font-family': 'Archivo, Arial', 'font-size': 10.5, 'text-anchor': 'middle' }, dyn);
-          t.textContent = a;
-        }
-      }
-      // plumb bob (angle phi from vertical)
-      const bl = R + 14;
-      const bob = { x: P.x + Math.sin(phi * DEG) * bl, y: P.y + Math.cos(phi * DEG) * bl };
-      el('line', { x1: P.x, y1: P.y, x2: bob.x, y2: bob.y, stroke: col.line, 'stroke-width': 1.5 }, dyn);
-      el('circle', { cx: bob.x, cy: bob.y + 6, r: 7, fill: 'oklch(0.93 0.02 185 / 0.2)', stroke: col.line, 'stroke-width': 1.5 }, dyn);
-      el('circle', { cx: P.x, cy: P.y, r: 5, fill: col.hv }, dyn);
-      // bands + carriage
-      const cp = { x: P.x + d.x * pull * PXCM, y: P.y + d.y * pull * PXCM };
-      el('path', { d: `M${P.x} 64 Q ${(P.x + cp.x) / 2 + 20} ${(64 + cp.y) / 2 - 30} ${cp.x} ${cp.y - 12}`, fill: 'none', stroke: col.band, 'stroke-width': 4, 'stroke-linecap': 'round' }, dyn);
-      el('rect', { x: cp.x - 16, y: cp.y - 9, width: 32, height: 12, rx: 2, fill: 'oklch(0.93 0.02 185 / 0.25)', stroke: col.line, 'stroke-width': 1.5, transform: `rotate(${-theta} ${cp.x} ${cp.y})` }, dyn);
-      const ball = el('circle', { cx: cp.x - n.x * 22, cy: cp.y - n.y * 22, r: 15, fill: col.bal, stroke: col.line, 'stroke-width': 1.5, style: 'cursor:grab', 'data-drag': 'pouch' }, dyn);
-      ball.setAttribute('tabindex', '-1');
-      // back handle
-      el('circle', { cx: back.x, cy: back.y, r: 14, fill: 'oklch(0.87 0.17 95 / 0.25)', stroke: col.hv, 'stroke-width': 2, style: 'cursor:ns-resize', 'data-drag': 'rail' }, dyn);
-      const ht = el('text', { x: back.x, y: back.y + 34, fill: col.hv, 'font-family': 'Archivo, Arial', 'font-size': 11.5, 'font-weight': 700, 'text-anchor': 'middle' }, dyn);
-      ht.textContent = 'drag to tilt';
-      // readouts
-      const reading = theta + phi;
-      $('#lofi-angle').textContent = `${fmt(reading, Math.abs(phi) > 0.3 ? 1 : 0)}°${Math.abs(phi) > 0.3 ? ' (settling)' : ''}`;
-      $('#lofi-pull').textContent = `${fmt(pull, 0)} cm${pinOn.checked && Math.abs(pull - pin) < 0.5 ? ' · pinned' : ''}`;
-      $('#lofi-range').textContent = `${fmt(WB.range(pull / 100, theta, 9.81), 1)} m`;
-      $('#lofi-angle-o').textContent = `${theta}°`;
-      $('#lofi-pin-o').textContent = `${pin} cm`;
-    }
-
-    function swing() {
-      if (anim || reduceMotion) { if (reduceMotion) { phi = 0; draw(); } return; }
-      let last = performance.now();
-      const tick = (now) => {
-        const dt = Math.min(0.033, (now - last) / 1000); last = now;
-        // damped pendulum: phi'' = -(g/L) sin(phi) - b phi'
-        const alpha = -(9.81 / 0.25) * Math.sin(phi * DEG) / DEG - 2.2 * omega;
-        omega += alpha * dt; phi += omega * dt;
-        draw();
-        if (Math.abs(phi) < 0.05 && Math.abs(omega) < 0.3) { phi = 0; omega = 0; anim = null; draw(); return; }
-        anim = requestAnimationFrame(tick);
-      };
-      anim = requestAnimationFrame(tick);
-    }
-    function setTheta(t) {
-      t = Math.round(Math.min(60, Math.max(20, t)));
-      if (t === theta) return;
-      phi += (t - theta) * 0.7; // pivot friction drags the bob, then gravity pulls it back
-      lastTheta = theta; theta = t; aIn.value = t;
-      draw(); swing();
-    }
-    function setPull(v) {
-      const max = pinOn.checked ? pin : 215;
-      const wasBelow = pull < max - 0.5;
-      pull = Math.min(max, Math.max(0, v));
-      if (pinOn.checked && wasBelow && pull >= max - 0.5) {
-        const pinEl = dyn.querySelector('text');
-        if (pinEl) { pinEl.classList.remove('snap-flash'); void pinEl.getBBox(); pinEl.classList.add('snap-flash'); }
-      }
-      draw();
-    }
-
-    aIn.addEventListener('input', () => setTheta(+aIn.value));
-    pIn.addEventListener('input', () => { pin = +pIn.value; if (pinOn.checked) pull = pin; draw(); });
-    pinOn.addEventListener('change', () => { if (pinOn.checked) pull = Math.min(pull, pin); pIn.disabled = !pinOn.checked; draw(); });
-
-    let drag = null;
-    const toSvg = (e) => {
-      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-      return pt.matrixTransform(svg.getScreenCTM().inverse());
-    };
-    svg.addEventListener('pointerdown', (e) => {
-      const t = e.target.closest('[data-drag]');
-      if (!t) return;
-      drag = t.dataset.drag; svg.setPointerCapture(e.pointerId); e.preventDefault();
-    });
-    svg.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      const p = toSvg(e);
-      if (drag === 'rail') {
-        const ang = Math.atan2(p.y - P.y, P.x - p.x) / DEG;
-        setTheta(ang);
-      } else {
-        const c = Math.cos(theta * DEG), s = Math.sin(theta * DEG);
-        const along = (p.x - P.x) * -c + (p.y - P.y) * s;
-        setPull(along / PXCM);
-      }
-    });
-    const end = () => { drag = null; };
-    svg.addEventListener('pointerup', end);
-    svg.addEventListener('pointercancel', end);
-    draw();
-  }
-
   /* ---------------- Error budget ---------------- */
   function initBudget() {
     const ids = ['angle', 'pull', 'dtheta', 'dx'];
@@ -793,7 +634,7 @@
 
   function boot() {
     const run = (f) => { try { f(); } catch (err) { console.error(f.name, err); } };
-    [initReveal, initNav, initLab, initTestSheet, initMoments, initBlueprint, initLofi, initBudget, initAssumptions, initHero].forEach(run);
+    [initReveal, initNav, initLab, initTestSheet, initMoments, initBlueprint, initBudget, initAssumptions, initHero].forEach(run);
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else window.addEventListener('DOMContentLoaded', boot);
 })();
